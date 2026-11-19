@@ -69,7 +69,7 @@ function BlogListingPage() {
     ) || BLOG_POSTS[0];
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       {/* PAGE HEADER & INTRODUCTION */}
       <PageHero
         badge="PERSPECTIVES &amp; INDUSTRY INSIGHTS"

@@ -166,7 +166,7 @@ function NewsPage() {
     NEWS_ARTICLES.find((a) => a.featured) || NEWS_ARTICLES[0];
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       {/* PAGE HEADER & INTRODUCTION */}
       <PageHero
         badge="PRESS RELEASES &amp; CORPORATE DISPATCH"

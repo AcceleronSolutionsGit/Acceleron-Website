@@ -115,55 +115,15 @@ export function ScrollToTop() {
           onKeyDown={handleKeyDown}
           aria-label="Scroll to top. Click to jump to top, click and hold to smoothly scroll up."
           title={isHolding ? "Scrolling up..." : "Click to go to top • Hold to scroll up"}
-          className={`fixed bottom-20 right-3.5 sm:bottom-24 sm:right-3.5 z-50 group flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-gradient-to-tr from-red-600 via-red-500 to-rose-600 text-white shadow-2xl shadow-red-600/45 hover:shadow-red-600/65 border-2 border-white/50 transition-all duration-300 select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 ${
-            isHolding ? "scale-95 shadow-red-600/70" : "hover:scale-110 hover:-translate-y-0.5"
+          className={`fixed bottom-20 right-3.5 sm:bottom-24 sm:right-3.5 z-50 group flex h-10 w-10 items-center justify-center rounded-md bg-slate-900/90 hover:bg-brand-red text-white dark:bg-card dark:text-foreground dark:hover:bg-brand-red dark:hover:text-white dark:border dark:border-border shadow-xs transition-colors select-none cursor-pointer focus:outline-none ${
+            isHolding ? "bg-brand-red text-white" : ""
           }`}
           style={{ touchAction: "none" }}
         >
-          {/* Circular SVG Progress Ring */}
-          <svg className="absolute inset-0 h-full w-full -rotate-90 pointer-events-none p-0.5" viewBox="0 0 48 48">
-            {/* Background track */}
-            <circle
-              cx="24"
-              cy="24"
-              r={radius}
-              className="stroke-white/30 fill-none"
-              strokeWidth="2.5"
-            />
-            {/* Active progress track */}
-            <circle
-              cx="24"
-              cy="24"
-              r={radius}
-              className="stroke-white fill-none transition-[stroke-dashoffset] duration-150 ease-out"
-              strokeWidth="2.5"
-              strokeDasharray={circumference}
-              strokeDashoffset={strokeDashoffset}
-              strokeLinecap="round"
-            />
-          </svg>
-
           {/* Up Arrow Icon */}
-          <motion.div
-            animate={
-              isHolding
-                ? { y: [-2, -6, -2] }
-                : { y: 0 }
-            }
-            transition={
-              isHolding
-                ? { repeat: Infinity, duration: 0.6, ease: "easeInOut" }
-                : { duration: 0.2 }
-            }
-            className="relative z-10 flex items-center justify-center"
-          >
-            <ArrowUp className="h-5 w-5 sm:h-6 sm:w-6 text-white transition-transform group-hover:-translate-y-0.5 drop-shadow-sm" />
-          </motion.div>
-
-          {/* Holding Ripple / Glow feedback */}
-          {isHolding && (
-            <span className="absolute inset-0 rounded-full animate-ping bg-white/25 pointer-events-none" />
-          )}
+          <div className="relative z-10 flex items-center justify-center">
+            <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
+          </div>
         </motion.button>
       )}
     </AnimatePresence>

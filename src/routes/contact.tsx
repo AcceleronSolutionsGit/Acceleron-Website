@@ -246,7 +246,7 @@ function ContactPage() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       {/* ENTERPRISE INQUIRY FORM */}
       <section
         id="form"
@@ -256,13 +256,13 @@ function ContactPage() {
           {/* Main Inquiry Form */}
           <div className="lg:col-span-8">
             <Reveal delay={0.1}>
-              <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-10 md:p-12 shadow-elevated relative overflow-hidden">
-                <div className="mb-8 pb-6 border-b border-border/60">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
+              <div className="rounded-md border border-border bg-card p-6 sm:p-10 md:p-12 shadow-xs relative">
+                <div className="mb-8 pb-6 border-b border-border">
+                  <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
                     Enterprise Inquiry
                   </div>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-                    Start a Conversation with <span className="text-gradient">Our Architects</span>
+                    Start a Conversation with Our Architects
                   </h2>
                   <p className="text-sm sm:text-base text-muted-foreground mt-2">
                     Fill out the fields below, and a senior domain expert will respond within 24 business hours.
@@ -519,9 +519,9 @@ function ContactPage() {
           {/* Direct Support & Escalation Card */}
           <div className="lg:col-span-4 space-y-6">
             <Reveal delay={0.2}>
-              <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 shadow-soft space-y-6">
+              <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-red mb-3">
+                  <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/5 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand-red mb-3">
                     Fast-Track Support
                   </div>
                   <h3 className="text-xl font-bold text-foreground">
@@ -620,11 +620,11 @@ function ContactPage() {
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
+              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
                 Global Network
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
-                Global Hubs & <span className="text-gradient">Corporate Offices</span>
+                Global Hubs & Corporate Offices
               </h2>
               <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
                 Global delivery headquarters in Kolkata, enterprise executive hubs in Delhi NCR, and strategic international delivery networks across North America, APAC, and the Middle East.
@@ -636,15 +636,15 @@ function ContactPage() {
             {LOCATIONS.map((loc, idx) => (
               <Reveal key={loc.role} delay={idx * 0.08} className="h-full">
                 <div
-                  className={`rounded-3xl border p-6 sm:p-8 h-full transition-all duration-300 flex flex-col justify-between ${
+                  className={`rounded-md border p-6 sm:p-8 h-full transition-colors flex flex-col justify-between shadow-xs ${
                     loc.isHq
-                      ? "border-brand bg-brand-gradient/5 shadow-elevated"
-                      : "border-border/70 bg-card shadow-soft hover:shadow-elevated hover:border-brand/40"
+                      ? "border-brand-red bg-card"
+                      : "border-border bg-card hover:border-slate-400 dark:hover:border-slate-600"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand/10 text-brand">
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-muted text-brand-red">
                         <MapPin className="h-3.5 w-3.5" />
                         <span>{loc.badge}</span>
                       </div>
@@ -737,14 +737,14 @@ function ContactPage() {
       </section>
 
       {/* SECTION 4: OUR ENGAGEMENT SLA & DIRECT CONTACT COMMITMENT */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20 lg:py-24">
+      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
+            <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
               Direct Contact Commitment
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-              What to Expect <span className="text-gradient">When You Reach Out</span>
+              What to Expect When You Reach Out
             </h2>
             <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
               Our engagement standards ensure rapid access to senior enterprise architects and full confidentiality.
@@ -755,17 +755,17 @@ function ContactPage() {
         <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
           {ENGAGEMENT_COMMITMENTS.map((comm, idx) => (
             <Reveal key={comm.title} delay={idx * 0.1} className="h-full">
-              <div className="group rounded-3xl border border-border/70 bg-card p-7 sm:p-8 h-full shadow-soft hover:shadow-elevated hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+              <div className="rounded-md border border-border bg-card p-7 sm:p-8 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="h-12 w-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <comm.icon className="h-6 w-6" />
+                    <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                      <comm.icon className="h-5 w-5" />
                     </div>
-                    <span className="text-xs font-mono font-bold text-muted-foreground/60 group-hover:text-brand transition-colors">
+                    <span className="text-xs font-mono font-bold text-muted-foreground">
                       0{idx + 1}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-brand transition-colors">
+                  <h3 className="text-lg font-bold text-foreground mb-2.5">
                     {comm.title}
                   </h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
@@ -779,15 +779,15 @@ function ContactPage() {
       </section>
 
       {/* SECTION 5: FREQUENTLY ASKED QUESTIONS */}
-      <section className="relative overflow-hidden bg-muted/20 py-14 sm:py-20 border-t border-border/50">
+      <section className="relative bg-muted/30 py-14 sm:py-20 border-t border-border">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl relative z-10">
           <Reveal>
             <div className="text-center mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
+              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
                 FAQ
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-                Frequently Asked <span className="text-gradient">Questions</span>
+                Frequently Asked Questions
               </h2>
               <p className="text-muted-foreground text-base max-w-xl mx-auto">
                 Quick answers regarding meetings, response SLAs, global coverage, and careers.
@@ -796,21 +796,21 @@ function ContactPage() {
           </Reveal>
 
           <Reveal>
-            <Accordion type="single" collapsible className="w-full space-y-4">
+            <Accordion type="single" collapsible className="w-full space-y-3">
               {FAQS.map((faq, i) => (
                 <AccordionItem
                   key={i}
                   value={`faq-${i}`}
-                  className="rounded-2xl border border-border/70 bg-card px-5 sm:px-6 data-[state=open]:border-brand/40 shadow-soft transition-all"
+                  className="rounded-md border border-border bg-card px-5 sm:px-6 shadow-xs"
                 >
-                  <AccordionTrigger className="text-base sm:text-lg font-bold text-foreground hover:no-underline py-5 text-left">
+                  <AccordionTrigger className="text-base sm:text-lg font-bold text-foreground hover:no-underline py-4 text-left">
                     {faq.q}
                   </AccordionTrigger>
-                  <AccordionContent className="text-sm sm:text-base text-muted-foreground leading-relaxed pb-5">
+                  <AccordionContent className="text-sm sm:text-base text-muted-foreground leading-relaxed pb-4">
                     {faq.isCareer ? (
                       <>
                         Explore opportunities to grow your career with us. Visit our{" "}
-                        <Link to="/careers" className="text-brand font-bold hover:underline">
+                        <Link to="/careers" className="text-brand-red font-semibold hover:underline">
                           Careers page
                         </Link>{" "}
                         to learn more about current openings.
@@ -827,15 +827,15 @@ function ContactPage() {
       </section>
 
       {/* SECTION 6: BOTTOM CTA BANNER */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 text-center">
+      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-20 text-center">
         <Reveal>
-          <div className="rounded-3xl border border-brand/40 bg-brand-gradient/10 p-8 sm:p-12 md:p-16 backdrop-blur-xl relative overflow-hidden shadow-glow max-w-5xl mx-auto">
-            <div className="relative z-10 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red">
+          <div className="rounded-md border border-border bg-card p-8 sm:p-12 max-w-5xl mx-auto shadow-xs">
+            <div className="relative z-10 space-y-5">
+              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red">
                 Next Steps
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-                Ready to Engineer Your <span className="text-gradient">Digital Future?</span>
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+                Ready to Engineer Your Digital Future?
               </h2>
               <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 Speak directly with our solution architects today.
@@ -844,27 +844,27 @@ function ContactPage() {
               <div className="pt-2">
                 <a
                   href="#form"
-                  className="btn btn-primary btn-lg inline-flex items-center gap-2 shadow-lg shadow-brand-red/20"
+                  className="btn btn-primary btn-lg inline-flex items-center gap-2"
                 >
                   Request a Session <ArrowRight className="h-5 w-5" />
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs sm:text-sm text-foreground/80 border-t border-border/50 max-w-md mx-auto">
+              <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs sm:text-sm text-foreground/80 border-t border-border max-w-md mx-auto">
                 <a
                   href="mailto:enquiry@acceleronsolutions.io"
-                  className="inline-flex items-center gap-2 hover:text-brand transition-colors font-medium"
+                  className="inline-flex items-center gap-2 hover:text-brand-red transition-colors font-medium"
                 >
-                  <Mail className="h-4 w-4 text-brand" />
+                  <Mail className="h-4 w-4 text-brand-red" />
                   <span>enquiry@acceleronsolutions.io</span>
                 </a>
                 <span className="text-border">|</span>
                 <a
                   href="tel:+913335346200"
-                  className="inline-flex items-center gap-2 hover:text-brand transition-colors font-medium"
+                  className="inline-flex items-center gap-2 hover:text-brand-red transition-colors font-medium"
                 >
-                  <Phone className="h-4 w-4 text-brand" />
-                  <span>+91 33 3534 6200 / +91 33 3534 6222</span>
+                  <Phone className="h-4 w-4 text-brand-red" />
+                  <span>+91 33 3534 6200</span>
                 </a>
               </div>
             </div>

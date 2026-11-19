@@ -1135,8 +1135,8 @@ export const SUB_SERVICES_DATA: SubServiceData[] = [
   {
     slug: "it-infrastructure-services",
     title: "IT Infrastructure Services",
-    category: "IT & Custom Solutions",
-    categorySlug: "it-custom-solutions",
+    category: "IT Infrastructure",
+    categorySlug: "it-infrastructure",
     desc: "Acceleron delivers secure, scalable IT infrastructure solutions, combining resilient networking, advanced cybersecurity, and proactive systems management to ensure operational continuity, high availability, and seamless digital growth.",
     overview: "Acceleron delivers secure, scalable IT infrastructure solutions, combining resilient networking, advanced cybersecurity, and proactive systems management to ensure operational continuity, high availability, and seamless digital growth.",
     primaryCtaText: "Secure Your Infrastructure",
@@ -1192,14 +1192,14 @@ export const SUB_SERVICES_DATA: SubServiceData[] = [
   {
     slug: "custom-software-application-development",
     title: "Custom Software Application Development",
-    category: "IT & Custom Solutions",
-    categorySlug: "it-custom-solutions",
+    category: "Custom Software",
+    categorySlug: "software-development",
     desc: "Custom, high-performance software, enterprise applications, and AI-driven solutions designed around unique business needs to streamline workflows and deliver measurable operational impact.",
     overview: "Custom, high-performance software, enterprise applications, and AI-driven solutions designed around unique business needs to streamline workflows and deliver measurable operational impact.",
     primaryCtaText: "Build Your Custom Solution",
     primaryCtaHref: "#consultation",
     secondaryCtaText: "Discuss Your Custom AI Requirement",
-    secondaryCtaHref: "/services/it-custom-solutions/custom-ai-application-development",
+    secondaryCtaHref: "/services/software-development/custom-ai-application-development",
     featuresTitle: "Core Practice Pillars & Solutions",
     features: [
       {
@@ -1249,8 +1249,8 @@ export const SUB_SERVICES_DATA: SubServiceData[] = [
   {
     slug: "custom-ai-application-development",
     title: "Custom AI Application Development",
-    category: "IT & Custom Solutions",
-    categorySlug: "it-custom-solutions",
+    category: "Custom Software",
+    categorySlug: "software-development",
     desc: "Domain-specific AI and machine learning models to automate tasks and unlock business intelligence.",
     overview: "Intelligent AI-driven applications to automate processes and generate insights. We build custom machine learning models, autonomous agent frameworks, and document processing systems that turn data into measurable operational advantages.",
     featuresTitle: "Service Scope & Capabilities",
@@ -1278,8 +1278,8 @@ export const SUB_SERVICES_DATA: SubServiceData[] = [
   {
     slug: "network-security-implementation",
     title: "Network Security Implementation",
-    category: "IT & Custom Solutions",
-    categorySlug: "it-custom-solutions",
+    category: "IT Infrastructure",
+    categorySlug: "it-infrastructure",
     desc: "Zero-trust cybersecurity architectures protecting enterprise networks, remote teams, and OT environments.",
     overview: "Robust cybersecurity architectures to protect your data and network perimeter. We design, deploy, and manage zero-trust boundary defenses, next-generation firewalls, and unified threat management systems tailored for enterprise resilience.",
     featuresTitle: "Service Scope & Capabilities",
@@ -1307,8 +1307,8 @@ export const SUB_SERVICES_DATA: SubServiceData[] = [
   {
     slug: "security-audits",
     title: "Enterprise IT Security Audit and Vulnerability Assessment",
-    category: "IT & Custom Solutions",
-    categorySlug: "it-custom-solutions",
+    category: "IT Infrastructure",
+    categorySlug: "it-infrastructure",
     desc: "Our IT Security Audit and Vulnerability Assessment evaluates network architecture, endpoints, servers, and enterprise systems to identify vulnerabilities, security gaps, and compliance risks before they disrupt business operations.",
     overview: "Our IT Security Audit and Vulnerability Assessment evaluates network architecture, endpoints, servers, and enterprise systems to identify vulnerabilities, security gaps, and compliance risks before they disrupt business operations.",
     primaryCtaText: "Request a Security Audit",
@@ -1364,8 +1364,8 @@ export const SUB_SERVICES_DATA: SubServiceData[] = [
   {
     slug: "it-system-audits",
     title: "Enterprise IT System Audits",
-    category: "IT & Custom Solutions",
-    categorySlug: "it-custom-solutions",
+    category: "IT Infrastructure",
+    categorySlug: "it-infrastructure",
     desc: "In-depth technical evaluations to optimize performance, license expenditure, and tech debt.",
     overview: "In-depth evaluations of your IT infrastructure for performance, efficiency, and alignment. We conduct rigorous assessments of your IT systems, governance controls, cloud spending, and disaster preparedness to ensure maximum ROI and operational resilience.",
     featuresTitle: "Service Scope & Capabilities",

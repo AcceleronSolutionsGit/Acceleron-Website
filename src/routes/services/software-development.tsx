@@ -1,102 +1,161 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowUpRight,
+  ArrowRight,
   Code2,
   Sparkles,
   Cpu,
   CheckCircle2,
-  TrendingUp,
   Layers,
-  ArrowRight,
+  Database,
+  Smartphone,
+  TrendingDown,
+  AlertOctagon,
   Mail,
   Phone,
+  Workflow,
   Check,
-  ChevronDown,
 } from "lucide-react";
-import { useState } from "react";
-import { Reveal, WaveDivider } from "../../components/ui/Animations";
+import { Reveal } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
-import { ProcessFlow } from "../../components/ui/ProductShowcase";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "../../components/ui/accordion";
 import { Link } from "@tanstack/react-router";
 import { getAssetUrl } from "../../lib/assets";
 
 export const Route = createFileRoute("/services/software-development")({
   head: () => ({
     meta: [
-      { title: "Custom Software Development — Acceleron Solutions" },
+      { title: "Bespoke Enterprise Software & Applied AI Engineering | Acceleron Solutions" },
       {
         name: "description",
         content:
-          "Custom, high-performance software, enterprise applications, and AI-driven solutions designed around unique business needs to streamline workflows and deliver measurable operational impact.",
+          "Acceleron architects scalable custom web platforms, domain-specific AI copilots, and cloud-native microservices engineered to streamline complex industrial workflows and deliver quantifiable business ROI.",
       },
     ],
   }),
   component: CustomSoftwareDevelopmentPage,
 });
 
-const PRACTICE_PILLARS = [
+const SOFTWARE_METRICS = [
   {
-    title: "Custom AI Application Development",
-    slug: "custom-ai-application-development",
-    href: "/services/it-custom-solutions/custom-ai-application-development",
-    desc: "Intelligent automation, machine learning models, natural language processing tools, and predictive analytics embedded directly into enterprise workflows to unlock operational efficiency and smarter decision-making.",
-    icon: Sparkles,
-    badge: "APPLIED AI & AUTOMATION",
-    features: [
-      "Intelligent automation & enterprise workflow copilots",
-      "Custom machine learning models & NLP pipelines",
-      "Predictive analytics embedded into business operations",
-      "Autonomous multi-agent swarms for data & document processing",
-    ],
-  },
-  {
-    title: "Bespoke Enterprise Application Development",
-    slug: "custom-software-application-development",
-    href: "/services/it-custom-solutions/custom-software-application-development",
-    desc: "Full-stack web and mobile applications engineered for high scalability, security, and seamless integration with legacy ERP systems.",
-    icon: Code2,
-    badge: "FULL-STACK ENGINEERING",
-    features: [
-      "Full-stack web & mobile apps (React, Node.js, Python, Java)",
-      "Enterprise-grade scalability & zero-trust security",
-      "Seamless integration with SAP, Zoho & legacy ERP platforms",
-      "Role-based access governance & field workforce enablement",
-    ],
-  },
-  {
-    title: "Modernization & API Integration",
-    slug: "modernization-api-integration",
-    href: "/contact#form",
-    desc: "Transforming legacy software architectures into cloud-native microservices with secure, high-throughput API connections.",
-    icon: Cpu,
-    badge: "CLOUD-NATIVE & MICROSERVICES",
-    features: [
-      "Monolithic legacy refactoring into modular microservices",
-      "High-throughput RESTful, GraphQL & event-driven APIs",
-      "Containerized deployment with Kubernetes & CI/CD automation",
-      "Zero-downtime cutover with automated regression testing",
-    ],
-  },
-];
-
-const BUSINESS_BENEFITS = [
-  {
-    title: "Operational Alignment",
-    metric: "100% Tailored",
-    desc: "Precisely aligned software solutions matching exact operational workflows without unnecessary bloat.",
+    value: "100% Tailored",
+    label: "Bespoke Architecture",
+    desc: "Precision-engineered around exact operational workflows with zero commercial software lock-in.",
     icon: CheckCircle2,
   },
   {
-    title: "Competitive Edge",
-    metric: "Proprietary AI",
-    desc: "Competitive differentiation through proprietary digital tools and embedded AI capabilities.",
-    icon: TrendingUp,
+    value: "Enterprise AI",
+    label: "Embedded Intelligence",
+    desc: "Autonomous multi-agent swarms, predictive analytics, and private domain-specific LLM copilots.",
+    icon: Sparkles,
   },
   {
-    title: "Scalable Architecture",
-    metric: "Cloud-Native",
-    desc: "Scalable architecture designed for long-term maintainability and future enterprise growth.",
+    value: "Cloud-Native",
+    label: "Microservices Architecture",
+    desc: "Elastic scalability containerized with Docker and Kubernetes, backed by zero-trust security.",
     icon: Layers,
+  },
+  {
+    value: "SLA-Backed",
+    label: "Production Reliability",
+    desc: "Guaranteed 99.9% uptime SLA, automated test coverage, and 24/7 DevOps AMS maintenance.",
+    icon: Cpu,
+  },
+];
+
+const CLIENT_CHALLENGES = [
+  {
+    title: "Rigid Off-The-Shelf SaaS Workflow Constraints",
+    text: "Pre-packaged software forces enterprises to alter specialized operational logic to fit software constraints rather than maximizing competitive efficiency.",
+    icon: AlertOctagon,
+  },
+  {
+    title: "Fragmented Legacy Silos & Disjointed Databases",
+    text: "Critical operational, manufacturing, and billing data remains isolated across legacy silos, causing costly manual re-entry and delayed business reporting.",
+    icon: Database,
+  },
+  {
+    title: "AI Proof-of-Concept Failures & Hallucination Risks",
+    text: "Generic public AI models fail in enterprise environments due to lack of private data pipelines, security guardrails, and deterministic business logic.",
+    icon: Sparkles,
+  },
+  {
+    title: "Escalating Monolithic Tech Debt & Slow Release Velocity",
+    text: "Aging codebases become brittle over time, introducing critical security vulnerabilities, slow sprint cycles, and high risk during feature rollouts.",
+    icon: TrendingDown,
+  },
+  {
+    title: "Field Workforce Disconnection & Mobile Sync Bottlenecks",
+    text: "Remote engineers, site supervisors, and warehouse teams struggle with clunky portals, zero offline support, and delayed synchronization with ERP backends.",
+    icon: Smartphone,
+  },
+];
+
+const PRACTICE_PILLARS = [
+  {
+    title: "Bespoke Enterprise Web & Mobile Applications",
+    slug: "custom-software-application-development",
+    href: "/services/software-development/custom-software-application-development",
+    badge: "FULL-STACK DIGITAL ENGINEERING",
+    icon: Code2,
+    desc: "High-concurrency web portals and industrial-grade mobile applications built in React, TypeScript, Node.js, Python, and Flutter for seamless multi-device operations.",
+    features: [
+      "Enterprise full-stack web platforms (React, TypeScript, Next.js, Node.js, Go)",
+      "Native & cross-platform mobile apps for field workforce enablement (Flutter, React Native)",
+      "Granular role-based access governance (RBAC), SSO, and multi-factor authentication",
+      "Real-time bidirectional integration with SAP S/4HANA, Zoho, and legacy ERPs",
+    ],
+    deliverable: "Production-ready cloud application, verified source code, and automated test suite.",
+  },
+  {
+    title: "Custom AI & Intelligent Automation Systems",
+    slug: "custom-ai-application-development",
+    href: "/services/software-development/custom-ai-application-development",
+    badge: "APPLIED AI & AGENTIC SWARMS",
+    icon: Sparkles,
+    desc: "Purpose-built machine learning models, autonomous multi-agent coordination swarms, intelligent document processing (IDP), and domain copilots.",
+    features: [
+      "Autonomous multi-agent swarms for complex workflow execution and document parsing",
+      "Predictive analytics engines for preventive maintenance and inventory forecasting",
+      "Intelligent Document Processing (IDP) with OCR and semantic extraction pipelines",
+      "Private domain LLM copilots trained on enterprise knowledge with deterministic guardrails",
+    ],
+    deliverable: "Fine-tuned inferencing API, vectorized knowledge base, and model observability pipeline.",
+  },
+  {
+    title: "Legacy Monolith Modernization & Microservices",
+    slug: "modernization-api-integration",
+    href: "/contact#form",
+    badge: "CLOUD-NATIVE REFACTORING",
+    icon: Cpu,
+    desc: "Transforming rigid monolithic software into modular, containerized microservices architectures that reduce maintenance costs and unlock rapid release cycles.",
+    features: [
+      "Strangler-fig pattern monolith deconstruction into decoupled microservices",
+      "High-throughput RESTful, GraphQL, and event-driven Kafka / RabbitMQ message brokers",
+      "Containerization with Docker, Kubernetes orchestration, and Helm deployment charts",
+      "Automated CI/CD deployment pipelines with zero-downtime canary rollouts",
+    ],
+    deliverable: "Modular microservices topology, automated deployment scripts, and migration audit logs.",
+  },
+  {
+    title: "Enterprise API Middleware & System Integration",
+    slug: "enterprise-api-integration",
+    href: "/contact#form",
+    badge: "SECURE INTEGRATION FABRIC",
+    icon: Layers,
+    desc: "High-throughput API gateways and integration middleware connecting enterprise ERP backends, customer self-service portals, and partner ecosystems.",
+    features: [
+      "Enterprise API gateway engineering with rate-limiting, OAuth2, and mutual TLS",
+      "Real-time transactional webhooks and enterprise event streaming",
+      "Legacy database bridging, automated data cleansing, and ETL pipelines",
+      "Centralized API observability, SLA latency tracking, and error telemetry",
+    ],
+    deliverable: "Documented OpenAPI 3.0 specification, secure gateway, and live sandbox.",
   },
 ];
 
@@ -105,15 +164,15 @@ const PROPRIETARY_IP = [
     name: "WOMS",
     fullName: "Work Order Management System",
     logo: "/woms.png",
-    desc: "Streamlined work order allocation, real-time task tracking, and ERP integration.",
-    stat: "Real-Time Task Tracking",
-    href: "/contact",
+    desc: "Streamlined work order allocation, real-time technician task tracking, and seamless ERP integration.",
+    stat: "Real-Time Tracking",
+    href: "/contact#form",
   },
   {
     name: "QMS",
     fullName: "Workshop Quality Management",
     logo: "/qms.png",
-    desc: "AI-driven defect detection, smart KPI forecasting, and component tracking.",
+    desc: "AI-driven defect detection, smart KPI forecasting, and real-time component traceability.",
     stat: "AI Defect Detection",
     href: "/products/qms",
   },
@@ -121,40 +180,44 @@ const PROPRIETARY_IP = [
     name: "iFSM",
     fullName: "Field Service Management",
     logo: "/IFSM.png",
-    desc: "Digitized field operations reducing call assignment time from 60 mins to under 2 mins.",
-    stat: "60 mins → <2 mins",
-    href: "/contact",
+    desc: "Digitized field operations reducing customer call assignment time from 60 mins to under 2 mins.",
+    stat: "60m → <2m Dispatch",
+    href: "/contact#form",
   },
   {
     name: "e-CAS",
-    fullName: "Compliance System",
+    fullName: "Enterprise Compliance & Audit System",
     logo: "/Acceleron_Short_Logo.png",
-    desc: "Automated compliance scheduling reducing administrative burden by 40%.",
-    stat: "-40% Admin Burden",
-    href: "/contact",
+    desc: "Automated statutory compliance scheduling and audit evidence repository reducing admin burden by 40%.",
+    stat: "-40% Admin Overhead",
+    href: "/contact#form",
   },
 ];
 
-const DELIVERY_STEPS = [
+const DELIVERY_FRAMEWORK = [
   {
     step: "01",
-    title: "Discover & Blueprint",
-    desc: "In-depth analysis of workflows, user journeys, technical constraints, and data schemas.",
+    phase: "Discovery & Architecture Blueprint",
+    desc: "Comprehensive domain modeling, technical constraint mapping, data schema design, and user story definition.",
+    deliverable: "Architecture Blueprint & Wireframes",
   },
   {
     step: "02",
-    title: "Agile Sprint Build",
-    desc: "Iterative bi-weekly delivery cycles building production-grade UI, microservices, and APIs.",
+    phase: "Iterative Agile Sprints & Prototyping",
+    desc: "Bi-weekly sprint cadences delivering production-ready frontend components, microservices, and API contracts.",
+    deliverable: "Sprint Releases & Working Demos",
   },
   {
     step: "03",
-    title: "Security Hardening & VAPT",
-    desc: "Automated unit testing, static/dynamic code scans, stress testing, and zero-trust verification.",
+    phase: "Quality Assurance, VAPT & Stress Testing",
+    desc: "Rigorous automated unit testing, end-to-end regression sweeps, ethical penetration testing, and load simulation.",
+    deliverable: "VAPT Clearance & Test Suite",
   },
   {
     step: "04",
-    title: "Deploy & DevOps AMS",
-    desc: "Containerized CI/CD rollout, user onboarding, and continuous SLA-backed support.",
+    phase: "Containerized CI/CD Rollout & DevOps AMS",
+    desc: "Zero-downtime deployment onto cloud infrastructure, telemetry dashboard provisioning, and 24/7 SLA-driven application support.",
+    deliverable: "Live Production Release & SLA AMS",
   },
 ];
 
@@ -170,318 +233,479 @@ const CLIENT_SHOWCASE = [
   { name: "Viacom18", logo: "/clientele/uniform/viacom-18.png" },
 ];
 
-function CustomSoftwareDevelopmentPage() {
-  const [showAllPlatforms, setShowAllPlatforms] = useState(false);
+const FAQS = [
+  {
+    q: "How does Acceleron ensure full intellectual property (IP) and source code ownership?",
+    a: "All bespoke software engineered by Acceleron is 100% owned by the client upon project completion. We transfer complete proprietary rights, source code repositories, design artifacts, and deployment keys with zero third-party licensing dependencies or recurring platform royalties.",
+  },
+  {
+    q: "Can your custom applications integrate with our existing SAP or ERP systems?",
+    a: "Yes. Our engineering practice specializes in building secure, bidirectional connectors into SAP ECC, S/4HANA, Zoho, and legacy databases utilizing standard RFC, BAPI, OData, and custom RESTful API middleware for seamless real-time data flow.",
+  },
+  {
+    q: "What software development methodology and tech stack do you utilize?",
+    a: "We follow Agile/Scrum with bi-weekly sprint reviews and continuous integration. Our modern stack includes TypeScript, React, Next.js, Node.js, Python, Java, Go, PostgreSQL, Redis, Docker, and Kubernetes hosted securely on AWS, Azure, or GCP.",
+  },
+  {
+    q: "How do you approach data privacy and security when building Custom AI solutions?",
+    a: "We build enterprise AI applications using private cloud inferencing and secure Retrieval-Augmented Generation (RAG). Your proprietary enterprise data is never used to train public foundational models, and all interactions comply with strict ISO 27001 and DPDP guidelines.",
+  },
+  {
+    q: "What warranty and post-launch maintenance support does Acceleron provide?",
+    a: "Every project includes a post-launch warranty period followed by customizable Application Management Services (AMS) SLAs covering 24/7 bug triage, performance tuning, security patching, and continuous feature enhancement.",
+  },
+];
 
+function CustomSoftwareDevelopmentPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
-      {/* SECTION 1: HERO */}
+    <main className="relative min-h-screen overflow-x-clip bg-background">
+      {/* ═══════════════════ FIXED CURTAIN HERO BANNER ═══════════════════ */}
       <PageHero
-        badge="CUSTOM SOFTWARE & ENTERPRISE ENGINEERING"
-        title="Custom Software Development"
-        subtitle="Custom, high-performance software, enterprise applications, and AI-driven solutions designed around unique business needs to streamline workflows and deliver measurable operational impact."
+        badge="DIGITAL PRODUCT ENGINEERING & APPLIED AI"
+        title="Custom Software Development & Enterprise AI Solutions"
+        subtitle="Acceleron architects scalable custom web platforms, domain-specific AI copilots, and cloud-native microservices engineered to streamline complex industrial workflows and deliver quantifiable business ROI."
         breadcrumbs={[
           { label: "Services", href: "/services" },
-          { label: "Custom Software Development" },
+          { label: "Custom Software" },
         ]}
         image="/IT & Custom Solutions/IT & Custom Solutions - Acceleron Solutions.png"
-        ctaText="Build Your Custom Solution"
+        ctaText="Initiate Engineering Scoping"
         ctaHref="/contact#form"
-        secondaryCtaText="Explore Custom AI"
-        secondaryCtaHref="/services/it-custom-solutions/custom-ai-application-development"
+        secondaryCtaText="Explore Applied AI"
+        secondaryCtaHref="/services/software-development/custom-ai-application-development"
       />
 
-      {/* SECTION 2: BUSINESS BENEFITS */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-12 sm:py-16 -mt-8 sm:-mt-12">
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
-          {BUSINESS_BENEFITS.map((benefit, idx) => (
-            <Reveal key={benefit.title} delay={idx * 0.1} className="h-full">
-              <div className="rounded-3xl border border-border/70 bg-card/95 backdrop-blur-md p-6 sm:p-8 h-full shadow-elevated hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="h-12 w-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
-                      <benefit.icon className="h-6 w-6" />
-                    </div>
-                    <span className="text-xs font-mono font-bold text-brand px-2.5 py-1 rounded-full bg-brand/10">
-                      {benefit.metric}
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-foreground mb-2">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {benefit.desc}
-                  </p>
+      {/* ═══════════════════ CONTINUOUS CURTAIN SHEET ═══════════════════ */}
+      <div className="relative z-10 bg-background w-full">
+        {/* ═══════════════════ SECTION 1: KEY METRICS ═══════════════════ */}
+        <section className="relative bg-background py-10 sm:py-14 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-border/60 gap-4">
+              <div>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-1">
+                  Engineering Track Record
                 </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground">
+                  Key Metrics Driving Enterprise Impact
+                </h2>
               </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 3: CORE PRACTICE PILLARS & SOLUTIONS */}
-      <section id="offerings" className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-12 sm:py-20">
-        <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-              Core Practice Pillars & Solutions
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Enterprise Software <span className="text-gradient">Engineered for Scale</span>
-            </h2>
-            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
-              From applied artificial intelligence and bespoke full-stack applications to cloud modernization, we architect digital systems that drive measurable operational performance.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
-          {PRACTICE_PILLARS.map((pillar, i) => (
-            <Reveal key={pillar.slug} delay={i * 0.1} className="h-full">
-              <div className="rounded-3xl border border-border/70 bg-card p-7 sm:p-8 h-full transition-all duration-300 hover:border-brand/40 hover:shadow-elevated hover:-translate-y-1 flex flex-col justify-between group">
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="h-12 w-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <pillar.icon className="h-6 w-6" />
-                    </div>
-                    <span className="text-xs font-mono font-bold text-muted-foreground/60 group-hover:text-brand transition-colors">
-                      0{i + 1}
-                    </span>
-                  </div>
-
-                  <div className="text-xs font-bold uppercase tracking-wider text-brand-red mb-2">
-                    {pillar.badge}
-                  </div>
-
-                  <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-brand transition-colors">
-                    {pillar.title}
-                  </h3>
-
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                    {pillar.desc}
-                  </p>
-
-                  <div className="space-y-2.5 pt-4 border-t border-border/50 mb-6">
-                    <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground/80 mb-2">
-                      Key Capabilities
-                    </div>
-                    {pillar.features.map((feat, fIdx) => (
-                      <div key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground/80">
-                        <Check className="h-4 w-4 text-brand shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-border/50">
-                  <Link
-                    to={pillar.href as any}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white px-5 py-2.5 text-xs sm:text-sm font-bold shadow-md shadow-red-600/30 hover:shadow-lg hover:shadow-red-600/50 hover:from-red-500 hover:to-rose-500 transition-all w-full sm:w-auto"
-                  >
-                    <span>Learn More & Solutions</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 4: PROPRIETARY IP SHOWCASE */}
-      <section className="relative overflow-hidden bg-muted/20 py-14 sm:py-20 border-y border-border/50">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
-          <Reveal>
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                Proprietary IP & Platforms
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
-                Proven Custom Platforms <span className="text-gradient">Built by Acceleron</span>
-              </h2>
-              <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-                Explore pre-engineered enterprise frameworks and custom digital platforms deployed across heavy industries and enterprise operations.
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
+                Positioned to deliver bespoke digital craftsmanship, production-ready AI models, and mission-critical high-scale reliability.
               </p>
             </div>
-          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PROPRIETARY_IP.map((ip, i) => (
-              <div key={ip.name} className={i >= 3 && !showAllPlatforms ? "hidden sm:block h-full" : "block h-full"}>
-                <Reveal delay={i * 0.08} className="h-full">
-                  <Link to={ip.href as any} className="block h-full group">
-                    <div className="rounded-3xl border border-border/70 bg-card p-6 h-full shadow-soft hover:shadow-elevated hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between mb-4">
-                          <div className="h-12 w-28 rounded-xl bg-slate-900 dark:bg-slate-950 px-3 py-2 border border-slate-700/60 dark:border-slate-800 shadow-md flex items-center justify-center group-hover:border-brand/40 transition-colors">
-                            <img
-                              src={getAssetUrl(ip.logo)}
-                              alt={ip.name}
-                              loading="lazy"
-                              decoding="async"
-                              className="h-full w-full object-contain"
-                            />
-                          </div>
-                          <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {SOFTWARE_METRICS.map((metric, idx) => (
+                <Reveal key={metric.label} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center">
+                          <metric.icon className="h-4 w-4" />
                         </div>
-
-                        <div className="mb-2">
-                          <div className="text-xs font-bold uppercase tracking-wider text-brand-red">
-                            {ip.name}
-                          </div>
-                          <h3 className="text-lg font-bold text-foreground group-hover:text-brand transition-colors">
-                            {ip.fullName}
-                          </h3>
-                        </div>
-
-                        <div className="inline-block px-2.5 py-1 rounded-md bg-brand/10 text-brand text-[11px] font-bold mb-3">
-                          {ip.stat}
-                        </div>
-
-                        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                          {ip.desc}
-                        </p>
-                      </div>
-
-                      <div className="mt-5 pt-3.5 border-t border-border/50 flex items-center justify-between">
-                        <span className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white px-4 py-2 text-xs font-bold shadow-md shadow-red-600/25 group-hover:shadow-red-600/40 group-hover:from-red-500 group-hover:to-rose-500 transition-all w-full sm:w-auto">
-                          <span>Explore Solution</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                        <span className="text-[10px] font-mono text-muted-foreground uppercase">
+                          Standard
                         </span>
                       </div>
+                      <div className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight mb-1">
+                        {metric.value}
+                      </div>
+                      <div className="text-xs sm:text-sm font-semibold text-foreground mb-1.5 leading-snug">
+                        {metric.label}
+                      </div>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {metric.desc}
+                      </p>
                     </div>
-                  </Link>
+                  </div>
                 </Reveal>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
+        </section>
 
-          {PROPRIETARY_IP.length > 3 && (
-            <div className="sm:hidden pt-5 text-center">
-              <button
-                type="button"
-                onClick={() => setShowAllPlatforms(!showAllPlatforms)}
-                className="inline-flex items-center gap-2 text-xs font-bold text-brand-red hover:text-red-700 py-2.5 px-5 rounded-full border border-brand-red/30 bg-brand-red/5 hover:bg-brand-red/10 shadow-sm transition-all cursor-pointer"
-                aria-expanded={showAllPlatforms}
-              >
-                <span>{showAllPlatforms ? "Show fewer platforms" : `+ View ${PROPRIETARY_IP.length - 3} more platform`}</span>
-                <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${showAllPlatforms ? "rotate-180" : ""}`} />
-              </button>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* SECTION 5: HOW WE DELIVER */}
-      <WaveDivider from="white" to="dark" />
-
-      <section className="section-dark container mx-auto px-6 max-w-7xl relative z-10 py-20 sm:py-24">
-        <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-              Delivery Methodology
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-              How We <span className="text-gradient">Deliver</span>
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg">
-              Our proven engineering lifecycle guarantees zero operational disruption, enterprise-grade security, and transparent sprint milestones.
-            </p>
-          </div>
-        </Reveal>
-        <ProcessFlow steps={DELIVERY_STEPS} />
-      </section>
-
-      <WaveDivider from="dark" to="white" />
-
-      {/* SECTION 6: CLIENT SHOWCASE */}
-      <section className="relative overflow-hidden bg-muted/20 py-14 sm:py-20 border-y border-border/50">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
-          <Reveal>
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                Proven Client Impact
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
-                Delivering Digital Excellence for <span className="text-gradient">Global Enterprises</span>
-              </h2>
-              <p className="text-base text-muted-foreground max-w-2xl mx-auto">
-                Trusted by heavy industry leaders, multinational conglomerates, and fast-growing organizations.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-6">
-            {CLIENT_SHOWCASE.map((client, idx) => (
-              <Reveal key={client.name} delay={idx * 0.05}>
-                <div className="group flex items-center justify-center p-4 sm:p-5 rounded-2xl border border-border/70 bg-white/95 dark:bg-card/90 backdrop-blur-md hover:border-brand/50 hover:shadow-glow hover:-translate-y-0.5 transition-all h-28 sm:h-32 text-center">
-                  {client.logo ? (
-                    <img
-                      src={getAssetUrl(client.logo)}
-                      alt={client.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="max-h-14 sm:max-h-16 max-w-[85%] object-contain filter transition-transform group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="text-base sm:text-lg font-black tracking-wider text-foreground group-hover:text-brand transition-colors">
-                      {client.name}
-                    </div>
-                  )}
+        {/* ═══════════════════ SECTION 2: STRATEGIC CLIENT CHALLENGES ═══════════════════ */}
+        <section className="relative py-12 sm:py-16 bg-muted/20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Critical Enterprise Challenges
                 </div>
               </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                  Overcoming Software Bottlenecks &amp; Operational Friction
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+                  Off-the-shelf software rarely accommodates complex industrial business logic. Our bespoke engineering practice solves process fragmentation through tailor-made digital systems.
+                </p>
+              </Reveal>
+            </div>
 
-      {/* SECTION 7: BOTTOM CTA */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 text-center">
-        <Reveal>
-          <div className="rounded-3xl border border-brand/40 bg-brand-gradient/10 p-8 sm:p-12 md:p-16 backdrop-blur-xl relative overflow-hidden shadow-glow max-w-5xl mx-auto">
-            <div className="relative z-10 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red">
-                Next Steps
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-                Build Your Custom <span className="text-gradient">Enterprise Solution</span>
-              </h2>
-              <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                Schedule a consultation with our senior solution architects to evaluate your software, AI, or modernization roadmap.
-              </p>
-
-              <div className="pt-2">
-                <Link
-                  to="/contact"
-                  hash="form"
-                  className="btn btn-primary btn-lg inline-flex items-center gap-2 shadow-lg shadow-brand-red/20"
-                >
-                  Consult with Our Architects <ArrowUpRight className="h-5 w-5" />
-                </Link>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs sm:text-sm text-foreground/80 border-t border-border/50 max-w-md mx-auto">
-                <a
-                  href="mailto:enquiry@acceleronsolutions.io"
-                  className="inline-flex items-center gap-2 hover:text-brand transition-colors font-medium"
-                >
-                  <Mail className="h-4 w-4 text-brand" />
-                  <span>enquiry@acceleronsolutions.io</span>
-                </a>
-                <span className="text-border">|</span>
-                <a
-                  href="tel:+913335346222"
-                  className="inline-flex items-center gap-2 hover:text-brand transition-colors font-medium"
-                >
-                  <Phone className="h-4 w-4 text-brand" />
-                  <span>+91 33 3534 6222</span>
-                </a>
-              </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {CLIENT_CHALLENGES.map((challenge, idx) => (
+                <Reveal key={challenge.title} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="h-7 w-7 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                          <challenge.icon className="h-3.5 w-3.5" />
+                        </div>
+                        <span className="text-[10px] font-mono font-semibold text-muted-foreground uppercase">
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 leading-snug">
+                        {challenge.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {challenge.text}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </div>
-        </Reveal>
-      </section>
+        </section>
+
+        {/* ═══════════════════ SECTION 3: CORE PRACTICE PILLARS & SOLUTIONS ═══════════════════ */}
+        <section id="offerings" className="relative py-12 sm:py-20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 pb-4 border-b border-border/60 gap-4">
+              <div>
+                <Reveal>
+                  <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-1">
+                    Specialized Software Disciplines
+                  </div>
+                </Reveal>
+                <Reveal delay={0.05}>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+                    Core Practice Capabilities &amp; Solutions
+                  </h2>
+                </Reveal>
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
+                From bespoke full-stack applications and applied AI copilots to microservices modernization and enterprise integration fabrics.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {PRACTICE_PILLARS.map((pillar, idx) => (
+                <Reveal key={pillar.slug} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-xl border border-border/80 bg-card p-6 sm:p-7 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs group">
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center gap-2">
+                          <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center group-hover:text-brand-red transition-colors">
+                            <pillar.icon className="h-4 w-4" />
+                          </div>
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-brand-red font-semibold">
+                            {pillar.badge}
+                          </span>
+                        </div>
+                        <span className="text-xs font-mono font-semibold text-muted-foreground/60">
+                          0{idx + 1}
+                        </span>
+                      </div>
+
+                      <h3 className="text-base sm:text-lg font-bold text-foreground mb-2 group-hover:text-brand-red transition-colors">
+                        {pillar.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
+                        {pillar.desc}
+                      </p>
+
+                      <div className="space-y-2 pt-4 border-t border-border/60 mb-5">
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                          Execution Scope
+                        </div>
+                        {pillar.features.map((feat, fIdx) => (
+                          <div key={fIdx} className="flex items-start gap-2 text-xs text-foreground/90">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                            <span>{feat}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-border/60 flex items-center justify-between">
+                      <div className="text-[11px] text-muted-foreground font-mono hidden sm:block">
+                        Deliverable: {pillar.deliverable.split(",")[0]}
+                      </div>
+                      <Link
+                        to={pillar.href as any}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark transition-colors ml-auto"
+                      >
+                        <span>Explore Solution</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 4: PROPRIETARY IP & PLATFORMS ═══════════════════ */}
+        <section className="relative py-12 sm:py-16 bg-muted/20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Accelerated Frameworks
+                </div>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                  Proprietary Enterprise IP &amp; Platforms
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
+                  Battle-tested digital platforms and domain frameworks developed by Acceleron to accelerate enterprise deployment and reduce development cycles.
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {PROPRIETARY_IP.map((ip, idx) => (
+                <Reveal key={ip.name} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs group">
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="h-10 w-24 rounded-md bg-muted px-2 py-1 flex items-center justify-center border border-border/60">
+                          <img
+                            src={getAssetUrl(ip.logo)}
+                            alt={ip.name}
+                            loading="lazy"
+                            decoding="async"
+                            className="max-h-full max-w-full object-contain"
+                          />
+                        </div>
+                        <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-brand-red/10 text-brand-red">
+                          {ip.stat}
+                        </span>
+                      </div>
+
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-brand-red font-semibold mb-1">
+                        {ip.name}
+                      </div>
+
+                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 leading-snug group-hover:text-brand-red transition-colors">
+                        {ip.fullName}
+                      </h3>
+
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {ip.desc}
+                      </p>
+                    </div>
+
+                    <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between">
+                      <Link
+                        to={ip.href as any}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark transition-colors ml-auto"
+                      >
+                        <span>View Details</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 5: DELIVERY METHODOLOGY ═══════════════════ */}
+        <section className="relative py-12 sm:py-20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Engineering Lifecycle
+                </div>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                  Phased Software Delivery Framework
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
+                  Our structured 4-phase agile engineering framework ensures transparent sprint cadences, automated test coverage, and seamless production cutovers.
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {DELIVERY_FRAMEWORK.map((step, idx) => (
+                <Reveal key={step.step} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                    <div>
+                      <div className="text-xs font-mono font-semibold text-brand-red mb-2">
+                        Phase {step.step}
+                      </div>
+                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 leading-snug">
+                        {step.phase}
+                      </h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+                        {step.desc}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-border/60">
+                      <div className="text-[10px] font-mono text-muted-foreground uppercase">
+                        Deliverable
+                      </div>
+                      <div className="text-xs font-medium text-foreground mt-0.5">
+                        {step.deliverable}
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 6: CLIENT SHOWCASE ═══════════════════ */}
+        <section className="relative py-12 sm:py-16 bg-muted/20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Proven Enterprise Impact
+                </div>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+                  Delivering Digital Excellence for Industry Leaders
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
+                  Trusted by heavy engineering giants, manufacturing leaders, and high-growth digital organizations.
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+              {CLIENT_SHOWCASE.map((client, idx) => (
+                <Reveal key={client.name} delay={idx * 0.03}>
+                  <div className="group flex items-center justify-center p-4 rounded-lg border border-border/70 bg-card hover:border-slate-400 dark:hover:border-slate-600 transition-colors h-24 sm:h-28 text-center shadow-2xs">
+                    {client.logo ? (
+                      <img
+                        src={getAssetUrl(client.logo)}
+                        alt={client.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="max-h-12 max-w-[80%] object-contain filter transition-transform group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="text-sm font-bold tracking-wider text-foreground group-hover:text-brand-red transition-colors">
+                        {client.name}
+                      </div>
+                    )}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 7: FREQUENTLY ASKED QUESTIONS ═══════════════════ */}
+        <section className="relative py-14 sm:py-20 border-b border-border">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <div className="text-center mb-10 sm:mb-14">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Advisory &amp; FAQ
+                </div>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+                  Frequently Asked Questions
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
+                  Key considerations regarding IP ownership, ERP integration, development methodology, and post-launch AMS.
+                </p>
+              </Reveal>
+            </div>
+
+            <Reveal>
+              <Accordion type="single" collapsible className="w-full space-y-3">
+                {FAQS.map((faq, i) => (
+                  <AccordionItem
+                    key={i}
+                    value={`faq-${i}`}
+                    className="rounded-lg border border-border/70 bg-card px-5 data-[state=open]:border-slate-400 dark:data-[state=open]:border-slate-600 transition-colors shadow-2xs"
+                  >
+                    <AccordionTrigger className="text-sm sm:text-base font-semibold text-foreground hover:no-underline py-4 text-left">
+                      {faq.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-xs sm:text-sm text-muted-foreground leading-relaxed pb-4 pt-1 border-t border-border/50">
+                      {faq.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 8: EXECUTIVE CONSULTATION PANEL ═══════════════════ */}
+        <section className="relative py-14 sm:py-20">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <Reveal>
+              <div className="rounded-xl border border-border bg-card p-8 sm:p-12 text-center shadow-xs">
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-3">
+                  Initiate Engagement
+                </div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-3">
+                  Schedule an Enterprise Software Scoping Session
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-6">
+                  Engage directly with our senior software architects and AI engineers to evaluate your product roadmap, design custom ERP integration middleware, or scope bespoke enterprise applications.
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <Link
+                    to="/contact"
+                    hash="form"
+                    className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors"
+                  >
+                    <span>Schedule Architecture Session</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href="mailto:enquiry@acceleronsolutions.io"
+                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background hover:bg-muted px-5 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
+                  >
+                    <Mail className="h-4 w-4 text-brand-red" />
+                    <span>enquiry@acceleronsolutions.io</span>
+                  </a>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-border/70 flex flex-wrap items-center justify-center gap-6 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                  <span>Gainwell Lineage</span>
+                  <span>•</span>
+                  <span>Full IP Ownership</span>
+                  <span>•</span>
+                  <span>Direct Dial: +91 33 3534 6222</span>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

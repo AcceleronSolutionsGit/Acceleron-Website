@@ -88,7 +88,7 @@ function GalleryPage() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       {/* PAGE HEADER & INTRODUCTION */}
       <PageHero
         badge="VISUAL SHOWCASE • WORKSPACES &amp; CULTURE"

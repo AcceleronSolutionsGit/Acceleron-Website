@@ -16,7 +16,7 @@ function BlogDetailPage() {
   const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       <PageHero
         title={post.title}
         subtitle={post.excerpt}

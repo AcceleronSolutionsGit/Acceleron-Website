@@ -1,138 +1,186 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Reveal, WaveDivider } from "../../components/ui/Animations";
-import { ArrowUpRight, MapPin, CheckCircle, Sparkles } from "lucide-react";
-import { UIMockup, ProcessFlow } from "../../components/ui/ProductShowcase";
-import { PageHero } from "../../components/ui/PageHero";
-import { getAssetUrl } from "../../lib/assets";
+import {
+  MapPin,
+  Compass,
+  CheckCircle2,
+  BarChart3,
+  Sparkles,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  ProductDetailTemplate,
+  type ProductDetailData,
+} from "../../components/products/ProductDetailTemplate";
 
 export const Route = createFileRoute("/products/pjp")({
-  component: ProductPage,
+  head: () => ({
+    meta: [
+      {
+        title:
+          "PJP & Route Optimization - Field Force Management | Acceleron Solutions",
+      },
+      {
+        name: "description",
+        content:
+          "Automated Route Optimization and Permanent Journey Plan (PJP) platform empowering sales and field service teams with GPS check-ins, dynamic routing, and anti-fraud mileage audits.",
+      },
+    ],
+  }),
+  component: PJPProductPage,
 });
 
-function ProductPage() {
-  return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
-      <PageHero
-        title="Automated Route Optimization and Real-Time Field Execution"
-        subtitle="Empower sales and field engineering teams with GPS-backed journey plans, automated check-ins, and live visit reports."
-        breadcrumbs={[{ label: "Products", href: "/products" }, { label: "PJP / IFSM" }]}
-        image="/products/featured-applications/Intelligent Feild Service Management.png"
-      />
+const PJP_DATA: ProductDetailData = {
+  badge: "CX SOLUTIONS • FIELD FORCE & ROUTE PLANNING",
+  title: "PJP & Field Force Management",
+  subtitle:
+    "Empower sales representatives and field engineering teams with GPS-backed journey plans, automated dealer check-ins, dynamic exception handling, and real-time field performance reporting.",
+  categoryTitle: "CX Solutions",
+  categoryHref: "/products/cx-solutions",
+  productName: "PJP / Route Optimization",
+  heroImage: "/products/featured-applications/Intelligent Feild Service Management.png",
 
-      {/* Problem & Solution */}
-      <section className="section-dark container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20 lg:py-24">
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16">
-          <Reveal delay={0.1}>
-            <div className="rounded-3xl border border-border/50 bg-muted/20 p-6 sm:p-10 h-full">
-              <h2 className="text-2xl font-bold text-foreground mb-4">The Problem</h2>
-              <p className="text-muted-foreground leading-relaxed text-lg">Sales reps lose hours planning travel schedules, while managers suffer from manual mileage reporting fraud, poor dealer coverage, and a lack of real-time market visibility.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <div className="rounded-3xl border border-brand/30 bg-brand/5 p-6 sm:p-10 h-full shadow-glow">
-              <h2 className="text-2xl font-bold text-brand mb-4">The Solution</h2>
-              <p className="text-foreground leading-relaxed text-lg">A centralized field tracking app that automatically maps efficient routes and verifies dealer visits.</p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+  overviewBadge: "Operational Framework",
+  overviewTitle: "Automated Route Optimization & Real-Time Field Execution",
+  overviewDesc:
+    "Sales representatives lose valuable hours planning travel itineraries while managers suffer from manual mileage fraud, uneven dealer coverage, and lack of real-time market visibility. Acceleron's PJP platform maps optimized travel corridors, validates agent physical presence through geo-fenced check-ins, and synchronizes field visit intelligence directly into ERP CRM pipelines.",
+  highlights: [
+    {
+      title: "Geo-Fenced Check-Ins",
+      desc: "Strict presence verification & anti-fraud",
+      icon: CheckCircle2,
+    },
+    {
+      title: "AI Route Optimization",
+      desc: "Minimizes transit time & fuel expenses",
+      icon: ShieldCheck,
+    },
+  ],
 
-      <WaveDivider from="dark" to="white" />
+  atAGlance: {
+    badge: "PJP At A Glance",
+    title: "Transforming Field Sales Operations",
+    bullets: [
+      "Eliminates fake mileage claims and manual attendance logs.",
+      "Dynamically optimizes daily client itineraries based on route traffic.",
+      "Enables instant on-ground visit exception requests and approvals.",
+      "Pushes customer visit notes directly into SalesOrbit CRM pipelines.",
+    ],
+    ctaText: "Request Technical Consultation",
+    ctaHref: "/contact",
+  },
 
-      {/* Key Features & AI */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20 lg:py-24">
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16">
-          <Reveal>
-            <div>
-              <h2 className="text-3xl font-bold text-foreground mb-8">Key Features</h2>
-              <div className="space-y-6">
-                {[{"title":"Verify Visit Check-Ins","desc":"GPS tracking combined with strict geo-fenced checks prevents fake visit reporting."},{"title":"Dynamic Exception Handling","desc":"On-ground agents can instantly reschedule visits and request real-time approvals from managers."},{"title":"Performance Dashboards","desc":"Gives managers immediate analytical visibility into coverage, target achievements, and rep productivity."}].map((f, i) => (
-                  <div key={i} className="flex gap-4">
-                    <CheckCircle className="h-6 w-6 text-brand shrink-0 mt-1" />
-                    <div>
-                      <h4 className="text-lg font-bold text-foreground mb-1">{f.title}</h4>
-                      <p className="text-muted-foreground">{f.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
+  capabilitiesBadge: "Capabilities & Features",
+  capabilitiesTitle: "Core Capabilities & Telematics Modules",
+  capabilitiesDesc:
+    "Field-proven tools enabling territory managers and on-ground teams to maximize client face-time and eliminate operational friction.",
+  capabilities: [
+    {
+      title: "Verify Visit Check-Ins",
+      desc: "GPS tracking combined with strict geo-fenced validation prevents fake visit reporting and ensures physical customer engagement.",
+      icon: MapPin,
+      metric: "Strict Geo-Fence",
+    },
+    {
+      title: "Dynamic Exception Handling",
+      desc: "On-ground agents can instantly reschedule visits, log customer unavailability, and request real-time approvals from managers.",
+      icon: Compass,
+      metric: "Instant Approvals",
+    },
+    {
+      title: "Performance Dashboards",
+      desc: "Gives managers immediate analytical visibility into territory coverage, quota achievements, and individual rep productivity.",
+      icon: BarChart3,
+      metric: "Live P&L Tracking",
+    },
+    {
+      title: "AI Expense & Fraud Control",
+      desc: "Cross-references actual GPS distance covered with logged travel expense claims to flag anomalies automatically.",
+      icon: Sparkles,
+      metric: "Audit Automated",
+    },
+  ],
 
-          <Reveal delay={0.2}>
-            <div>
-              <h2 className="text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
-                <Sparkles className="h-8 w-8 text-amber-500" />
-                AI Intelligence Features
-              </h2>
-              <div className="space-y-6">
-                {[{"title":"AI-Powered Smart PJP Creation","desc":"Automatically structures weekly visit calendars by cross-referencing dealer values and sales targets."},{"title":"AI Route Optimization","desc":"Recommends the absolute fastest route choices based on active traffic patterns, priorities, and schedules."},{"title":"AI Expense & Fraud Control","desc":"Cross-references actual GPS distance covered with logged expense claims to flag anomalies automatically."}].map((f, i) => (
-                  <div key={i} className="flex gap-4 p-6 rounded-2xl border border-amber-500/20 bg-amber-500/5">
-                    <Sparkles className="h-6 w-6 text-amber-500 shrink-0 mt-1" />
-                    <div>
-                      <h4 className="text-lg font-bold text-foreground mb-1">{f.title}</h4>
-                      <p className="text-muted-foreground">{f.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+  workflowBadge: "Operational Process",
+  workflowTitle: "5-Step Automated Field Journey Lifecycle",
+  workflowDesc:
+    "From weekly journey plan scheduling to GPS-guided navigation, geo-verified check-in, on-site reporting, and mileage reconciliation.",
+  workflowSteps: [
+    {
+      step: "01",
+      title: "Target & Territory Planning",
+      desc: "AI structures weekly dealer visit calendars based on revenue quotas, account priority, and geography.",
+    },
+    {
+      step: "02",
+      title: "Guided Navigation",
+      desc: "Agent follows recommended route corridors optimized for active traffic and multi-stop deliveries.",
+    },
+    {
+      step: "03",
+      title: "Geo-Fenced Check-In",
+      desc: "Strict perimeter validation confirms physical agent arrival before visit forms unlock.",
+    },
+    {
+      step: "04",
+      title: "Visit Logging & Orders",
+      desc: "Agent captures customer feedback, parts requirements, or competitor intel directly on mobile.",
+    },
+    {
+      step: "05",
+      title: "Mileage Audit & Sync",
+      desc: "Actual distance audited against fuel reimbursement rules, and notes sync directly to SalesOrbit CRM.",
+    },
+  ],
 
-      <WaveDivider from="white" to="dark" flip />
+  benefitsBadge: "Delivered Value",
+  benefitsTitle: "Measurable Business Benefits",
+  benefitsDesc:
+    "Concrete field efficiency enhancements and travel cost savings delivered across distributed commercial operations.",
+  benefits: [
+    {
+      title: "Faster Route Execution",
+      metric: "+35% Coverage",
+      desc: "Increased daily customer touchpoints through intelligent route optimization and reduced transit delay.",
+    },
+    {
+      title: "Zero Expense Fraud",
+      metric: "100% Audited",
+      desc: "Elimination of padded mileage claims through continuous satellite distance verification.",
+    },
+    {
+      title: "Real-Time Market Intel",
+      metric: "Instant Sync",
+      desc: "Immediate visibility into field stock levels, dealer sentiment, and competitive market pricing.",
+    },
+    {
+      title: "Proactive Territory Governance",
+      metric: "Quota Harmony",
+      desc: "Guaranteed balanced coverage across remote and urban dealer networks.",
+    },
+  ],
 
-      {/* UI Mockup & Flow */}
-      <section className="section-dark container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20 lg:py-24">
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
-          <Reveal>
-            <UIMockup title="Field Agent Route App" accentColor="#6366f1">
-              <div className="space-y-4">
-                <div className="bg-muted/30 border border-border/50 rounded-xl p-4">
-                   <div className="text-xs uppercase tracking-widest text-muted-foreground mb-4">Today's Itinerary</div>
-                   <div className="space-y-4 relative before:absolute before:inset-y-0 before:left-3.5 before:w-0.5 before:bg-border">
-                     <div className="relative pl-10">
-                       <div className="absolute left-1 top-1 h-5 w-5 rounded-full bg-emerald-500 flex items-center justify-center border-2 border-background z-10">
-                         <CheckCircle className="h-3 w-3 text-white" />
-                       </div>
-                       <div className="bg-background rounded-lg p-3 border border-border text-sm">
-                         <div className="font-bold text-foreground">Raj Hardware Stores</div>
-                         <div className="text-xs text-muted-foreground">Visited: 09:15 AM (Geo-verified)</div>
-                       </div>
-                     </div>
-                     <div className="relative pl-10">
-                       <div className="absolute left-1 top-1 h-5 w-5 rounded-full bg-brand flex items-center justify-center border-2 border-background z-10 shadow-glow">
-                         <div className="h-2 w-2 rounded-full bg-white animate-pulse" />
-                       </div>
-                       <div className="bg-brand/10 rounded-lg p-3 border border-brand/30 text-sm shadow-soft">
-                         <div className="font-bold text-brand">Pioneer Construction</div>
-                         <div className="text-xs text-muted-foreground mb-2">ETA: 11:30 AM (2.4 km away)</div>
-                         <div className="w-full py-1.5 bg-brand text-white text-xs text-center rounded font-bold cursor-pointer">Start Journey</div>
-                       </div>
-                     </div>
-                   </div>
-                </div>
-              </div>
-            </UIMockup>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <div>
-              <h2 className="text-3xl font-bold text-foreground mb-6">How It Works</h2>
-              <p className="text-muted-foreground mb-10 text-lg">Intelligent planning combined with strict geo-fenced enforcement ensures field reps maximize their time selling instead of driving.</p>
-              <ProcessFlow 
-                accentColor="#6366f1"
-                steps={[
-                  { step: "01", title: "Plan", desc: "AI generates optimal daily visit schedule based on targets" },
-                  { step: "02", title: "Navigate", desc: "Agent follows fastest route to designated dealer" },
-                  { step: "03", title: "Check-In", desc: "Strict geo-fence validates physical agent presence" },
-                  { step: "04", title: "Report", desc: "Visit outcome and distance logged automatically" }
-                ]}
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </main>
-  );
+  relatedProducts: [
+    {
+      name: "SalesOrbit CRM",
+      badge: "Dealership Sales",
+      desc: "Lead-to-deal pipeline tracking and quotation management for heavy machinery.",
+      href: "/products/salesorbit",
+    },
+    {
+      name: "iFMS Field Management",
+      badge: "Service Dispatch",
+      desc: "Intelligent field service dispatch, mobile job cards, and equipment telemetry.",
+      href: "/products/ifms",
+    },
+    {
+      name: "Vanijya Billing & Invoicing",
+      badge: "Commercial O2C",
+      desc: "Commercial transaction and automated billing platform integrated with core ERP.",
+      href: "/products/vanijya",
+    },
+  ],
+};
+
+function PJPProductPage() {
+  return <ProductDetailTemplate data={PJP_DATA} />;
 }

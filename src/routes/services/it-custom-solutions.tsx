@@ -182,7 +182,7 @@ function ITCustomSolutionsPage() {
   const [showAllPractices, setShowAllPractices] = useState(false);
   const [showAllPlatforms, setShowAllPlatforms] = useState(false);
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       {/* SECTION 1: HERO BANNER */}
       <PageHero
         title="Custom Technology for Enterprise Needs"

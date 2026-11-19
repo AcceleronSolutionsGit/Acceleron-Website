@@ -58,81 +58,29 @@ export function CharReveal({ text, className = "" }: { text: string; className?:
 
 export function InitialLoader({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
-    const t = setTimeout(onComplete, 3500);
-    return () => clearTimeout(t);
+    onComplete();
   }, [onComplete]);
 
-  return (
-    <motion.div
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-muted"
-    >
-      <div className="relative flex items-center justify-center w-full h-full">
-        <motion.div 
-          className="absolute"
-          initial={{ opacity: 1, filter: "blur(0px)" }}
-          animate={{ opacity: 0, scale: 0.95, filter: "blur(4px)" }}
-          transition={{ delay: 1.3, duration: 0.4 }}
-        >
-          <div className="relative">
-            <img 
-              src="/Acceleron_Short_Logo.png" 
-              alt="" 
-              className="h-16 md:h-24 object-contain drop-shadow-xl filter brightness-0 invert opacity-20"
-            />
-            <motion.img 
-              src="/Acceleron_Short_Logo.png" 
-              alt="Acceleron Solutions" 
-              className="absolute inset-0 h-16 md:h-24 object-contain drop-shadow-xl"
-              initial={{ clipPath: "inset(0 100% 0 0)" }}
-              animate={{ clipPath: "inset(0 0% 0 0)" }}
-              transition={{ duration: 1.1, ease: "easeInOut" }}
-            />
-          </div>
-        </motion.div>
-
-        <motion.img
-          src="/logo.png"
-          alt="Acceleron Solutions"
-          className="absolute h-16 md:h-24 object-contain drop-shadow-xl dark:brightness-0 dark:invert"
-          initial={{ opacity: 0, scale: 1.05, filter: "blur(4px)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          transition={{ delay: 1.3, duration: 0.4 }}
-        />
-      </div>
-    </motion.div>
-  );
+  return null;
 }
 
 export function MagneticButton({
   children, variant = "primary", href = "#", className = "",
 }: { children: ReactNode; variant?: "primary" | "ghost"; href?: string; className?: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
-  const x = useMotionValue(0); const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 200, damping: 15 });
-  const sy = useSpring(y, { stiffness: 200, damping: 15 });
-  const base = "group relative inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-medium transition-all duration-300";
+  const base = "group relative inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors cursor-pointer";
   const styles = variant === "primary"
-    ? "bg-red-gradient text-[#FFFFFF] shadow-red-glow hover:shadow-[0_28px_100px_-18px_rgba(222,30,36,0.75)] hover:scale-[1.02]"
-    : "border border-border text-foreground hover:bg-muted/10 backdrop-blur hover:border-border";
+    ? "bg-brand-red text-white hover:bg-brand-red-dark shadow-xs"
+    : "border border-border bg-background text-foreground hover:bg-muted";
 
   return (
-    <motion.a
+    <a
       ref={ref}
       href={href}
       className={`${base} ${styles} ${className}`}
-      style={{ x: sx, y: sy }}
-      onMouseMove={(e) => {
-        const r = ref.current!.getBoundingClientRect();
-        x.set((e.clientX - r.left - r.width / 2) * 0.3);
-        y.set((e.clientY - r.top - r.height / 2) * 0.3);
-      }}
-      onMouseLeave={() => { x.set(0); y.set(0); }}
     >
       {children}
-    </motion.a>
+    </a>
   );
 }
 
@@ -162,27 +110,8 @@ export function Counter({ to, suffix = "", duration = 2 }: { to: number; suffix?
   return <span ref={ref}>{val.toLocaleString()}{suffix}</span>;
 }
 
-/* ─────── wave section divider ─────── */
+/* ─────── enterprise section divider (replaces wavy svg with clean border) ─────── */
 
 export function WaveDivider({ from = 'transparent', to = 'transparent', flip = false }: { from?: string; to?: string; flip?: boolean }) {
-  const getBgClass = (type: string) => {
-    if (type === "dark") return "wave-bg-dark";
-    if (type === "white" || type === "background") return "wave-bg-white";
-    if (type === "light" || type === "muted") return "wave-bg-light";
-    return "wave-bg-transparent";
-  };
-  const getFillClass = (type: string) => {
-    if (type === "dark") return "wave-fill-dark";
-    if (type === "white" || type === "background") return "wave-fill-white";
-    if (type === "light" || type === "muted") return "wave-fill-light";
-    return "wave-fill-transparent";
-  };
-
-  return (
-    <div className={`relative h-20 -mt-px ${getBgClass(from)}`} style={{ transform: flip ? "scaleY(-1)" : undefined }}>
-      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
-        <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z" className={getFillClass(to)} />
-      </svg>
-    </div>
-  );
+  return <div className="w-full border-t border-border/40 pointer-events-none" aria-hidden="true" />;
 }

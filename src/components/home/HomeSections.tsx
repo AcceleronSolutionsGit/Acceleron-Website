@@ -16,46 +16,44 @@ export function WhyChooseUs() {
     { title: "Measurable P&L Impact", desc: "We don't just ship software code; we focus strictly on business outcomes—reducing downtime, improving safety, and optimizing operational costs.", icon: ArrowUpRight, img: "/why/measurable-p-l-impact-acceleron-solutions.webp" },
   ];
   return (
-    <section className="relative overflow-hidden bg-background py-8 sm:py-12 md:py-16">
-      <div className="absolute inset-0 grid-lines opacity-[0.03]" />
-      <div className="absolute top-20 right-10 h-64 w-64 rounded-full bg-brand-red/5 blur-[100px] animate-float-gentle" />
+    <section className="relative bg-background py-14 sm:py-20 border-b border-border/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
         <Reveal>
-          <div className="text-xs uppercase tracking-[0.4em] text-brand-red font-bold">Why Choose Us</div>
+          <div className="text-xs uppercase tracking-widest text-brand-red font-bold">Why Choose Us</div>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mt-4 sm:mt-6 text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.1] tracking-tight text-foreground">
-            A partner built for the <span className="text-gradient">long haul.</span>
+          <h2 className="mt-4 sm:mt-6 text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-foreground">
+            A partner built for the long haul.
           </h2>
         </Reveal>
-        <div className="mt-10 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
           {reasons.map((r, i) => (
-            <Reveal key={r.title} delay={i * 0.1}>
-              <div className="group relative overflow-hidden rounded-3xl min-h-[320px] sm:min-h-[360px] h-full flex flex-col justify-end p-6 sm:p-8 shadow-soft border border-white/10 hover:border-brand-red/40 hover:shadow-glow transition-all duration-500">
+            <Reveal key={r.title} delay={i * 0.08}>
+              <div className="group relative overflow-hidden rounded-lg min-h-[300px] sm:min-h-[330px] h-full flex flex-col justify-end p-5 sm:p-5.5 border border-border hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs">
                 {/* Base Image */}
                 <img
                   src={r.img}
                   alt={r.title}
                   loading="lazy"
                   decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
 
                 {/* Dark Overlay for optimal readability */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/20" />
 
-                {/* Content Container - Heading & Sub-text constantly visible */}
-                <div className="relative z-10 space-y-3">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 sm:h-12 w-10 sm:w-12 bg-brand-gradient/80 backdrop-blur-xl rounded-xl flex items-center justify-center text-white shadow-glow shrink-0 group-hover:shadow-[0_0_30px_-6px_rgba(222,30,36,0.4)] transition-all duration-300">
-                      <r.icon className="h-5 sm:h-6 w-5 sm:w-6" />
+                {/* Content Container */}
+                <div className="relative z-10 space-y-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="h-9 w-9 bg-white/10 backdrop-blur-xs rounded-md flex items-center justify-center text-white border border-white/20 shrink-0">
+                      <r.icon className="h-4.5 w-4.5" />
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">
+                    <h3 className="text-xl font-bold text-white leading-tight">
                       {r.title}
                     </h3>
                   </div>
 
-                  <p className="text-white/85 text-xs sm:text-sm leading-relaxed pt-1">
+                  <p className="text-white/85 text-xs sm:text-sm leading-relaxed">
                     {r.desc}
                   </p>
                 </div>
@@ -64,9 +62,9 @@ export function WhyChooseUs() {
           ))}
         </div>
 
-        {/* Separate CTA button below the cards */}
+        {/* Minimalist CTA button */}
         <Reveal delay={0.3}>
-          <div className="mt-12 sm:mt-16 text-center">
+          <div className="mt-10 sm:mt-14 text-center">
             <a
               href="#contact"
               onClick={(e) => {
@@ -78,10 +76,10 @@ export function WhyChooseUs() {
                   window.location.href = "/contact#form";
                 }
               }}
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-brand-gradient px-8 sm:px-10 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-white shadow-glow hover:shadow-red-glow hover:scale-105 transition-all duration-300 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-7 py-3 text-sm font-semibold text-white shadow-xs transition-colors cursor-pointer"
             >
               Partner with us
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </Reveal>
@@ -186,7 +184,7 @@ export function CsrImageCarousel({
 
   return (
     <div
-      className="aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden shadow-elevated border border-border group relative select-none"
+      className="aspect-[4/3] rounded-lg overflow-hidden shadow-xs border border-border group relative select-none"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-label="CSR Highlights Image Carousel"
@@ -200,27 +198,25 @@ export function CsrImageCarousel({
               className="relative min-w-0 flex-[0_0_100%] h-full overflow-hidden"
             >
               {/* Gradient overlay for text legibility */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent z-10 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent z-10 pointer-events-none" />
 
               <img
                 src={img.src}
                 alt={img.alt || img.title || "CSR Image"}
                 loading={idx === 0 ? "eager" : "lazy"}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
 
               {/* Title & subtitle badge */}
               <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 z-20 pointer-events-none max-w-[70%] sm:max-w-[75%]">
                 <p
                   className="text-white font-bold text-base sm:text-lg leading-tight"
-                  style={{ textShadow: "0 1px 8px rgba(0,0,0,0.5)" }}
                 >
                   {img.title || "Acceleron Cares Initiative"}
                 </p>
                 {img.subtitle && (
                   <p
                     className="text-white/80 text-xs sm:text-sm mt-1 line-clamp-1"
-                    style={{ textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}
                   >
                     {img.subtitle}
                   </p>
@@ -231,11 +227,11 @@ export function CsrImageCarousel({
         </div>
       </div>
 
-      {/* Navigation Arrows (visible on hover / focus) */}
+      {/* Navigation Arrows */}
       <button
         type="button"
         onClick={scrollPrev}
-        className="absolute left-3 top-1/2 -translate-y-1/2 z-20 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 focus:opacity-100 shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+        className="absolute left-3 top-1/2 -translate-y-1/2 z-20 h-8 w-8 rounded-md bg-black/60 hover:bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer"
         aria-label="Previous image"
       >
         <ChevronLeft className="h-4 w-4" />
@@ -244,24 +240,23 @@ export function CsrImageCarousel({
       <button
         type="button"
         onClick={scrollNext}
-        className="absolute right-3 top-1/2 -translate-y-1/2 z-20 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 focus:opacity-100 shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+        className="absolute right-3 top-1/2 -translate-y-1/2 z-20 h-8 w-8 rounded-md bg-black/60 hover:bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer"
         aria-label="Next image"
       >
         <ChevronRight className="h-4 w-4" />
       </button>
 
       {/* Pagination Dot Indicators */}
-      <div className="absolute bottom-4 sm:bottom-6 right-4 sm:right-6 z-20 flex items-center gap-1.5 bg-black/35 backdrop-blur-sm px-2.5 py-1.5 rounded-full border border-white/10">
+      <div className="absolute bottom-4 sm:bottom-6 right-4 sm:right-6 z-20 flex items-center gap-1.5 bg-black/50 px-2.5 py-1.5 rounded-md">
         {images.map((_, idx) => (
           <button
             key={idx}
             type="button"
             onClick={() => scrollTo(idx)}
-            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-              selectedIndex === idx
-                ? "w-5 bg-brand-red shadow-[0_0_8px_rgba(222,30,36,0.6)]"
+            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${selectedIndex === idx
+                ? "w-4 bg-brand-red"
                 : "w-1.5 bg-white/40 hover:bg-white/80"
-            }`}
+              }`}
             aria-label={`Go to slide ${idx + 1}`}
           />
         ))}
@@ -272,17 +267,16 @@ export function CsrImageCarousel({
 
 export function CSRSection({ images }: { images?: CsrCarouselImage[] }) {
   return (
-    <section className="relative overflow-hidden bg-muted py-16 sm:py-12 md:py-16">
-      <div className="absolute inset-0 starfield opacity-30" />
+    <section className="relative bg-muted/40 py-14 sm:py-20 border-b border-border/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-10 sm:gap-12 items-center">
           <div>
             <Reveal>
-              <div className="text-xs uppercase tracking-[0.4em] text-brand-red font-bold">Acceleron Cares: CSR</div>
+              <div className="text-xs uppercase tracking-widest text-brand-red font-bold">Acceleron Cares: CSR</div>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="mt-4 sm:mt-6 text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.1] tracking-tight text-foreground">
-                Building a <span className="text-gradient">Better Tomorrow</span>
+              <h2 className="mt-4 sm:mt-6 text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-foreground">
+                Building a Better Tomorrow
               </h2>
             </Reveal>
             <Reveal delay={0.2}>
@@ -292,9 +286,9 @@ export function CSRSection({ images }: { images?: CsrCarouselImage[] }) {
             </Reveal>
             <Reveal delay={0.3}>
               <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl border border-border/60 bg-background/60 dark:bg-card/40 backdrop-blur-md shadow-soft hover:border-brand-red/30 transition-all">
-                  <div className="h-9 w-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <Leaf className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                <div className="flex items-start gap-3.5 p-4 rounded-md border border-border bg-card shadow-xs">
+                  <div className="h-8 w-8 rounded-md bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                    <Leaf className="h-4.5 w-4.5 text-emerald-600 dark:text-emerald-400" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-foreground">
@@ -306,9 +300,9 @@ export function CSRSection({ images }: { images?: CsrCarouselImage[] }) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl border border-border/60 bg-background/60 dark:bg-card/40 backdrop-blur-md shadow-soft hover:border-brand-red/30 transition-all">
-                  <div className="h-9 w-9 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <Heart className="h-5 w-5 text-brand-red" />
+                <div className="flex items-start gap-3.5 p-4 rounded-md border border-border bg-card shadow-xs">
+                  <div className="h-8 w-8 rounded-md bg-rose-500/10 border border-rose-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                    <Heart className="h-4.5 w-4.5 text-brand-red" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-foreground">
@@ -323,18 +317,18 @@ export function CSRSection({ images }: { images?: CsrCarouselImage[] }) {
             </Reveal>
 
             <Reveal delay={0.4}>
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   to="/csr"
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white px-7 sm:px-8 py-3.5 text-xs sm:text-sm font-bold shadow-md shadow-red-600/30 hover:shadow-lg hover:shadow-red-600/50 hover:from-red-500 hover:to-rose-500 hover:scale-105 active:scale-95 transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-6 py-2.5 text-xs sm:text-sm font-semibold shadow-xs transition-colors"
                 >
                   <span>Explore CSR Initiatives</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/csr"
                   hash="initiatives"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border/80 bg-background/60 hover:bg-muted/60 text-foreground px-6 py-3.5 text-xs sm:text-sm font-semibold shadow-soft hover:border-brand-red/40 hover:scale-105 transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted text-foreground px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-xs transition-colors"
                 >
                   <span>View Impact &amp; Gallery</span>
                 </Link>
@@ -418,49 +412,45 @@ export function GlobalPresence() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-background pt-20 sm:pt-12 md:pt-16 pb-12 sm:pb-12 md:pb-16">
-      <div className="absolute inset-0 grid-lines opacity-[0.03]" />
+    <section className="relative bg-background py-14 sm:py-20 border-b border-border/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
         <Reveal>
-          <div className="text-center mb-12 sm:mb-16">
-            <div className="text-xs uppercase tracking-[0.4em] text-brand-red font-bold mb-4">Global Presence</div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 sm:mb-6">Our Delivery Hubs</h2>
+          <div className="mb-10 sm:mb-14">
+            <div className="text-xs uppercase tracking-widest text-brand-red font-bold mb-3">Global Presence</div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">Our Delivery Hubs</h2>
           </div>
         </Reveal>
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3.5">
             {LOCATION_CARDS.map((loc, i) => (
-              <Reveal key={loc.city} delay={i * 0.08}>
-                <motion.div
+              <Reveal key={loc.city} delay={i * 0.06}>
+                <div
                   onClick={() => setActiveLoc(loc)}
-                  whileHover={{ x: 6 }}
-                  className={`rounded-2xl border p-5 sm:p-6 cursor-pointer transition-all ${
-                    activeLoc?.city === loc.city
-                      ? "border-brand bg-brand-gradient/10 shadow-glow"
-                      : "border-border bg-muted/[0.05] hover:border-brand/40 hover:shadow-soft"
-                  }`}
+                  className={`rounded-md border p-5 cursor-pointer transition-colors shadow-xs ${activeLoc?.city === loc.city
+                      ? "border-brand-red bg-muted/60"
+                      : "border-border bg-card hover:border-slate-400 dark:hover:border-slate-600"
+                    }`}
                 >
                   <div className="flex items-start justify-between gap-3 sm:gap-4">
                     <div className="flex items-start gap-3 sm:gap-4">
                       <div
-                        className={`h-10 sm:h-11 w-10 sm:w-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                          activeLoc?.city === loc.city
-                            ? "bg-brand text-white shadow-glow"
-                            : "bg-muted/10 text-brand"
-                        }`}
+                        className={`h-10 sm:h-11 w-10 sm:w-11 rounded-md flex items-center justify-center shrink-0 transition-colors ${activeLoc?.city === loc.city
+                            ? "bg-brand-red text-white"
+                            : "bg-muted text-brand-red"
+                          }`}
                       >
                         {loc.isInternational ? (
-                        <Globe className="h-5 w-5" />
-                      ) : (
-                        <MapPin className="h-5 w-5" />
-                      )}
+                          <Globe className="h-5 w-5" />
+                        ) : (
+                          <MapPin className="h-5 w-5" />
+                        )}
                       </div>
                       <div className="space-y-1.5 min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                           <h3 className="text-base sm:text-lg font-bold text-foreground">{loc.city}</h3>
                           {loc.isHq && (
-                            <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-brand-red text-white animate-pulse">
+                            <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-brand-red text-white">
                               HQ
                             </span>
                           )}
@@ -518,7 +508,7 @@ export function GlobalPresence() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:text-brand-red transition-colors"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:underline transition-colors"
                             >
                               <span>Get Directions</span>
                               <ArrowRight className="h-3.5 w-3.5" />
@@ -528,25 +518,26 @@ export function GlobalPresence() {
                       </div>
                     </div>
                     <ArrowRight
-                      className={`h-4 w-4 shrink-0 mt-1 transition-transform ${
-                        activeLoc?.city === loc.city ? "text-brand translate-x-1" : "text-muted-foreground/30"
-                      }`}
+                      className={`h-4 w-4 shrink-0 mt-1 transition-transform ${activeLoc?.city === loc.city ? "text-brand-red translate-x-1" : "text-muted-foreground/30"
+                        }`}
                     />
                   </div>
-                </motion.div>
+                </div>
               </Reveal>
             ))}
           </div>
 
           <div className="relative">
             <Reveal delay={0.2}>
-              {mounted ? (
-                <Suspense fallback={<div className="h-[320px] sm:h-[400px] md:h-[500px] w-full bg-muted/20 animate-pulse rounded-2xl sm:rounded-3xl" />}>
-                  <LeafletMap activeLocation={activeLoc} />
-                </Suspense>
-              ) : (
-                <div className="h-[320px] sm:h-[400px] md:h-[500px] w-full bg-muted/20 animate-pulse rounded-2xl sm:rounded-3xl" />
-              )}
+              <div className="rounded-md border border-border overflow-hidden shadow-xs">
+                {mounted ? (
+                  <Suspense fallback={<div className="h-[320px] sm:h-[400px] md:h-[500px] w-full bg-muted/20 animate-pulse" />}>
+                    <LeafletMap activeLocation={activeLoc} />
+                  </Suspense>
+                ) : (
+                  <div className="h-[320px] sm:h-[400px] md:h-[500px] w-full bg-muted/20 animate-pulse" />
+                )}
+              </div>
             </Reveal>
           </div>
         </div>
@@ -569,19 +560,17 @@ export function InsightsSection() {
   ];
   return (
     <>
-      <WaveDivider from="dark" to="light" />
-      <section className="relative overflow-hidden bg-muted py-16 sm:py-24 lg:py-32">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,rgb(58_73_127/0.06),transparent_70%)] pointer-events-none" />
+      <section className="relative bg-muted py-16 sm:py-20 border-b border-border/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
           <Reveal>
             <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
               <div>
-                <div className="text-xs uppercase tracking-[0.4em] text-brand-red font-bold">Insights</div>
-                <h2 className="mt-4 text-3xl md:text-5xl font-bold text-foreground">
-                  Perspectives & <span className="text-gradient">Tech Pulse</span>
+                <div className="text-xs uppercase tracking-widest text-brand-red font-bold">Insights</div>
+                <h2 className="mt-3 text-3xl md:text-4xl font-bold text-foreground">
+                  Perspectives & Tech Pulse
                 </h2>
               </div>
-              <Link to="/blog" className="flex items-center gap-2 text-brand hover:text-brand-red font-semibold transition-colors">
+              <Link to="/blog" className="flex items-center gap-2 text-foreground hover:text-brand-red font-semibold transition-colors text-sm">
                 Read all perspectives <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -590,16 +579,16 @@ export function InsightsSection() {
             {posts.map((post, i) => (
               <Reveal key={post.title} delay={i * 0.1}>
                 <Link to="/blog" className="group block h-full">
-                  <div className="rounded-3xl border border-border bg-background overflow-hidden hover:shadow-glow transition-all h-full">
+                  <div className="rounded-md border border-border bg-card overflow-hidden hover:border-slate-400 dark:hover:border-slate-600 transition-all h-full shadow-xs">
                     <div className="h-48 overflow-hidden relative">
-                      <img src={getAssetUrl(post.image)} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                      <div className="absolute top-4 left-4 bg-gradient-to-r from-[#212f60] to-[#3a497f] backdrop-blur-sm text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-white/10 text-white shadow-sm">
+                      <img src={getAssetUrl(post.image)} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <div className="absolute top-3 left-3 bg-slate-900/90 text-white text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm border border-white/10 shadow-xs">
                         {post.tag}
                       </div>
                     </div>
-                    <div className="p-6">
-                      <h3 className="text-lg font-bold text-foreground group-hover:text-brand transition-colors line-clamp-2">{post.title}</h3>
-                      <div className="mt-4 text-xs font-semibold text-muted-foreground flex items-center gap-1 group-hover:text-brand transition-colors">
+                    <div className="p-5">
+                      <h3 className="text-base font-bold text-foreground group-hover:text-brand-red transition-colors line-clamp-2">{post.title}</h3>
+                      <div className="mt-4 text-xs font-semibold text-brand-red flex items-center gap-1">
                         Read article <ArrowUpRight className="h-3 w-3" />
                       </div>
                     </div>
@@ -610,7 +599,6 @@ export function InsightsSection() {
           </div>
         </div>
       </section>
-      <WaveDivider from="light" to="dark" />
     </>
   );
 }

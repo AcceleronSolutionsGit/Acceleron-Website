@@ -100,10 +100,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
                     Proven Real-World Impact
                   </div>
                   <h2 className="text-3xl md:text-5xl font-bold text-foreground">
-                    Industry{" "}
-                    <span className="bg-gradient-to-r from-primary via-indigo-600 to-cyan-600 dark:from-white dark:via-cyan-200 dark:to-cyan-400 bg-clip-text text-transparent">
-                      Case Studies
-                    </span>
+                    Industry Case Studies
                   </h2>
                 </div>
                 <p className="text-muted-foreground text-sm sm:text-base max-w-md leading-relaxed">
@@ -119,22 +116,22 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
                 return (
                   <Reveal key={cs.id} delay={idx * 0.08}>
                     <div
-                      className={`rounded-2xl sm:rounded-3xl border transition-all duration-300 overflow-hidden ${
+                      className={`rounded-md border transition-colors overflow-hidden shadow-xs ${
                         isOpen
-                          ? "border-primary/50 bg-card shadow-elevated"
-                          : "border-border/70 bg-card/60 backdrop-blur-xl hover:border-primary/30 hover:bg-card/90 shadow-soft"
+                          ? "border-brand-red bg-card"
+                          : "border-border bg-card hover:border-slate-400 dark:hover:border-slate-600"
                       }`}
                     >
                       {/* Clickable Header with Downward Arrow Indicator */}
                       <button
                         type="button"
                         onClick={() => toggleCaseStudy(cs.id)}
-                        className="w-full text-left p-5 sm:p-7 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary select-none group"
+                        className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer focus:outline-none select-none group"
                         aria-expanded={isOpen}
                       >
                         <div className="flex-1 min-w-0 pr-2">
                           <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                            <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-primary/10 text-primary dark:bg-cyan-500/10 dark:text-cyan-400 px-3 py-1 rounded-full border border-primary/20 dark:border-cyan-500/20">
+                            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-muted text-brand-red px-2.5 py-0.5 rounded-sm border border-border">
                               <FileText className="h-3.5 w-3.5" />
                               {cs.badge}
                             </span>
@@ -143,7 +140,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
                             </span>
                           </div>
 
-                          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-foreground group-hover:text-primary dark:group-hover:text-cyan-400 transition-colors leading-snug">
+                          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-foreground group-hover:text-brand-red transition-colors leading-snug">
                             {cs.title}
                           </h3>
 
@@ -185,7 +182,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
                             <div className="px-5 sm:px-7 pb-6 sm:pb-8 pt-2 border-t border-border/60">
                               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 pt-4">
                                 {/* Operational Challenge */}
-                                <div className="rounded-2xl border border-red-500/25 bg-red-500/[0.04] p-5 sm:p-6 flex flex-col justify-between">
+                                <div className="rounded-md border border-red-500/30 bg-red-500/[0.04] p-5 flex flex-col justify-between">
                                   <div>
                                     <div className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-2.5 flex items-center gap-2">
                                       <span className="h-2 w-2 rounded-full bg-red-500" />
@@ -198,7 +195,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
                                 </div>
 
                                 {/* Acceleron Solution */}
-                                <div className="rounded-2xl border border-blue-500/25 bg-blue-500/[0.04] p-5 sm:p-6 flex flex-col justify-between">
+                                <div className="rounded-md border border-blue-500/30 bg-blue-500/[0.04] p-5 flex flex-col justify-between">
                                   <div>
                                     <div className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2.5 flex items-center gap-2">
                                       <span className="h-2 w-2 rounded-full bg-blue-500" />
@@ -211,7 +208,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
                                 </div>
 
                                 {/* Measurable Impact */}
-                                <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.04] p-5 sm:p-6 flex flex-col justify-between">
+                                <div className="rounded-md border border-emerald-500/30 bg-emerald-500/[0.04] p-5 flex flex-col justify-between">
                                   <div>
                                     <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5 flex items-center gap-2">
                                       <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -247,12 +244,9 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
       <section className={`${hasCaseStudies ? "section-dark" : ""} container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20 lg:py-24`}>
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="text-xs uppercase tracking-[0.4em] text-primary dark:text-cyan-400 font-bold mb-3">Tailored Architecture</div>
+            <div className="text-xs uppercase tracking-widest text-brand-red font-bold mb-3">Tailored Architecture</div>
             <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">
-              Acceleron Solutions &amp;{" "}
-              <span className="bg-gradient-to-r from-primary via-indigo-600 to-cyan-600 dark:from-white dark:via-cyan-200 dark:to-cyan-400 bg-clip-text text-transparent">
-                Capabilities
-              </span>
+              Acceleron Solutions &amp; Capabilities
             </h2>
             <p className="text-muted-foreground text-lg">
               Enterprise platforms, custom applications, and domain-specific tools engineered to deliver measurable operational outcomes.
@@ -260,15 +254,15 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {data.solutions.map((s, idx) => (
             <Reveal key={s.title} delay={idx * 0.1}>
-              <div className="group rounded-3xl border border-border/60 bg-muted/20 p-8 hover:bg-muted/40 hover:border-brand/40 transition-all duration-300 shadow-soft hover:shadow-glow flex items-start gap-5">
-                <div className="h-12 w-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center shrink-0 group-hover:bg-brand-gradient group-hover:text-white transition-colors">
-                  <Zap className="h-6 w-6" />
+              <div className="group rounded-md border border-border bg-card p-6 sm:p-8 hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs flex items-start gap-5">
+                <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center shrink-0">
+                  <Zap className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-foreground group-hover:text-brand transition-colors mb-2">
+                  <h3 className="text-xl font-bold text-foreground group-hover:text-brand-red transition-colors mb-2">
                     {s.title}
                   </h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
@@ -289,21 +283,18 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
       )}
 
       {/* Section 4: Benefits & Why Acceleron */}
-      <section className={`${hasCaseStudies ? "" : "section-dark"} container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20 lg:py-24`}>
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <Reveal>
             <div>
-              <div className="text-xs uppercase tracking-[0.4em] text-primary dark:text-cyan-400 font-bold mb-3">Measurable Impact</div>
+              <div className="text-xs uppercase tracking-widest text-brand-red font-bold mb-3">Measurable Impact</div>
               <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-8">
-                Key Business{" "}
-                <span className="bg-gradient-to-r from-primary via-indigo-600 to-cyan-600 dark:from-white dark:via-cyan-200 dark:to-cyan-400 bg-clip-text text-transparent">
-                  Benefits
-                </span>
+                Key Business Benefits
               </h2>
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {data.benefits.map((b, i) => (
-                  <div key={i} className="flex items-center gap-4 p-4 rounded-2xl border border-border/50 bg-background/50 backdrop-blur-xl">
-                    <CheckCircle2 className="h-6 w-6 text-brand shrink-0" />
+                  <div key={i} className="flex items-center gap-4 p-4 rounded-md border border-border bg-card shadow-xs">
+                    <CheckCircle2 className="h-5 w-5 text-brand-red shrink-0" />
                     <span className="text-base font-semibold text-foreground">{b}</span>
                   </div>
                 ))}
@@ -312,15 +303,15 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
           </Reveal>
 
           <Reveal delay={0.2}>
-            <div className="rounded-3xl border border-brand/30 bg-brand-gradient/10 p-8 sm:p-10 backdrop-blur-xl shadow-glow">
+            <div className="rounded-md border border-border bg-card p-8 sm:p-10 shadow-xs">
               <div className="flex items-center gap-3 mb-6">
-                <Award className="h-8 w-8 text-brand" />
+                <Award className="h-7 w-7 text-brand-red" />
                 <h3 className="text-2xl font-bold text-foreground">Why Acceleron?</h3>
               </div>
               <ul className="space-y-4 text-sm text-muted-foreground leading-relaxed mb-8">
                 {data.whyAcceleron.map((w, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <span className="h-2 w-2 rounded-full bg-primary dark:bg-cyan-400 shrink-0 mt-2" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-2" />
                     <span>{w}</span>
                   </li>
                 ))}
@@ -328,7 +319,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
               <Link
                 to="/contact"
                 hash="form"
-                className="btn btn-primary btn-lg"
+                className="btn btn-primary btn-lg inline-flex items-center gap-2"
               >
                 Schedule Executive Briefing <ArrowUpRight className="h-4 w-4" />
               </Link>

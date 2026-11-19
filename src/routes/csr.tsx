@@ -15,8 +15,11 @@ import {
   X,
   Mail,
   Users,
+  Building2,
+  ArrowUpRight,
+  ShieldCheck,
 } from "lucide-react";
-import { Reveal, WaveDivider } from "../components/ui/Animations";
+import { Reveal } from "../components/ui/Animations";
 import { PageHero } from "../components/ui/PageHero";
 import { CsrCollageCard } from "../components/ui/CsrCollageCard";
 import { CsrVideoCard } from "../components/ui/CsrVideoCard";
@@ -105,13 +108,16 @@ function CsrPage() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
-      {/* SECTION 1: HERO BANNER */}
+    <main className="relative min-h-screen overflow-x-clip bg-background">
+      {/* SECTION 1: HERO (TCS-Style Fixed Curtain Reveal) */}
       <PageHero
-        badge="ACCELERON CARES: CSR"
+        badge="ACCELERON CARES • SOCIAL RESPONSIBILITY"
         title="Transformation Through Collective Action"
-        subtitle="Through 'Acceleron Cares', we bring people together to create meaningful change. Guided by empathy and responsibility, our initiatives aim to make a positive difference in the communities around us."
-        breadcrumbs={[{ label: "CSR" }]}
+        subtitle="Through 'Acceleron Cares', we bring people together to create meaningful change. Guided by empathy and responsibility, our initiatives aim to make a lasting positive difference in the communities around us."
+        breadcrumbs={[
+          { label: "Who We Are", href: "/about" },
+          { label: "CSR" },
+        ]}
         image="/DSC03626.JPG"
         split={true}
         imagePosition="object-[center_20%]"
@@ -121,268 +127,274 @@ function CsrPage() {
         secondaryCtaHref="#blood-donation"
       />
 
-      {/* METRICS STRIP (4-Grid on Mobile & Desktop) */}
-      <section className="border-y border-border/60 bg-muted/30 py-8 sm:py-10 relative z-20">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
-            {CSR_METRICS.map((metric, idx) => (
-              <Reveal key={metric.label} delay={idx * 0.08} className="h-full">
-                <div className="h-full rounded-2xl border border-border/70 bg-card/70 p-4 sm:p-5 shadow-soft hover:shadow-elevated hover:border-brand/40 transition-all text-center sm:text-left flex flex-col justify-between">
-                  <div>
-                    <div className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-                      <span className="text-gradient">{metric.value}</span>
-                    </div>
-                    <div className="text-xs sm:text-sm font-bold text-foreground mt-1 leading-snug">
+      {/* BODY CURTAIN WRAPPER */}
+      <div className="relative z-10 bg-background w-full">
+        {/* SECTION 2: METRICS STRIP */}
+        <section className="border-b border-border/60 bg-muted/20 py-10 sm:py-12">
+          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+              {CSR_METRICS.map((metric, idx) => (
+                <Reveal key={metric.label} delay={idx * 0.05}>
+                  <div className="flex flex-col">
+                    <span className="text-3xl sm:text-4xl lg:text-5xl font-black text-brand-red tracking-tight">
+                      {metric.value}
+                    </span>
+                    <span className="text-sm font-bold text-foreground mt-1">
                       {metric.label}
-                    </div>
+                    </span>
+                    <span className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                      {metric.desc}
+                    </span>
                   </div>
-                  <div className="text-[11px] text-muted-foreground mt-2 hidden sm:block leading-relaxed">
-                    {metric.desc}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: ALTERNATING COLLAGE & VIDEO INITIATIVES FLOW */}
-      <section
-        id="initiatives"
-        className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24"
-      >
-        <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-            <div className="text-xs uppercase tracking-[0.4em] text-brand-red font-bold mb-3">
-              Moments of Purpose
+                </Reveal>
+              ))}
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
-              Community Outreach &amp; <span className="text-gradient">Giving Initiatives</span>
-            </h2>
-            <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed">
-              At Acceleron, giving back is woven into the everyday fabric of our workplace culture. We believe that a thriving community is built on empathy, shared warmth, and proactive local engagement. Take a closer look at our continuous social impact initiatives.
-            </p>
           </div>
-        </Reveal>
+        </section>
 
-        <div className="space-y-20 sm:space-y-28">
-          {CSR_INITIATIVES.map((item, idx) => {
-            const isMediaLeft = idx % 2 === 0;
+        {/* SECTION 3: ALTERNATING COLLAGE & VIDEO INITIATIVES FLOW */}
+        <section
+          id="initiatives"
+          className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-border/60"
+        >
+          <Reveal>
+            <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
+                Moments of Purpose
+              </div>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
+                Community Outreach &amp; Giving Initiatives
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed">
+                At Acceleron, giving back is woven into the everyday fabric of our workplace culture. We believe that a thriving community is built on empathy, shared warmth, and proactive local engagement. Take a closer look at our continuous social impact initiatives.
+              </p>
+            </div>
+          </Reveal>
 
-            return (
-              <div
-                key={item.id}
-                id={item.id}
-                className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center"
-              >
-                {/* Media Showcase Column (Video or Collage) */}
+          <div className="space-y-20 sm:space-y-28">
+            {CSR_INITIATIVES.map((item, idx) => {
+              const isMediaLeft = idx % 2 === 0;
+
+              return (
                 <div
-                  className={`lg:col-span-6 ${
-                    isMediaLeft ? "lg:order-1" : "lg:order-2"
-                  }`}
+                  key={item.id}
+                  id={item.id}
+                  className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center"
                 >
-                  <Reveal delay={0.15}>
-                    {item.mediaType === "video" && item.videoUrl ? (
-                      <CsrVideoCard
-                        videoUrl={item.videoUrl}
-                        title={item.title}
-                        partner={item.partner}
-                        poster={item.coverImage}
-                      />
-                    ) : (
-                      <CsrCollageCard
-                        initiative={item}
-                        onOpenLightbox={(imgSrc) =>
-                          openLightboxForInitiative(item, imgSrc)
-                        }
-                      />
-                    )}
-                  </Reveal>
-                </div>
+                  {/* Media Showcase Column (Video or Collage) */}
+                  <div
+                    className={`lg:col-span-6 ${
+                      isMediaLeft ? "lg:order-1" : "lg:order-2"
+                    }`}
+                  >
+                    <Reveal delay={0.15}>
+                      {item.mediaType === "video" && item.videoUrl ? (
+                        <CsrVideoCard
+                          videoUrl={item.videoUrl}
+                          title={item.title}
+                          partner={item.partner}
+                          poster={item.coverImage}
+                        />
+                      ) : (
+                        <CsrCollageCard
+                          initiative={item}
+                          onOpenLightbox={(imgSrc) =>
+                            openLightboxForInitiative(item, imgSrc)
+                          }
+                        />
+                      )}
+                    </Reveal>
+                  </div>
 
-                {/* Text Content Column */}
-                <div
-                  className={`lg:col-span-6 space-y-5 ${
-                    isMediaLeft ? "lg:order-2" : "lg:order-1"
-                  }`}
-                >
-                  <Reveal delay={0.25}>
-                    {/* Header Badges */}
-                    <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-red/30 bg-brand-red/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-red">
-                        <Sparkles className="h-3 w-3" />
-                        {item.kicker}
-                      </span>
-
-                      {item.partner && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-[11px] font-semibold text-brand">
-                          <HandHeart className="h-3 w-3" />
-                          {item.partner}
+                  {/* Text Content Column */}
+                  <div
+                    className={`lg:col-span-6 space-y-5 ${
+                      isMediaLeft ? "lg:order-2" : "lg:order-1"
+                    }`}
+                  >
+                    <Reveal delay={0.25}>
+                      {/* Header Badges */}
+                      <div className="flex flex-wrap items-center gap-2 mb-3">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-red/30 bg-brand-red/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-red">
+                          <Sparkles className="h-3 w-3" />
+                          {item.kicker}
                         </span>
-                      )}
 
-                      {item.date && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-muted/30 px-3 py-1 text-[11px] font-semibold text-muted-foreground">
-                          <Calendar className="h-3 w-3 text-brand" />
-                          {item.date}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Title & Tagline */}
-                    <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground leading-tight">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm sm:text-base font-medium text-brand italic pt-1">
-                      “{item.tagline}”
-                    </p>
-
-                    {/* Description Paragraphs */}
-                    <div className="space-y-3 pt-2 text-muted-foreground text-sm sm:text-base leading-relaxed">
-                      <p>{item.description}</p>
-                      {item.extendedDescription && (
-                        <p>{item.extendedDescription}</p>
-                      )}
-                    </div>
-
-                    {/* Quick Stats & Action Buttons */}
-                    <div className="pt-4 flex flex-wrap items-center gap-4">
-                      {item.stats?.map((s) => (
-                        <div
-                          key={s.label}
-                          className="rounded-xl border border-border/70 bg-muted/20 px-3.5 py-2"
-                        >
-                          <div className="text-base font-extrabold text-foreground">
-                            {s.value}
-                          </div>
-                          <div className="text-[11px] text-muted-foreground">
-                            {s.label}
-                          </div>
-                        </div>
-                      ))}
-
-                      {item.mediaType !== "video" &&
-                        ((item.thumbnails && item.thumbnails.length > 0) ||
-                          item.coverImage) && (
-                          <button
-                            type="button"
-                            onClick={() => openLightboxForInitiative(item)}
-                            className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 hover:bg-brand-red hover:text-white px-5 py-2.5 text-xs font-semibold text-brand transition-all duration-200 hover:shadow-soft"
-                          >
-                            <Maximize2 className="h-3.5 w-3.5" />
-                            <span>
-                              View{" "}
-                              {item.thumbnails && item.thumbnails.length > 0
-                                ? "All Photos"
-                                : "Photo"}
-                            </span>
-                          </button>
+                        {item.partner && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/50 px-3 py-1 text-[11px] font-semibold text-foreground/80">
+                            <HandHeart className="h-3 w-3 text-brand-red" />
+                            {item.partner}
+                          </span>
                         )}
+
+                        {item.date && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/30 px-3 py-1 text-[11px] font-semibold text-muted-foreground">
+                            <Calendar className="h-3 w-3 text-brand-red" />
+                            {item.date}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Title & Tagline */}
+                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground leading-tight">
+                        {item.title}
+                      </h3>
+                      <p className="border-l-2 border-brand-red pl-3.5 text-sm sm:text-base font-medium text-foreground/85 leading-relaxed">
+                        “{item.tagline}”
+                      </p>
+
+                      {/* Description Paragraphs */}
+                      <div className="space-y-3 pt-2 text-muted-foreground text-sm sm:text-base leading-relaxed">
+                        <p>{item.description}</p>
+                        {item.extendedDescription && (
+                          <p>{item.extendedDescription}</p>
+                        )}
+                      </div>
+
+                      {/* Quick Stats & Action Buttons */}
+                      <div className="pt-4 flex flex-wrap items-center gap-4">
+                        {item.stats?.map((s) => (
+                          <div
+                            key={s.label}
+                            className="rounded-md border border-border bg-card px-4 py-2 shadow-2xs"
+                          >
+                            <div className="text-base font-extrabold text-foreground">
+                              {s.value}
+                            </div>
+                            <div className="text-[11px] text-muted-foreground">
+                              {s.label}
+                            </div>
+                          </div>
+                        ))}
+
+                        {item.mediaType !== "video" &&
+                          ((item.thumbnails && item.thumbnails.length > 0) ||
+                            item.coverImage) && (
+                            <button
+                              type="button"
+                              onClick={() => openLightboxForInitiative(item)}
+                              className="inline-flex items-center gap-2 rounded-full border border-border bg-card hover:bg-brand-red hover:text-white hover:border-brand-red px-4 py-2 text-xs font-semibold text-foreground transition-all duration-200 shadow-xs cursor-pointer"
+                            >
+                              <Maximize2 className="h-3.5 w-3.5" />
+                              <span>
+                                View{" "}
+                                {item.thumbnails && item.thumbnails.length > 0
+                                  ? `All Photos (${item.thumbnails.length + 1})`
+                                  : "Photo"}
+                              </span>
+                            </button>
+                          )}
+                      </div>
+                    </Reveal>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* SECTION 4: VOLUNTEER ENGAGEMENT SPOTLIGHT */}
+        <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-border/60 bg-muted/20">
+          <Reveal>
+            <div className="rounded-lg border border-border bg-card p-8 sm:p-12 shadow-sm">
+              <div className="grid lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-8 space-y-4">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red">
+                    <HandHeart className="h-3.5 w-3.5" /> Hands-on Service
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                    Grassroots Empathy &amp; Volunteer Engagement
+                  </h3>
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+                    Beyond structured corporate campaigns, our workplace culture encourages employees to volunteer their time and energy for local community centers, educational support for underprivileged children, and neighborhood welfare programs.
+                  </p>
+                  <div className="grid sm:grid-cols-3 gap-3 pt-3">
+                    <div className="flex items-center gap-2 text-xs font-medium text-foreground/80">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                      <span>Paid volunteer hours &amp; youth mentorship</span>
                     </div>
-                  </Reveal>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* SECTION 3: VOLUNTEER ENGAGEMENT SPOTLIGHT */}
-      <section className="section-dark container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-t border-border/60">
-        <Reveal>
-          <div className="rounded-3xl border border-brand/30 bg-card/80 backdrop-blur-xl p-8 sm:p-14 shadow-card">
-            <div className="grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-8 space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/30 bg-brand-red/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red">
-                  <HandHeart className="h-3.5 w-3.5" /> Hands-on Service
-                </div>
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
-                  Grassroots Empathy &amp; Volunteer Engagement
-                </h3>
-                <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-                  Beyond structured campaigns, our workplace culture encourages employees to volunteer their time and energy for local community centers, educational support for underprivileged children, and neighborhood welfare programs.
-                </p>
-                <div className="grid sm:grid-cols-3 gap-3 pt-2">
-                  <div className="flex items-center gap-2 text-xs font-medium text-foreground/80">
-                    <CheckCircle2 className="h-4 w-4 text-brand-red shrink-0" />
-                    <span>Paid volunteer hours &amp; youth mentorship</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-medium text-foreground/80">
-                    <CheckCircle2 className="h-4 w-4 text-brand-red shrink-0" />
-                    <span>Digital literacy &amp; STEM foundational support</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-medium text-foreground/80">
-                    <CheckCircle2 className="h-4 w-4 text-brand-red shrink-0" />
-                    <span>Neighborhood civic cleanup &amp; green initiatives</span>
+                    <div className="flex items-center gap-2 text-xs font-medium text-foreground/80">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                      <span>Digital literacy &amp; STEM foundational support</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs font-medium text-foreground/80">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                      <span>Neighborhood civic cleanup &amp; green initiatives</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="lg:col-span-4 flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-brand/5 border border-brand/20">
-                <Users className="h-10 w-10 text-brand mb-2" />
-                <div className="text-3xl font-extrabold text-foreground">100%</div>
-                <div className="text-xs font-bold uppercase tracking-wider text-brand-red mt-1">
-                  Team-Driven Impact
+                <div className="lg:col-span-4 flex flex-col items-center justify-center text-center p-6 rounded-md bg-muted/50 border border-border">
+                  <Users className="h-10 w-10 text-brand-red mb-2" />
+                  <div className="text-3xl font-extrabold text-foreground">100%</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-brand-red mt-1">
+                    Team-Driven Impact
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+                    Every Acceleron team member has the opportunity to lead and participate in local social action.
+                  </p>
                 </div>
-                <p className="text-xs text-muted-foreground mt-2">
-                  Every Acceleron team member has the opportunity to lead and participate in local social action.
-                </p>
               </div>
             </div>
+          </Reveal>
+        </section>
+
+        {/* SECTION 5: EXECUTIVE CSR PLEDGE & PARTNERSHIP PANEL (Tier-1 Standard) */}
+        <section className="py-16 sm:py-24 bg-background">
+          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+            <Reveal>
+              <div className="rounded-lg border border-border bg-card p-8 sm:p-12 lg:p-16 shadow-sm">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  <div className="lg:col-span-8">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-red mb-3">
+                      Our Ongoing Pledge
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight leading-tight mb-4">
+                      "At Acceleron, CSR is never just a checkbox—it is a reflection of our core values in action."
+                    </h2>
+                    <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-2xl mb-6">
+                      Whether through blood donation camps, clothing and food drives, or community welfare programs, we remain steadfast in our commitment to creating positive, lasting change that touches lives and uplifts society.
+                    </p>
+                    <div className="grid sm:grid-cols-3 gap-4 pt-4 border-t border-border/60">
+                      <div>
+                        <div className="font-bold text-xs uppercase tracking-wider text-brand-red">Responsibility</div>
+                        <div className="text-xs text-muted-foreground mt-0.5">Accountability to society &amp; local communities</div>
+                      </div>
+                      <div>
+                        <div className="font-bold text-xs uppercase tracking-wider text-brand-red">Empathy</div>
+                        <div className="text-xs text-muted-foreground mt-0.5">Human-first compassion for vulnerable populations</div>
+                      </div>
+                      <div>
+                        <div className="font-bold text-xs uppercase tracking-wider text-brand-red">Collective Action</div>
+                        <div className="text-xs text-muted-foreground mt-0.5">Every team member making a tangible difference</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
+                    <Link
+                      to="/careers"
+                      className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-6 py-3.5 text-sm font-semibold shadow-sm transition-all"
+                    >
+                      <Heart className="h-4 w-4" />
+                      <span>Join Our Purpose-Driven Team</span>
+                      <ArrowRight className="h-4 w-4 ml-1" />
+                    </Link>
+                    <Link
+                      to="/contact"
+                      hash="form"
+                      className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted/50 text-foreground px-6 py-3.5 text-sm font-semibold transition-colors"
+                    >
+                      <Mail className="h-4 w-4" />
+                      <span>Partner with Acceleron Cares</span>
+                      <ArrowUpRight className="h-4 w-4 ml-1" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
           </div>
-        </Reveal>
-      </section>
-
-      {/* SECTION 4: OUR ONGOING PLEDGE */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10 py-16 sm:py-24">
-        <Reveal>
-          <div className="rounded-3xl border border-brand/30 bg-gradient-to-br from-card via-card to-brand/5 p-8 sm:p-14 shadow-glow text-center relative overflow-hidden">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.25em] text-brand mb-6">
-              Our Ongoing Pledge
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground max-w-3xl mx-auto leading-snug mb-6">
-              "At Acceleron, CSR is never just a checkbox—it is a reflection of our core values in action."
-            </h2>
-
-            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-8">
-              Whether through blood donation camps, clothing and food drives, or community welfare programs, we remain steadfast in our commitment to creating positive, lasting change that touches lives and uplifts society.
-            </p>
-
-            <div className="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto pt-6 border-t border-border/60 mb-8">
-              <div className="p-3">
-                <div className="text-brand font-bold text-sm mb-1">Responsibility</div>
-                <div className="text-xs text-muted-foreground">Accountability to society &amp; local communities</div>
-              </div>
-              <div className="p-3">
-                <div className="text-brand font-bold text-sm mb-1">Empathy</div>
-                <div className="text-xs text-muted-foreground">Human-first compassion for vulnerable populations</div>
-              </div>
-              <div className="p-3">
-                <div className="text-brand font-bold text-sm mb-1">Collective Action</div>
-                <div className="text-xs text-muted-foreground">Every team member making a tangible difference</div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link
-                to="/careers"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-gradient px-8 py-3.5 text-xs font-bold text-white shadow-glow hover:scale-105 transition-all"
-              >
-                <span>Join Our Purpose-Driven Team</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/contact"
-                hash="form"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-8 py-3.5 text-xs font-bold text-foreground hover:bg-muted/40 transition-colors"
-              >
-                <span>Partner with Acceleron Cares</span>
-                <Mail className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+        </section>
+      </div>
 
       {/* LIGHTBOX MODAL */}
       <AnimatePresence>
@@ -404,7 +416,7 @@ function CsrPage() {
                 type="button"
                 onClick={() => setActiveLightbox(null)}
                 aria-label="Close modal"
-                className="absolute -top-12 right-0 sm:right-2 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-brand-red transition-all"
+                className="absolute -top-12 right-0 sm:right-2 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-brand-red transition-all cursor-pointer"
               >
                 <X className="h-6 w-6" />
               </button>
@@ -441,7 +453,7 @@ function CsrPage() {
                       handleLightboxPrev();
                     }}
                     aria-label="Previous photo"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/60 hover:bg-brand-red text-white border border-white/20 flex items-center justify-center transition-all hover:scale-110 active:scale-95"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/60 hover:bg-brand-red text-white border border-white/20 flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -456,7 +468,7 @@ function CsrPage() {
                       handleLightboxNext();
                     }}
                     aria-label="Next photo"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/60 hover:bg-brand-red text-white border border-white/20 flex items-center justify-center transition-all hover:scale-110 active:scale-95"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/60 hover:bg-brand-red text-white border border-white/20 flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -475,7 +487,7 @@ function CsrPage() {
                           prev ? { ...prev, currentIndex: i } : null
                         )
                       }
-                      className={`h-14 w-20 rounded-lg overflow-hidden shrink-0 border-2 transition-all ${
+                      className={`h-14 w-20 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
                         activeLightbox.currentIndex === i
                           ? "border-brand-red scale-105 ring-2 ring-brand-red/50"
                           : "border-white/20 opacity-60 hover:opacity-100"
@@ -494,8 +506,6 @@ function CsrPage() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <WaveDivider from="dark" to="white" />
     </main>
   );
 }

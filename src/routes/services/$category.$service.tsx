@@ -20,7 +20,7 @@ function CategorySubServiceRoute() {
         </p>
         <Link
           to="/services"
-          className="rounded-xl bg-brand-gradient px-6 py-3.5 text-sm font-bold text-white shadow-glow flex items-center gap-2"
+          className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Services Hub
         </Link>

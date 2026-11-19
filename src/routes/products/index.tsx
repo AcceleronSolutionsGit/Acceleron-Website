@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
+  CheckCircle2,
   ShieldCheck,
   Wrench,
   Layers,
@@ -27,11 +27,9 @@ import {
   Mail,
   Phone,
   Building2,
-  Sparkles,
   ChevronRight,
-  SlidersHorizontal,
 } from "lucide-react";
-import { Reveal, WaveDivider } from "../../components/ui/Animations";
+import { Reveal } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProductCardIcon } from "../../components/products/ProductIcon";
 import {
@@ -84,6 +82,33 @@ export interface ProductCategory {
   products: ProductItem[];
 }
 
+const PRODUCT_METRICS = [
+  {
+    value: "20 Platforms",
+    label: "Proprietary Software Solutions",
+    desc: "Purpose-built platforms across heavy industrial, shop-floor, workforce, and finance operations.",
+    icon: Layers,
+  },
+  {
+    value: "80+ Years",
+    label: "Gainwell Industrial Pedigree",
+    desc: "Battle-tested across high-scale mining, discrete manufacturing, and heavy machinery fleets.",
+    icon: Factory,
+  },
+  {
+    value: "100% Sync",
+    label: "Seamless ERP Integration",
+    desc: "Certified connectors for SAP S/4HANA, ECC, Zoho, and enterprise database systems.",
+    icon: Workflow,
+  },
+  {
+    value: "Weeks to Live",
+    label: "Accelerated Deployment",
+    desc: "Modular cloud-native microservice architecture delivering immediate operational ROI.",
+    icon: Zap,
+  },
+];
+
 const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
     id: "industrial-solutions",
@@ -95,7 +120,7 @@ const PRODUCT_CATEGORIES: ProductCategory[] = [
     description:
       "Purpose-engineered applications designed to uphold international manufacturing standards, streamline maintenance operations, synchronize in-plant material flow, and ensure fleet safety.",
     icon: Factory,
-    gradient: "from-blue-600 via-indigo-600 to-purple-600",
+    gradient: "from-blue-600 to-indigo-700",
     products: [
       {
         id: "qms",
@@ -163,7 +188,7 @@ const PRODUCT_CATEGORIES: ProductCategory[] = [
       },
       {
         id: "cwms",
-        name: "Contractor Workforce Management System (CWMS)",
+        name: "Contractor Workforce Management (CWMS)",
         subtitle: "Statutory Labor Compliance & Gate Interlock",
         badge: "Contractor Workforce",
         overview:
@@ -189,7 +214,7 @@ const PRODUCT_CATEGORIES: ProductCategory[] = [
     description:
       "Digital workforce platforms designed to maximize frontline productivity, instill a proactive zero-harm safety culture, automate attendance, and align employee growth.",
     icon: Users,
-    gradient: "from-teal-600 via-emerald-600 to-cyan-600",
+    gradient: "from-teal-600 to-emerald-700",
     products: [
       {
         id: "workforce-management",
@@ -199,77 +224,77 @@ const PRODUCT_CATEGORIES: ProductCategory[] = [
         overview:
           "Automated rotational shift scheduling, task and activity allocation, labour utilization analytics, and frontline mobile access.",
         features: [
-          "Smart shift scheduling factoring in statutory rest intervals",
-          "Skill-matrix daily task assignment linked to active work orders",
-          "Seamless ERP, biometric attendance, and payroll synchronization",
+          "Dynamic algorithmic shift planning matching production schedules",
+          "Real-time labour utilization dashboards & overtime alerts",
+          "Frontline mobile portal for shift swaps & leave requests",
         ],
         href: "/products/workforce-management",
         icon: Users,
-        gradient: "from-blue-600 to-indigo-700",
+        gradient: "from-blue-600 to-cyan-700",
       },
       {
         id: "suraksha",
-        name: "Suraksha",
-        subtitle: "Industrial Safety Governance & Incident Management",
-        badge: "Industrial Safety",
+        name: "Suraksha EHS Platform",
+        subtitle: "Zero-Harm Safety, Near-Miss & Incident Governance",
+        badge: "Safety & EHS",
         overview:
-          "Proactive digital industrial safety platform for incident reporting, Permit-to-Work (PTW) governance, safety audits, and ISO 45001 compliance.",
+          "Comprehensive environmental health and safety platform with incident reporting, digital near-miss logging, and automated CAPA tracking.",
         features: [
-          "Rapid digital logging of near-misses & incidents with photos",
-          "Digital Permit-to-Work (PTW) for hot work, height & confined spaces",
-          "Toolbox meeting logs & closed-loop CAPA action tracking",
+          "Mobile photo/video incident capture with GPS geotagging",
+          "Automated root-cause analysis & CAPA assignment workflows",
+          "Digital Permit-to-Work (PTW) with multi-level safety sign-offs",
         ],
         href: "/products/suraksha",
         icon: ShieldCheck,
-        gradient: "from-teal-500 to-emerald-600",
+        gradient: "from-teal-600 to-emerald-700",
       },
       {
         id: "attendance-management",
-        name: "Attendance Management System",
-        subtitle: "Multi-Modal Automated Time & Presence Tracking",
-        badge: "Time & Presence",
+        name: "Attendance Management",
+        subtitle: "Touchless Biometrics, Geofencing & Shift Roster",
+        badge: "Time & Attendance",
         overview:
-          "Multi-modal biometric capture, complex shift rules engine, leave synchronization, and pre-audited payroll export.",
+          "Enterprise time and attendance system integrating facial recognition, geofenced mobile clock-ins, shift roasters, and automated payroll sync.",
         features: [
-          "Biometric, facial recognition & geofenced mobile clock-in",
-          "Multi-shift rotation rules with automated overtime calculations",
-          "Zero proxy attendance with real-time supervisor alerts",
+          "Touchless facial recognition & GPS-geofenced mobile punches",
+          "Automated overtime, late-in & early-out rule calculations",
+          "Seamless bi-directional sync with SAP SuccessFactors & HRMS",
         ],
         href: "/products/attendance-management",
         icon: Clock,
-        gradient: "from-cyan-600 to-teal-700",
-      },
-      {
-        id: "yogdaan",
-        name: "Yogdaan - Employee Engagement & Feedback",
-        subtitle: "Continuous Dialogue & Kaizen Recognition",
-        badge: "Employee Engagement",
-        overview:
-          "Interactive pulse surveys, digital suggestion & Kaizen innovation boxes, peer recognition frameworks, and transparent action tracking.",
-        features: [
-          "Continuous sentiment pulse surveys & wellness tracking",
-          "Shop-floor Kaizen innovation pipelines with SLA tracking",
-          "Digital peer-to-peer appreciation & milestone awards",
-        ],
-        href: "/products/yogdaan",
-        icon: HeartHandshake,
-        gradient: "from-pink-600 to-rose-700",
+        gradient: "from-indigo-600 to-blue-700",
       },
       {
         id: "appraisal-management",
-        name: "Employee Appraisal Management System",
-        subtitle: "Performance Governance & Merit-Based Growth",
-        badge: "Performance Appraisal",
+        name: "Appraisal Management",
+        subtitle: "360-Degree Reviews, OKRs & Performance Tracking",
+        badge: "Performance & OKRs",
         overview:
-          "Cascaded corporate goal setting, continuous feedback journals, 360-degree multi-rater evaluations, and merit-based career calibration.",
+          "Performance appraisal framework supporting continuous feedback cycles, OKR goal alignment, self-evaluations, and calibration matrices.",
         features: [
-          "Cascading enterprise OKR and departmental KPI mapping",
-          "Continuous milestone check-ins & performance coaching notes",
-          "360-degree evaluations with fair calibration curves",
+          "Configurable review cycles (quarterly OKRs, annual reviews)",
+          "Multi-rater 360-degree feedback with anonymous peer reviews",
+          "Bell-curve calibration and merit-salary recommendation tools",
         ],
         href: "/products/appraisal-management",
         icon: Target,
-        gradient: "from-purple-600 to-violet-800",
+        gradient: "from-purple-600 to-pink-700",
+      },
+      {
+        id: "yogdaan",
+        name: "Yogdaan - Employee Engagement & CSR",
+        subtitle: "CSR Initiatives, Volunteerism & Community Impact",
+        badge: "CSR & Engagement",
+        overview:
+          "Platform connecting employees to corporate social responsibility (CSR) initiatives, volunteer drives, social recognition, and wellness challenges.",
+        features: [
+          "Corporate volunteering event coordination & attendance tracking",
+          "Peer-to-peer recognition points redeemable for charitable causes",
+          "ESG compliance metric reporting for sustainability scorecards",
+        ],
+        href: "/products/yogdaan",
+        icon: HeartHandshake,
+        gradient: "from-rose-600 to-red-700",
       },
     ],
   },
@@ -278,24 +303,24 @@ const PRODUCT_CATEGORIES: ProductCategory[] = [
     anchorId: "cx-solutions",
     landingHref: "/products/cx-solutions",
     title: "CX Solutions",
-    subtitle: "Field Service, Order-to-Cash, Loyalty & Sales CRM",
+    subtitle: "Field Service, Customer Loyalty, Warranty & Sales CRM",
     badge: "CX SOLUTIONS",
     description:
-      "End-to-end customer experience frameworks designed to optimize field technicians, accelerate commercial billing, reward brand advocacy, and close enterprise B2B deals.",
+      "Customer-centric software platforms engineered to accelerate post-sales service, deepen channel partner loyalty, streamline commercial retail, and track warranty claims.",
     icon: ShoppingBag,
-    gradient: "from-amber-600 via-orange-600 to-red-600",
+    gradient: "from-amber-600 to-orange-700",
     products: [
       {
         id: "ifms",
-        name: "iFMS - Intelligent Field Management System",
-        subtitle: "Mobile Workforce Dispatch & Equipment Servicing",
-        badge: "Field Force Management",
+        name: "iFMS - Intelligent Field Management",
+        subtitle: "Field Service Automation, GPS Route & Job Tracking",
+        badge: "Field Service",
         overview:
-          "Field workforce dispatch, technician mobile execution, equipment maintenance histories, and strict SLA compliance monitoring.",
+          "Field service management suite featuring GPS technician tracking, automated ticket dispatch, digital job cards, and customer signature capture.",
         features: [
-          "Reduces call assignment time from 60 mins to under 2 mins",
-          "Digital job cards, parts requests & customer e-signatures",
-          "Real-time technician GPS tracking & SLA breach alerts",
+          "Live GPS technician location & route optimization engine",
+          "Offline-capable mobile job cards with photo attachment",
+          "Automated customer feedback collection & digital e-signatures",
         ],
         href: "/products/ifms",
         icon: Truck,
@@ -303,47 +328,47 @@ const PRODUCT_CATEGORIES: ProductCategory[] = [
       },
       {
         id: "vanijya",
-        name: "Vanijya",
-        subtitle: "Commercial Billing & Retail Customer Ecosystem",
-        badge: "Commercial Billing",
+        name: "Vanijya POS & Retail Suite",
+        subtitle: "Commercial Billing, Retail Inventory & GST Invoicing",
+        badge: "Retail & POS",
         overview:
-          "Commercial transaction and billing platform streamlining order-to-cash, digital invoicing, e-commerce parts sales, and retail engagement.",
+          "High-speed point-of-sale and retail billing software with multi-store inventory sync, statutory GST e-invoicing, and barcode scanning.",
         features: [
-          "Automated invoicing & statutory e-invoicing compliance",
-          "Digital self-service genuine parts e-commerce catalog",
-          "Integrated banking payment gateways & receipt archives",
+          "Rapid-checkout POS counter interface with barcode scanning",
+          "Real-time multi-branch inventory tracking & auto-reorder points",
+          "Automated GST e-invoice and e-way bill generation",
         ],
         href: "/products/vanijya",
         icon: ShoppingBag,
-        gradient: "from-indigo-600 to-blue-800",
+        gradient: "from-indigo-600 to-blue-700",
       },
       {
         id: "samriddhi",
-        name: "Samriddhi - Customer Loyalty Management",
-        subtitle: "Retention, Brand Advocacy & Reward Wallets",
-        badge: "Customer Loyalty",
+        name: "Samriddhi Loyalty Platform",
+        subtitle: "Channel Partner Rewards, Tier Milestones & QR Loyalty",
+        badge: "Channel Loyalty",
         overview:
-          "Dedicated digital customer loyalty platform featuring tiered rewards, automated points accumulation, and personalized promotions.",
+          "Channel partner and customer loyalty platform featuring instant QR-code scan rewards, tier milestone bonuses, and automated digital payouts.",
         features: [
-          "Tiered reward structures (Silver, Gold, Platinum VIP perks)",
-          "Automated points accumulation on parts and service orders",
-          "Frictionless loyalty wallet & instant voucher checkout",
+          "Unique tamper-evident QR code product labeling & scanning",
+          "Tiered incentive structures with automated points calculation",
+          "Direct UPI and bank transfer cash rewards for influencers",
         ],
         href: "/products/samriddhi",
         icon: Gift,
-        gradient: "from-amber-500 to-orange-600",
+        gradient: "from-emerald-600 to-teal-700",
       },
       {
         id: "warranty-management",
-        name: "Customer Warranty Management",
-        subtitle: "Streamlining Claims, Validation & OEM Protection",
-        badge: "Warranty Management",
+        name: "Warranty Management System",
+        subtitle: "Claims Verification, Replacement SLA & Defect Logs",
+        badge: "Warranty Claims",
         overview:
-          "Point-of-sale digital warranty registration, automated claim triage, eligibility validation, and structured OEM cost recovery.",
+          "End-to-end warranty lifecycle management, automated serial number validation, claim adjudication rules, and dealer credit note generation.",
         features: [
-          "Digital POS equipment & sub-assembly registration",
-          "Automated claim logging with diagnostic logs & photo proof",
-          "Structured OEM cost recovery tracking & settlement dossiers",
+          "Serial number and barcode-based warranty period verification",
+          "Rule-based claim approval engine minimizing warranty leakage",
+          "Automated replacement parts dispatch & scrap verification",
         ],
         href: "/products/warranty-management",
         icon: FileBadge,
@@ -351,7 +376,7 @@ const PRODUCT_CATEGORIES: ProductCategory[] = [
       },
       {
         id: "salesorbit",
-        name: "SalesOrbit",
+        name: "SalesOrbit Enterprise CRM",
         subtitle: "Intelligent Sales Pipeline & CRM Platform",
         badge: "Enterprise CRM",
         overview:
@@ -377,7 +402,7 @@ const PRODUCT_CATEGORIES: ProductCategory[] = [
     description:
       "Modern digital office platforms designed to automate administrative approvals, govern multi-bank treasury, apply cognitive AI, and synchronize vendor supply chains.",
     icon: Building2,
-    gradient: "from-purple-600 via-violet-600 to-indigo-600",
+    gradient: "from-purple-600 to-indigo-700",
     products: [
       {
         id: "approval-management",
@@ -429,7 +454,7 @@ const PRODUCT_CATEGORIES: ProductCategory[] = [
       },
       {
         id: "edms",
-        name: "E-Document Management System",
+        name: "E-Document Management System (EDMS)",
         subtitle: "Secure Digital Archiving & OCR Retrieval",
         badge: "Document Archiving",
         overview:
@@ -502,430 +527,465 @@ const FAQS = [
 
 function ProductsHub() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
-      {/* SECTION 1: HERO BANNER */}
+    <main className="relative min-h-screen overflow-x-clip bg-background">
+      {/* ═══════════════════ FIXED CURTAIN HERO BANNER ═══════════════════ */}
       <PageHero
         badge="PROPRIETARY ENTERPRISE IP &amp; INDUSTRY PLATFORMS"
-        title="Purpose-Built Software Applications Designed for Operational Scale"
+        title="Purpose-Built Industrial Platforms Engineered for Operational Scale"
         subtitle="Explore Acceleron's comprehensive portfolio of 20 digital enterprise solutions organized across Industrial Solutions, People Solutions, Customer Experience, and Office Digitization. Engineered to solve concrete operational bottlenecks and deliver immediate bottom-line P&L value."
         breadcrumbs={[{ label: "Products" }]}
         image="/products/Industrial Solutions - Acceleron Solutions.png"
         ctaText="Explore Product Directory"
         ctaHref="#directory"
         secondaryCtaText="Request Solution Demo"
-        secondaryCtaHref="/contact"
+        secondaryCtaHref="/contact#form"
       />
 
-      {/* QUICK JUMP / CATEGORY ANCHOR BAR */}
-      <div className="sticky top-14 lg:top-16 z-30 border-y border-border/60 bg-background/90 backdrop-blur-md py-3 shadow-sm">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
-          <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground shrink-0 hidden md:block">
-            Explore Landing Hubs:
-          </div>
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {PRODUCT_CATEGORIES.map((cat) => (
-              <Link
-                key={cat.id}
-                to={cat.landingHref as any}
-                className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-muted/40 hover:bg-brand/10 hover:border-brand/40 px-3.5 py-1.5 text-xs font-semibold text-foreground transition-all duration-200"
-              >
-                <cat.icon className="h-3.5 w-3.5 text-brand" />
-                <span>{cat.title}</span>
-                <ArrowUpRight className="h-3 w-3 opacity-60" />
-              </Link>
-            ))}
-          </div>
-          <a
-            href="#directory"
-            className="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:text-brand-red transition-colors shrink-0"
-          >
-            <span>Jump to Directory</span>
-            <ChevronRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
-      </div>
-
-      {/* SECTION 2: 4 DEDICATED SOLUTION LANDING HUBS FEATURE */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 border-b border-border/60">
-        <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand mb-3">
-              Specialized Product Landing Hubs
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-              Explore Our <span className="text-gradient">4 Product Ecosystems</span>
-            </h2>
-            <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto">
-              Each solution ecosystem features a dedicated master landing page detailing architectural pillars, industry sector applications, and integrated sub-platforms.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {PRODUCT_CATEGORIES.map((cat, cIdx) => (
-            <Reveal key={cat.id} delay={cIdx * 0.08} className="h-full">
-              <Link
-                to={cat.landingHref as any}
-                className="group rounded-3xl border border-border/80 bg-gradient-to-br from-card via-card to-brand/5 p-6 h-full shadow-card hover:border-brand/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between block"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div
-                      className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${cat.gradient} text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform`}
-                    >
-                      <cat.icon className="h-6 w-6" />
-                    </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-brand/10 text-brand px-2.5 py-1 rounded-full border border-brand/20">
-                      Hub Landing Page
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-brand transition-colors">
-                    {cat.title}
-                  </h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                    {cat.subtitle}
-                  </p>
-
-                  <div className="text-[11px] font-semibold text-foreground/80 space-y-1 pt-3 border-t border-border/50">
-                    <div className="text-muted-foreground text-[10px] uppercase font-bold tracking-wider mb-1">
-                      Includes 5 Sub-Solutions:
-                    </div>
-                    {cat.products.slice(0, 3).map((p) => (
-                      <div key={p.name} className="truncate text-muted-foreground group-hover:text-foreground transition-colors flex items-center gap-1.5">
-                        <span className="h-1 w-1 rounded-full bg-brand" />
-                        <span className="truncate">{p.name.split(" - ")[0]}</span>
-                      </div>
-                    ))}
-                    <div className="text-xs text-brand font-semibold pt-1">
-                      + 2 more platforms
-                    </div>
-                  </div>
+      {/* ═══════════════════ CONTINUOUS CURTAIN SHEET ═══════════════════ */}
+      <div className="relative z-10 bg-background w-full">
+        {/* ═══════════════════ SECTION 1: KEY METRICS ═══════════════════ */}
+        <section className="relative bg-background py-10 sm:py-14 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-border/60 gap-4">
+              <div>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-1">
+                  Proprietary IP Track Record
                 </div>
-
-                <div className="pt-4 mt-6 border-t border-border/60 flex items-center justify-between text-xs font-bold text-brand group-hover:text-brand-red transition-colors">
-                  <span>Open Dedicated Hub</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 3: EXECUTIVE SITEMAP & REDIRECTION DIRECTORY */}
-      <section
-        id="directory"
-        className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-20 border-b border-border/60"
-      >
-        <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-              Complete Product Directory
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground">
+                  Key Metrics Driving Enterprise Impact
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
+                Field-tested across heavy manufacturing, logistics, and multi-entity commercial operations.
+              </p>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight">
-              Direct Navigation by <span className="text-gradient">Solution Category</span>
-            </h2>
-            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
-              Select any of our 20 proprietary enterprise software solutions below to view dedicated architecture deep-dives, functional modules, and operational workflows.
-            </p>
-          </div>
-        </Reveal>
 
-        {/* 4 CATEGORY MATRICES */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {PRODUCT_CATEGORIES.map((cat, idx) => (
-            <Reveal key={cat.id} delay={idx * 0.08} className="h-full">
-              <div className="rounded-3xl border border-border/80 bg-card p-6 h-full shadow-card hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-brand/10 text-brand">
-                      {cat.title}
-                    </span>
-                    <div className="h-9 w-9 rounded-xl bg-muted/60 flex items-center justify-center text-foreground">
-                      <cat.icon className="h-4 w-4" />
-                    </div>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-foreground mb-1">{cat.title}</h3>
-                  <p className="text-xs text-muted-foreground mb-4 line-clamp-2">
-                    {cat.subtitle}
-                  </p>
-
-                  <div className="space-y-1 pt-3 border-t border-border/60">
-                    {cat.products.map((p) => (
-                      <Link
-                        key={p.id}
-                        to={p.href as any}
-                        className="group flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold text-foreground/85 hover:text-brand hover:bg-muted/40 transition-all"
-                      >
-                        <span className="flex items-center gap-2 truncate">
-                          <span className="h-1.5 w-1.5 rounded-full bg-brand/60 group-hover:bg-brand transition-colors shrink-0" />
-                          <span className="truncate">{p.name}</span>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {PRODUCT_METRICS.map((metric, idx) => (
+                <Reveal key={metric.label} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center">
+                          <metric.icon className="h-4 w-4" />
+                        </div>
+                        <span className="text-[10px] font-mono text-muted-foreground uppercase">
+                          Standard
                         </span>
-                        <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60 group-hover:text-brand group-hover:translate-x-0.5 transition-all shrink-0" />
-                      </Link>
-                    ))}
+                      </div>
+                      <div className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight mb-1">
+                        {metric.value}
+                      </div>
+                      <div className="text-xs sm:text-sm font-semibold text-foreground mb-1.5 leading-snug">
+                        {metric.label}
+                      </div>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {metric.desc}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                <div className="pt-4 mt-4 border-t border-border/60 space-y-2">
+        {/* ═══════════════════ SECTION 2: 4 SPECIALIZED LANDING HUBS ═══════════════════ */}
+        <section className="relative py-12 sm:py-16 bg-muted/20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Specialized Product Landing Hubs
+                </div>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                  Explore Our 4 Product Ecosystems
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
+                  Each solution ecosystem features a dedicated master landing page detailing architectural pillars, industry sector applications, and integrated sub-platforms.
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {PRODUCT_CATEGORIES.map((cat, cIdx) => (
+                <Reveal key={cat.id} delay={cIdx * 0.05} className="h-full">
                   <Link
                     to={cat.landingHref as any}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:text-brand-red transition-colors w-full justify-between"
+                    className="group rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs block"
                   >
-                    <span>Visit Dedicated {cat.title} Hub</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                  <a
-                    href={`#${cat.anchorId}`}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors w-full justify-between"
-                  >
-                    <span>Scroll to on-page details</span>
-                    <ChevronRight className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* 4 DEDICATED PRODUCT SECTIONS */}
-      {PRODUCT_CATEGORIES.map((cat, catIdx) => (
-        <section
-          key={cat.id}
-          id={cat.anchorId}
-          className={`container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 ${
-            catIdx < PRODUCT_CATEGORIES.length - 1 ? "border-b border-border/60" : ""
-          }`}
-        >
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
-              <div className="max-w-3xl space-y-3">
-                <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand">
-                  {cat.badge}
-                </div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
-                  {cat.title}
-                </h2>
-                <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
-                  {cat.description}
-                </p>
-              </div>
-
-              <div className="shrink-0 flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3">
-                <Link
-                  to={cat.landingHref as any}
-                  className="rounded-xl border border-brand/40 bg-brand/5 hover:bg-brand/10 text-brand px-4 py-2 text-xs font-bold transition-colors inline-flex items-center gap-1.5"
-                >
-                  <span>Dedicated {cat.title} Hub</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider bg-muted/60 px-3.5 py-2 rounded-xl border border-border/60">
-                  5 Sub-Solutions
-                </span>
-                <Link
-                  to="/contact"
-                  className="rounded-xl bg-brand-gradient px-4 py-2 text-xs font-bold text-white shadow-glow hover:scale-[1.02] transition-transform"
-                >
-                  Schedule Demo
-                </Link>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* 5 PRODUCT CARDS IN CATEGORY */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-            {cat.products.map((prod, pIdx) => (
-              <Reveal key={prod.id} delay={pIdx * 0.08} className="h-full">
-                <div className="group rounded-3xl border border-border/70 bg-card p-7 sm:p-8 h-full shadow-card hover:shadow-elevated hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
-                      <ProductCardIcon
-                        href={prod.href}
-                        name={prod.name}
-                        FallbackIcon={prod.icon}
-                        gradient={prod.gradient}
-                        iconImage={prod.iconImage}
-                      />
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-muted-foreground bg-muted/60 px-3 py-1 rounded-full border border-border/50 truncate">
-                        {prod.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-1 group-hover:text-brand transition-colors">
-                      {prod.name}
-                    </h3>
-                    <div className="text-xs font-semibold text-brand mb-4">
-                      {prod.subtitle}
-                    </div>
-
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                      {prod.overview}
-                    </p>
-
-                    <div className="space-y-2.5 pt-4 border-t border-border/50 mb-6">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80 mb-2">
-                        Core Capabilities
-                      </div>
-                      {prod.features.map((feat, fIdx) => (
-                        <div
-                          key={fIdx}
-                          className="flex items-start gap-2.5 text-xs text-foreground/85"
-                        >
-                          <Check className="h-4 w-4 text-brand shrink-0 mt-0.5" />
-                          <span>{feat}</span>
+                    <div>
+                      <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/60">
+                        <div className="h-9 w-9 rounded-md bg-muted text-foreground flex items-center justify-center group-hover:text-brand-red transition-colors">
+                          <cat.icon className="h-4 w-4" />
                         </div>
-                      ))}
+                        <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-brand-red">
+                          Hub Landing
+                        </span>
+                      </div>
+
+                      <h3 className="text-base sm:text-lg font-bold text-foreground mb-1 group-hover:text-brand-red transition-colors">
+                        {cat.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+                        {cat.subtitle}
+                      </p>
+
+                      <div className="text-[11px] space-y-1.5 pt-3 border-t border-border/60">
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                          Includes 5 Platforms:
+                        </div>
+                        {cat.products.map((p) => (
+                          <div
+                            key={p.name}
+                            className="truncate text-foreground/80 group-hover:text-foreground transition-colors flex items-center gap-1.5"
+                          >
+                            <span className="h-1 w-1 rounded-full bg-brand-red shrink-0" />
+                            <span className="truncate">{p.name.split(" - ")[0]}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-brand-red group-hover:text-brand-red-dark transition-colors">
+                      <span>Open Dedicated Hub</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 3: DIRECTORY MATRIX ═══════════════════ */}
+        <section
+          id="directory"
+          className="relative py-12 sm:py-20 border-b border-border"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 pb-4 border-b border-border/60 gap-4">
+              <div>
+                <Reveal>
+                  <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-1">
+                    Complete Product Matrix
+                  </div>
+                </Reveal>
+                <Reveal delay={0.05}>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+                    Direct Navigation by Solution Category
+                  </h2>
+                </Reveal>
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
+                Select any of our 20 proprietary enterprise solutions below to view dedicated architecture deep-dives, functional modules, and operational workflows.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {PRODUCT_CATEGORIES.map((cat, idx) => (
+                <Reveal key={cat.id} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                    <div>
+                      <div className="flex items-center justify-between mb-3 pb-2 border-b border-border/60">
+                        <span className="text-[11px] font-mono font-semibold uppercase text-brand-red">
+                          {cat.title}
+                        </span>
+                        <div className="h-7 w-7 rounded-md bg-muted text-foreground flex items-center justify-center">
+                          <cat.icon className="h-3.5 w-3.5" />
+                        </div>
+                      </div>
+
+                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-1">{cat.title}</h3>
+                      <p className="text-xs text-muted-foreground mb-3 line-clamp-2">
+                        {cat.subtitle}
+                      </p>
+
+                      <div className="space-y-1 pt-2 border-t border-border/60">
+                        {cat.products.map((p) => (
+                          <Link
+                            key={p.id}
+                            to={p.href as any}
+                            className="group flex items-center justify-between rounded-md px-2 py-1.5 text-xs text-foreground/80 hover:text-brand-red hover:bg-muted/50 transition-colors"
+                          >
+                            <span className="truncate pr-2">{p.name.split(" - ")[0]}</span>
+                            <ChevronRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-brand-red group-hover:translate-x-0.5 transition-transform shrink-0" />
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-3 mt-3 border-t border-border/60 flex items-center justify-between">
+                      <Link
+                        to={cat.landingHref as any}
+                        className="text-xs font-semibold text-brand-red hover:text-brand-red-dark transition-colors inline-flex items-center gap-1"
+                      >
+                        <span>Hub Page</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                      </Link>
+                      <a
+                        href={`#${cat.anchorId}`}
+                        className="text-[11px] text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-0.5"
+                      >
+                        <span>View Details</span>
+                        <ChevronRight className="h-3 w-3" />
+                      </a>
                     </div>
                   </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                  <div className="pt-4 border-t border-border/50 flex items-center justify-between">
+        {/* ═══════════════════ SECTION 4: 4 DEDICATED CATEGORY DEEP-DIVES ═══════════════════ */}
+        {PRODUCT_CATEGORIES.map((cat, catIdx) => (
+          <section
+            key={cat.id}
+            id={cat.anchorId}
+            className={`relative py-12 sm:py-20 border-b border-border ${
+              catIdx % 2 === 1 ? "bg-muted/15" : "bg-background"
+            }`}
+          >
+            <div className="mx-auto max-w-7xl px-4 sm:px-6">
+              <Reveal>
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 pb-4 border-b border-border/60 gap-4">
+                  <div className="max-w-3xl space-y-2">
+                    <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold">
+                      {cat.badge}
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
+                      {cat.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      {cat.description}
+                    </p>
+                  </div>
+
+                  <div className="shrink-0 flex items-center gap-2">
                     <Link
-                      to={prod.href as any}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-red transition-colors group/link"
+                      to={cat.landingHref as any}
+                      className="rounded-md border border-border bg-card hover:bg-muted text-foreground px-3.5 py-1.5 text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
                     >
-                      <span>Explore Solution &amp; Demo</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
+                      <span>Explore Dedicated Hub</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
-                    <span className="text-[11px] font-semibold text-muted-foreground/60">
-                      Acceleron IP
-                    </span>
+                    <Link
+                      to="/contact"
+                      hash="form"
+                      className="rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-3.5 py-1.5 text-xs font-semibold transition-colors"
+                    >
+                      Schedule Demo
+                    </Link>
                   </div>
                 </div>
               </Reveal>
-            ))}
+
+              {/* 5 Product Cards Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {cat.products.map((prod, pIdx) => (
+                  <Reveal key={prod.id} delay={pIdx * 0.05} className="h-full">
+                    <div className="group rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                      <div>
+                        <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-border/60">
+                          <ProductCardIcon
+                            href={prod.href}
+                            name={prod.name}
+                            FallbackIcon={prod.icon}
+                            gradient={prod.gradient}
+                            iconImage={prod.iconImage}
+                          />
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground bg-muted px-2 py-0.5 rounded border border-border/60 truncate">
+                            {prod.badge}
+                          </span>
+                        </div>
+
+                        <h3 className="text-base sm:text-lg font-bold text-foreground mb-1 group-hover:text-brand-red transition-colors">
+                          {prod.name}
+                        </h3>
+                        <div className="text-xs font-medium text-brand-red mb-3">
+                          {prod.subtitle}
+                        </div>
+
+                        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
+                          {prod.overview}
+                        </p>
+
+                        <div className="space-y-1.5 pt-3 border-t border-border/60 mb-4">
+                          <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1">
+                            Core Capabilities
+                          </div>
+                          {prod.features.map((feat, fIdx) => (
+                            <div
+                              key={fIdx}
+                              className="flex items-start gap-2 text-xs text-foreground/85"
+                            >
+                              <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                              <span>{feat}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="pt-3 border-t border-border/60 flex items-center justify-between">
+                        <Link
+                          to={prod.href as any}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark transition-colors"
+                        >
+                          <span>Explore Solution &amp; Demo</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                        <span className="text-[10px] font-mono text-muted-foreground uppercase">
+                          Acceleron IP
+                        </span>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+
+        {/* ═══════════════════ SECTION 5: WHY ACCELERON PROPRIETARY IP ═══════════════════ */}
+        <section className="relative py-12 sm:py-20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Architectural Foundation
+                </div>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                  Why Enterprise Leaders Partner with Acceleron
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
+                  Solving mission-critical operational bottlenecks with modular software frameworks built on Gainwell Group’s 80+ years of industrial leadership.
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-5">
+              {DIFFERENTIATORS.map((diff, idx) => (
+                <Reveal key={diff.title} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-lg border border-border/80 bg-card p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                    <div>
+                      <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/60">
+                        <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center">
+                          <diff.icon className="h-4 w-4" />
+                        </div>
+                        <span className="text-xs font-mono font-semibold text-muted-foreground">
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <h3 className="text-base font-bold text-foreground mb-2">
+                        {diff.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        {diff.desc}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
-      ))}
 
-      {/* SECTION: WHY ACCELERON PROPRIETARY IP */}
-      <WaveDivider from="white" to="dark" />
-
-      <section className="section-dark container mx-auto px-6 max-w-7xl relative z-10 py-20 sm:py-24">
-        <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-              Why Acceleron Proprietary IP
+        {/* ═══════════════════ SECTION 6: FREQUENTLY ASKED QUESTIONS ═══════════════════ */}
+        <section className="relative py-14 sm:py-20 border-b border-border">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <div className="text-center mb-10 sm:mb-14">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Advisory &amp; FAQ
+                </div>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+                  Frequently Asked Questions
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
+                  Key considerations regarding deployment models, customization, and enterprise ERP integration.
+                </p>
+              </Reveal>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight">
-              Engineered for{" "}
-              <span className="text-gradient">
-                Rapid Time-to-Value &amp; Industrial Integration
-              </span>
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg">
-              Solving deep operational bottlenecks with modular software frameworks built on Gainwell Group’s 80+ years of industrial leadership.
-            </p>
-          </div>
-        </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
-          {DIFFERENTIATORS.map((diff, idx) => (
-            <Reveal key={diff.title} delay={idx * 0.1} className="h-full">
-              <div className="group rounded-3xl border border-border/70 bg-card p-8 h-full shadow-card hover:shadow-elevated hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="h-12 w-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <diff.icon className="h-6 w-6" />
-                    </div>
-                    <span className="text-xs font-mono font-bold text-muted-foreground/60 group-hover:text-brand transition-colors">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-brand transition-colors">
-                    {diff.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {diff.desc}
-                  </p>
+            <Reveal>
+              <Accordion type="single" collapsible className="w-full space-y-3">
+                {FAQS.map((faq, i) => (
+                  <AccordionItem
+                    key={i}
+                    value={`item-${i}`}
+                    className="rounded-lg border border-border/70 bg-card px-5 data-[state=open]:border-slate-400 dark:data-[state=open]:border-slate-600 transition-colors shadow-2xs"
+                  >
+                    <AccordionTrigger className="text-sm sm:text-base font-semibold text-foreground hover:no-underline py-4 text-left">
+                      {faq.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-xs sm:text-sm text-muted-foreground leading-relaxed pb-4 pt-1 border-t border-border/50">
+                      {faq.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 7: EXECUTIVE CONSULTATION PANEL ═══════════════════ */}
+        <section className="relative py-14 sm:py-20">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <Reveal>
+              <div className="rounded-xl border border-border bg-card p-8 sm:p-12 text-center shadow-xs">
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-3">
+                  Initiate Engagement
+                </div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-3">
+                  Ready to Deploy Acceleron’s Proprietary Platforms?
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-6">
+                  Schedule an architecture consultation with our product specialists and enterprise solution architects to map our digital platforms to your operational goals.
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <Link
+                    to="/contact"
+                    hash="form"
+                    className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors"
+                  >
+                    <span>Request Product Demo</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href="mailto:enquiry@acceleronsolutions.io"
+                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background hover:bg-muted px-5 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
+                  >
+                    <Mail className="h-4 w-4 text-brand-red" />
+                    <span>enquiry@acceleronsolutions.io</span>
+                  </a>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-border/70 flex flex-wrap items-center justify-center gap-6 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                  <span>Gainwell Lineage</span>
+                  <span>•</span>
+                  <span>20 Proprietary Platforms</span>
+                  <span>•</span>
+                  <span>Direct Dial: +91 33 3534 6222</span>
                 </div>
               </div>
             </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <WaveDivider from="dark" to="white" />
-
-      {/* SECTION: FREQUENTLY ASKED QUESTIONS */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-4xl relative z-10 py-16 sm:py-24">
-        <Reveal>
-          <div className="text-center mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-              FAQ
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-              Frequently Asked <span className="text-gradient">Questions</span>
-            </h2>
-            <p className="text-muted-foreground text-base max-w-xl mx-auto">
-              Key considerations regarding deployment models, customization, and enterprise ERP integration.
-            </p>
           </div>
-        </Reveal>
-
-        <Reveal delay={0.2}>
-          <Accordion type="single" collapsible className="w-full space-y-4">
-            {FAQS.map((faq, i) => (
-              <AccordionItem
-                key={i}
-                value={`item-${i}`}
-                className="rounded-2xl border border-border/80 bg-card px-6 py-2 shadow-sm transition-all hover:border-brand/30"
-              >
-                <AccordionTrigger className="text-left font-bold text-foreground hover:text-brand hover:no-underline py-4 text-base sm:text-lg">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-sm leading-relaxed pb-4">
-                  {faq.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </Reveal>
-      </section>
-
-      {/* SECTION: BOTTOM CALL TO ACTION */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 pb-20">
-        <div className="relative overflow-hidden rounded-3xl bg-slate-950 border border-slate-800 p-8 sm:p-12 lg:p-16 text-white shadow-2xl">
-          <div className="absolute top-0 right-0 -mt-12 -mr-12 h-96 w-96 rounded-full bg-brand/20 blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -mb-12 -ml-12 h-96 w-96 rounded-full bg-brand-red/20 blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-white">
-              Acceleron Solutions Hub
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
-              Ready to Accelerate Your Operations with Purpose-Built IP?
-            </h2>
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-              Schedule an architecture consultation with our product specialists and enterprise solution architects to map our digital platforms to your P&amp;L goals.
-            </p>
-            <div className="pt-4 flex flex-wrap gap-4 items-center">
-              <Link
-                to="/contact"
-                className="rounded-xl bg-brand-gradient px-8 py-4 text-sm font-bold text-white shadow-glow hover:scale-[1.02] transition-transform"
-              >
-                Request Product Demo
-              </Link>
-              <a
-                href="tel:+913335346222"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-4 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
-              >
-                <Phone className="h-4 w-4" />
-                <span>+91 33 3534 6222</span>
-              </a>
-              <a
-                href="mailto:enquiry@acceleronsolutions.io"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-4 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
-              >
-                <Mail className="h-4 w-4" />
-                <span>enquiry@acceleronsolutions.io</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

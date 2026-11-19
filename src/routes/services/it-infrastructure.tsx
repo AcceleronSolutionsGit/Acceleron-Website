@@ -1,102 +1,163 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowUpRight,
+  ArrowRight,
   ShieldCheck,
   ShieldAlert,
   MonitorSmartphone,
-  Activity,
-  SlidersHorizontal,
+  Server,
   Cloud,
-  Cpu,
+  Activity,
+  CheckCircle2,
   Mail,
   Phone,
+  Layers,
+  AlertOctagon,
+  Gauge,
+  RefreshCw,
+  FileCheck2,
   Check,
-  ArrowRight,
-  Server,
 } from "lucide-react";
-import { Reveal, WaveDivider } from "../../components/ui/Animations";
+import { Reveal } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
-import { ProcessFlow } from "../../components/ui/ProductShowcase";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "../../components/ui/accordion";
 import { Link } from "@tanstack/react-router";
 import { getAssetUrl } from "../../lib/assets";
 
 export const Route = createFileRoute("/services/it-infrastructure")({
   head: () => ({
     meta: [
-      { title: "IT Infrastructure Services — Acceleron Solutions" },
+      { title: "Enterprise IT Infrastructure & Zero-Trust Security | Acceleron Solutions" },
       {
         name: "description",
         content:
-          "Acceleron delivers secure, scalable IT infrastructure solutions, combining resilient networking, advanced cybersecurity, and proactive systems management to ensure operational continuity, high availability, and seamless digital growth.",
+          "Mission-critical hybrid cloud infrastructure, next-generation network security (SD-WAN & NGFW), enterprise IT audits, and 24/7 managed NOC/SOC operations engineered for 99.99% uptime.",
       },
     ],
   }),
   component: ITInfrastructurePage,
 });
 
+const IT_INFRA_METRICS = [
+  {
+    value: "99.99%",
+    label: "High-Availability Uptime SLA",
+    desc: "Engineered for uninterrupted operations across hybrid cloud and multi-site factory environments.",
+    icon: Activity,
+  },
+  {
+    value: "Zero Trust",
+    label: "Boundary Defense Architecture",
+    desc: "Micro-segmentation, Layer-7 NGFW, and ZTNA enforcing strict identity and network verification.",
+    icon: ShieldCheck,
+  },
+  {
+    value: "24/7/365",
+    label: "Managed NOC / SOC Telemetry",
+    desc: "Continuous proactive telemetry, automated threat containment, and rapid incident triage.",
+    icon: Gauge,
+  },
+  {
+    value: "100%",
+    label: "Statutory & Audit Readiness",
+    desc: "End-to-end compliance roadmaps for ISO 27001, SOC 2, ITGC governance, and Indian DPDP.",
+    icon: FileCheck2,
+  },
+];
+
+const CLIENT_CHALLENGES = [
+  {
+    title: "Perimeter Exposure & Sophisticated Attack Vectors",
+    text: "Legacy VPN appliances and unpatched edge firewalls leave corporate datacenters vulnerable to ransomware, zero-day exploits, and lateral movement.",
+    icon: AlertOctagon,
+  },
+  {
+    title: "Hybrid Cloud Latency & Telemetry Blindspots",
+    text: "Operating disconnected on-premise servers alongside AWS, Azure, or GCP creates throughput bottlenecks, bandwidth spikes, and fragmented observability.",
+    icon: Layers,
+  },
+  {
+    title: "Stringent Regulatory Audits & Compliance Mandates",
+    text: "Navigating strict standards including ISO 27001, IT General Controls (ITGC), and the Indian DPDP Act demands rigorous VAPT and verified remediation trails.",
+    icon: ShieldAlert,
+  },
+  {
+    title: "Unmanaged Remote Endpoints & Distributed Shadow IT",
+    text: "Hybrid workforces and unmonitored laptops introduce severe vulnerabilities, missing OS patches, and unapproved application installations.",
+    icon: MonitorSmartphone,
+  },
+  {
+    title: "Multi-Vendor Hardware Churn & Escalating AMC TCO",
+    text: "Juggling fragmented OEM warranties, unexpected component failures, and reactive firefighting drastically inflates infrastructure maintenance overhead.",
+    icon: RefreshCw,
+  },
+];
+
 const PRACTICE_PILLARS = [
   {
     title: "Network Security Implementation",
     slug: "network-security-implementation",
-    href: "/services/it-custom-solutions/network-security-implementation",
-    desc: "High-performance software-defined networking (SD-WAN), secure VPN tunnels, zero-trust architecture, and robust perimeter defense ensuring secure plant-to-office connectivity.",
+    href: "/services/it-infrastructure/network-security-implementation",
+    badge: "ZERO-TRUST & SD-WAN DEFENSE",
     icon: ShieldCheck,
-    badge: "ZERO-TRUST & NETWORK DEFENSE",
+    desc: "High-performance software-defined networking (SD-WAN), encrypted plant-to-office VPN fabrics, and next-generation firewall security engineered for resilient connectivity.",
     features: [
       "Software-defined networking (SD-WAN) & hybrid cloud connectivity",
-      "Secure site-to-site & plant-to-office encrypted VPN tunnels",
-      "Zero-Trust Network Access (ZTNA) & micro-segmentation",
+      "Encrypted plant-to-office & multi-branch site-to-site VPN tunnels",
+      "Zero-Trust Network Access (ZTNA) & granular micro-segmentation",
       "Next-Gen Firewall (NGFW) deployment (Fortinet, Check Point, Sophos)",
     ],
+    deliverable: "Hardened perimeter, zero-trust microsegmentation, and low-latency SD-WAN mesh.",
   },
   {
-    title: "Enterprise IT Security Audits & Vulnerability Assessment",
+    title: "Enterprise IT Security Audits & VAPT",
     slug: "security-audits",
-    href: "/services/it-custom-solutions/security-audits",
-    desc: "Comprehensive security evaluations, vulnerability scans, penetration testing, and thorough IT system audits to identify posture gaps, mitigate cyber risks, and ensure regulatory compliance.",
-    icon: ShieldAlert,
+    href: "/services/it-infrastructure/security-audits",
     badge: "VAPT & REGULATORY AUDIT",
+    icon: ShieldAlert,
+    desc: "Comprehensive vulnerability assessments, ethical penetration testing, IT general controls (ITGC) audits, and statutory compliance gap analysis.",
     features: [
-      "Vulnerability Assessment & Penetration Testing (VAPT)",
+      "Vulnerability Assessment & Penetration Testing (VAPT) across web, API & network",
       "Enterprise IT system audits & ITGC governance reviews",
-      "Compliance & statutory risk mapping (ISO 27001, DPDP)",
-      "Actionable remediation roadmaps & hardening guidance",
+      "Statutory compliance roadmaps (ISO 27001, SOC 2, Indian DPDP Act)",
+      "Actionable CVSS remediation matrix and technical hardening advisory",
     ],
+    deliverable: "Executive risk scorecard, technical CVSS remediation guide, and compliance attestation.",
   },
   {
-    title: "ManageEngine Solutions",
+    title: "ManageEngine Operations & ITSM",
     slug: "manageengine",
     href: "/services/manageengine",
-    desc: "Advanced IT service management (ITSM), endpoint control, operations monitoring, and unified IT management powered by ManageEngine integration.",
+    badge: "ITOM, ITSM & ENDPOINT CONTROL",
     icon: MonitorSmartphone,
-    badge: "ITSM, MDM & IT OPERATIONS",
+    desc: "Centralized endpoint patch management, proactive network switch and server monitoring, and ITIL-aligned service desk automation powered by ManageEngine.",
     features: [
-      "Endpoint Central & Mobile Device Management (MDM)",
-      "OpManager proactive network switch & server monitoring",
-      "ServiceDesk Plus ITIL-aligned service desk automation",
-      "Active Directory governance & security auditing",
+      "Endpoint Central automated OS & third-party vulnerability patching",
+      "OpManager real-time network switch, router, and server telemetry",
+      "ServiceDesk Plus ITIL incident, problem, and change management",
+      "Active Directory automated lifecycle provisioning and access governance",
     ],
-  },
-];
-
-const BUSINESS_BENEFITS = [
-  {
-    title: "Maximized Uptime",
-    metric: "99.99%",
-    desc: "Maximized system uptime and application availability across corporate and operational environments.",
-    icon: Activity,
+    deliverable: "Unified single-pane-of-glass IT operations and automated device compliance.",
   },
   {
-    title: "Strengthened Security",
-    metric: "Zero-Trust",
-    desc: "Strengthened security posture protecting sensitive corporate data against sophisticated threats.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Streamlined Governance",
-    metric: "Optimized TCO",
-    desc: "Streamlined IT governance, automated monitoring, and optimized infrastructure total cost of ownership (TCO).",
-    icon: SlidersHorizontal,
+    title: "Hybrid Cloud & Server Modernization",
+    slug: "it-infrastructure-services",
+    href: "/services/it-infrastructure/it-infrastructure-services",
+    badge: "MULTI-CLOUD & DR RESILIENCE",
+    icon: Server,
+    desc: "High-availability private and public cloud hosting, server virtualization, automated disaster recovery (DR/BCP), and 24/7 SLA-driven infrastructure AMC.",
+    features: [
+      "Multi-cloud architecture & migration across AWS, Microsoft Azure, and GCP",
+      "High-availability server virtualization (VMware, Hyper-V, Proxmox)",
+      "Automated Disaster Recovery (DR) with strict RPO and RTO compliance",
+      "24/7 Managed NOC & SOC operations with guaranteed SLA response times",
+    ],
+    deliverable: "High-availability cloud environment, automated failover, and optimized infrastructure TCO.",
   },
 ];
 
@@ -118,26 +179,30 @@ const PARTNER_ECOSYSTEM = [
   },
 ];
 
-const INFRASTRUCTURE_STEPS = [
+const DELIVERY_FRAMEWORK = [
   {
     step: "01",
-    title: "Assessment & Topology Mapping",
-    desc: "Evaluate existing on-premise, cloud, and network perimeter for capacity, vulnerabilities, and reliability.",
+    phase: "Assessment & Topology Discovery",
+    desc: "Evaluate existing on-premise infrastructure, cloud tenancy, ingress/egress perimeters, and identify critical vulnerability gaps.",
+    deliverable: "Infrastructure Topology Map & Risk Matrix",
   },
   {
     step: "02",
-    title: "Architecture & Security Hardening",
-    desc: "Design high-availability SD-WAN fabrics, enterprise email domains, and zero-trust microsegmentation.",
+    phase: "Architecture & Zero-Trust Hardening",
+    desc: "Engineer resilient SD-WAN fabrics, zero-trust micro-segmentation boundaries, and ITIL-aligned operations frameworks.",
+    deliverable: "High-Availability Architecture Blueprint",
   },
   {
     step: "03",
-    title: "Deployment & Zero-Downtime Migration",
-    desc: "Execute seamless cutovers, implement next-gen firewalls, and deploy redundant gateways.",
+    phase: "Zero-Downtime Deployment & Migration",
+    desc: "Execute phased cutovers, next-generation firewall configurations, and endpoint management agent rollouts with zero business disruption.",
+    deliverable: "Validated Cutover & Hardened Perimeter",
   },
   {
     step: "04",
-    title: "24/7 Managed NOC & SOC Operations",
-    desc: "Continuous proactive telemetry, hardware lifecycle AMC, and SLA-driven rapid incident response.",
+    phase: "24/7 Managed NOC/SOC & SLA Governance",
+    desc: "Continuous telemetry monitoring, automated patch deployment, hardware lifecycle AMC, and guaranteed incident response SLAs.",
+    deliverable: "24/7 Monitoring Dashboard & Monthly SLA Reports",
   },
 ];
 
@@ -153,282 +218,463 @@ const CLIENT_SHOWCASE = [
   { name: "Viacom18", logo: "/clientele/uniform/viacom-18.png" },
 ];
 
+const FAQS = [
+  {
+    q: "What SLA uptime guarantees does Acceleron commit to for managed IT infrastructure?",
+    a: "Acceleron delivers SLA-backed operational guarantees up to 99.99% for mission-critical enterprise environments. Our managed NOC and SOC teams operate 24/7/365, backed by predefined Mean Time to Detect (MTTD) and Mean Time to Remediate (MTTR) thresholds to prevent unplanned downtime.",
+  },
+  {
+    q: "How does Acceleron prevent disruption during network and cloud migrations?",
+    a: "We utilize a phased parallel-run and micro-cutover methodology. Network fabrics and firewalls are staged in mirrored testing environments, routing policies are validated before traffic rerouting, and failover pathways are kept active throughout deployment to ensure seamless cutovers.",
+  },
+  {
+    q: "Can Acceleron manage heterogeneous multi-vendor firewall and networking setups?",
+    a: "Yes. Our certified architects support leading enterprise networking and security vendors including Fortinet, Check Point, Sophos, Cisco, and Zscaler, unifying policy administration, log correlation, and patch cycles under a single governance model.",
+  },
+  {
+    q: "How do your security audits assist with ISO 27001 and DPDP compliance?",
+    a: "Our audit practice conducts comprehensive VAPT and IT General Controls (ITGC) assessments mapped directly to ISO 27001 clauses and Indian DPDP data protection obligations, delivering executive risk scorecards, evidence trails, and prioritized technical remediation guidance.",
+  },
+  {
+    q: "What is the operational distinction between your NOC and SOC offerings?",
+    a: "Our Network Operations Center (NOC) focuses on network availability, bandwidth telemetry, server health, switch performance, and hardware lifecycle management. Our Security Operations Center (SOC) focuses on threat hunting, SIEM log correlation, endpoint detection (EDR/XDR), and rapid containment of security incidents.",
+  },
+];
+
 function ITInfrastructurePage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
-      {/* SECTION 1: HERO */}
+    <main className="relative min-h-screen overflow-x-clip bg-background">
+      {/* ═══════════════════ FIXED CURTAIN HERO BANNER ═══════════════════ */}
       <PageHero
-        badge="HYBRID CLOUD, NETWORKING & ENTERPRISE SECURITY"
-        title="IT Infrastructure Services"
-        subtitle="Acceleron delivers secure, scalable IT infrastructure solutions, combining resilient networking, advanced cybersecurity, and proactive systems management to ensure operational continuity, high availability, and seamless digital growth."
+        badge="MISSION-CRITICAL SYSTEMS & CYBERSECURITY"
+        title="Enterprise IT Infrastructure & Zero-Trust Security"
+        subtitle="Acceleron delivers high-availability hybrid cloud foundations, next-generation network perimeters, and continuous 24/7 observability engineered for resilience, compliance, and zero operational downtime."
         breadcrumbs={[
           { label: "Services", href: "/services" },
-          { label: "IT Infrastructure Services" },
+          { label: "IT Infrastructure" },
         ]}
         image="/IT & Custom Solutions/IT & Custom Solutions - Acceleron Solutions.png"
-        ctaText="Secure Your Infrastructure"
+        ctaText="Schedule Infrastructure Assessment"
         ctaHref="/contact#form"
-        secondaryCtaText="Explore ManageEngine"
+        secondaryCtaText="Explore ManageEngine Ops"
         secondaryCtaHref="/services/manageengine"
       />
 
-      {/* SECTION 2: BUSINESS BENEFITS */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-12 sm:py-16 -mt-8 sm:-mt-12">
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
-          {BUSINESS_BENEFITS.map((benefit, idx) => (
-            <Reveal key={benefit.title} delay={idx * 0.1} className="h-full">
-              <div className="rounded-3xl border border-border/70 bg-card/95 backdrop-blur-md p-6 sm:p-8 h-full shadow-elevated hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="h-12 w-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
-                      <benefit.icon className="h-6 w-6" />
-                    </div>
-                    <span className="text-xs font-mono font-bold text-brand px-2.5 py-1 rounded-full bg-brand/10">
-                      {benefit.metric}
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-foreground mb-2">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {benefit.desc}
-                  </p>
+      {/* ═══════════════════ CONTINUOUS CURTAIN SHEET ═══════════════════ */}
+      <div className="relative z-10 bg-background w-full">
+        {/* ═══════════════════ SECTION 1: KEY METRICS ═══════════════════ */}
+        <section className="relative bg-background py-10 sm:py-14 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-border/60 gap-4">
+              <div>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-1">
+                  Infrastructure Track Record
                 </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground">
+                  Key Metrics Driving Enterprise Impact
+                </h2>
               </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 3: CORE PRACTICE PILLARS & SOLUTIONS */}
-      <section id="offerings" className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-12 sm:py-20">
-        <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-              Core Practice Pillars & Solutions
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Resilient Infrastructure <span className="text-gradient">Engineered for 99.99% Uptime</span>
-            </h2>
-            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
-              Comprehensive capabilities covering network defense, zero-trust perimeter security, penetration testing, compliance audits, and unified IT management.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
-          {PRACTICE_PILLARS.map((pillar, i) => (
-            <Reveal key={pillar.slug} delay={i * 0.1} className="h-full">
-              <div className="rounded-3xl border border-border/70 bg-card p-7 sm:p-8 h-full transition-all duration-300 hover:border-brand/40 hover:shadow-elevated hover:-translate-y-1 flex flex-col justify-between group">
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="h-12 w-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <pillar.icon className="h-6 w-6" />
-                    </div>
-                    <span className="text-xs font-mono font-bold text-muted-foreground/60 group-hover:text-brand transition-colors">
-                      0{i + 1}
-                    </span>
-                  </div>
-
-                  <div className="text-xs font-bold uppercase tracking-wider text-brand-red mb-2">
-                    {pillar.badge}
-                  </div>
-
-                  <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-brand transition-colors">
-                    {pillar.title}
-                  </h3>
-
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                    {pillar.desc}
-                  </p>
-
-                  <div className="space-y-2.5 pt-4 border-t border-border/50 mb-6">
-                    <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground/80 mb-2">
-                      Key Capabilities
-                    </div>
-                    {pillar.features.map((feat, fIdx) => (
-                      <div key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground/80">
-                        <Check className="h-4 w-4 text-brand shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-border/50">
-                  <Link
-                    to={pillar.href as any}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white px-5 py-2.5 text-xs sm:text-sm font-bold shadow-md shadow-red-600/30 hover:shadow-lg hover:shadow-red-600/50 hover:from-red-500 hover:to-rose-500 transition-all w-full sm:w-auto"
-                  >
-                    <span>Learn More & Solutions</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 4: PARTNER ECOSYSTEM */}
-      <section className="relative overflow-hidden bg-muted/20 py-14 sm:py-20 border-y border-border/50">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
-          <Reveal>
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                Partner Ecosystem
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
-                Powered by <span className="text-gradient">World-Class Technology Leaders</span>
-              </h2>
-              <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-                We partner with global technology and cybersecurity pioneers to deliver zero-trust security and high-availability enterprise infrastructure.
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
+                Positioned to deliver end-to-end digital resilience, certified zero-trust security, and mission-critical 24/7 reliability.
               </p>
             </div>
-          </Reveal>
 
-          <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
-            {PARTNER_ECOSYSTEM.map((cat, idx) => (
-              <Reveal key={cat.category} delay={idx * 0.1} className="h-full">
-                <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 h-full shadow-soft hover:shadow-elevated hover:border-brand/30 transition-all flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-3.5 mb-6">
-                      <div className="h-11 w-11 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
-                        <cat.icon className="h-5 w-5" />
-                      </div>
-                      <h3 className="text-lg font-bold text-foreground">
-                        {cat.category}
-                      </h3>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2.5">
-                      {cat.partners.map((partner) => (
-                        <div
-                          key={partner}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-muted/40 hover:bg-muted/70 border border-border/60 text-xs sm:text-sm font-semibold text-foreground transition-colors"
-                        >
-                          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-                          {partner}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {IT_INFRA_METRICS.map((metric, idx) => (
+                <Reveal key={metric.label} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center">
+                          <metric.icon className="h-4 w-4" />
                         </div>
-                      ))}
+                        <span className="text-[10px] font-mono text-muted-foreground uppercase">
+                          Tier-1 SLA
+                        </span>
+                      </div>
+                      <div className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight mb-1">
+                        {metric.value}
+                      </div>
+                      <div className="text-xs sm:text-sm font-semibold text-foreground mb-1.5 leading-snug">
+                        {metric.label}
+                      </div>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {metric.desc}
+                      </p>
                     </div>
                   </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 2: STRATEGIC CLIENT CHALLENGES ═══════════════════ */}
+        <section className="relative py-12 sm:py-16 bg-muted/20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Critical Enterprise Challenges
                 </div>
               </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: HOW WE DELIVER */}
-      <WaveDivider from="white" to="dark" />
-
-      <section className="section-dark container mx-auto px-6 max-w-7xl relative z-10 py-20 sm:py-24">
-        <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-              Delivery Methodology
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                  Navigating Infrastructure Vulnerability &amp; Operational Risk
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+                  Modern enterprises face expanding attack surfaces, cloud latency, and compliance mandates. Our infrastructure practice mitigates risk through zero-trust discipline and proactive monitoring.
+                </p>
+              </Reveal>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-              How We <span className="text-gradient">Deliver</span>
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg">
-              Our structured infrastructure lifecycle guarantees uninterrupted plant-to-office operations, zero-trust protection, and SLA-backed continuous support.
-            </p>
-          </div>
-        </Reveal>
-        <ProcessFlow steps={INFRASTRUCTURE_STEPS} />
-      </section>
 
-      <WaveDivider from="dark" to="white" />
-
-      {/* SECTION 6: CLIENT SHOWCASE */}
-      <section className="relative overflow-hidden bg-muted/20 py-14 sm:py-20 border-y border-border/50">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
-          <Reveal>
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                Proven Client Impact
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
-                Securing Operations for <span className="text-gradient">Industry Leaders</span>
-              </h2>
-              <p className="text-base text-muted-foreground max-w-2xl mx-auto">
-                Trusted by manufacturing giants, logistics leaders, and high-security enterprise environments.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-6">
-            {CLIENT_SHOWCASE.map((client, idx) => (
-              <Reveal key={client.name} delay={idx * 0.05}>
-                <div className="group flex items-center justify-center p-4 sm:p-5 rounded-2xl border border-border/70 bg-white/95 dark:bg-card/90 backdrop-blur-md hover:border-brand/50 hover:shadow-glow hover:-translate-y-0.5 transition-all h-28 sm:h-32 text-center">
-                  {client.logo ? (
-                    <img
-                      src={getAssetUrl(client.logo)}
-                      alt={client.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="max-h-14 sm:max-h-16 max-w-[85%] object-contain filter transition-transform group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="text-base sm:text-lg font-black tracking-wider text-foreground group-hover:text-brand transition-colors">
-                      {client.name}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {CLIENT_CHALLENGES.map((challenge, idx) => (
+                <Reveal key={challenge.title} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="h-7 w-7 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                          <challenge.icon className="h-3.5 w-3.5" />
+                        </div>
+                        <span className="text-[10px] font-mono font-semibold text-muted-foreground uppercase">
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 leading-snug">
+                        {challenge.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {challenge.text}
+                      </p>
                     </div>
-                  )}
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 7: BOTTOM CTA BANNER */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 text-center">
-        <Reveal>
-          <div className="rounded-3xl border border-brand/40 bg-brand-gradient/10 p-8 sm:p-12 md:p-16 backdrop-blur-xl relative overflow-hidden shadow-glow max-w-5xl mx-auto">
-            <div className="relative z-10 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red">
-                Next Steps
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-                Secure & Modernize Your <span className="text-gradient">Infrastructure</span>
-              </h2>
-              <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                Connect with our senior infrastructure and cybersecurity architects to evaluate your network posture, cloud roadmap, or IT operations.
-              </p>
-
-              <div className="pt-2">
-                <Link
-                  to="/contact"
-                  hash="form"
-                  className="btn btn-primary btn-lg inline-flex items-center gap-2 shadow-lg shadow-brand-red/20"
-                >
-                  Schedule an IT Assessment <ArrowUpRight className="h-5 w-5" />
-                </Link>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs sm:text-sm text-foreground/80 border-t border-border/50 max-w-md mx-auto">
-                <a
-                  href="mailto:enquiry@acceleronsolutions.io"
-                  className="inline-flex items-center gap-2 hover:text-brand transition-colors font-medium"
-                >
-                  <Mail className="h-4 w-4 text-brand" />
-                  <span>enquiry@acceleronsolutions.io</span>
-                </a>
-                <span className="text-border">|</span>
-                <a
-                  href="tel:+913335346222"
-                  className="inline-flex items-center gap-2 hover:text-brand transition-colors font-medium"
-                >
-                  <Phone className="h-4 w-4 text-brand" />
-                  <span>+91 33 3534 6222</span>
-                </a>
-              </div>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </div>
-        </Reveal>
-      </section>
+        </section>
+
+        {/* ═══════════════════ SECTION 3: CORE PRACTICE PILLARS & SOLUTIONS ═══════════════════ */}
+        <section id="offerings" className="relative py-12 sm:py-20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 pb-4 border-b border-border/60 gap-4">
+              <div>
+                <Reveal>
+                  <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-1">
+                    Specialized Infrastructure Disciplines
+                  </div>
+                </Reveal>
+                <Reveal delay={0.05}>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+                    Core Practice Capabilities &amp; Solutions
+                  </h2>
+                </Reveal>
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
+                End-to-end infrastructure lifecycle capabilities covering network defense, vulnerability audits, ITOM, and 24/7 NOC operations.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {PRACTICE_PILLARS.map((pillar, idx) => (
+                <Reveal key={pillar.slug} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-xl border border-border/80 bg-card p-6 sm:p-7 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs group">
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center gap-2">
+                          <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center group-hover:text-brand-red transition-colors">
+                            <pillar.icon className="h-4 w-4" />
+                          </div>
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-brand-red font-semibold">
+                            {pillar.badge}
+                          </span>
+                        </div>
+                        <span className="text-xs font-mono font-semibold text-muted-foreground/60">
+                          0{idx + 1}
+                        </span>
+                      </div>
+
+                      <h3 className="text-base sm:text-lg font-bold text-foreground mb-2 group-hover:text-brand-red transition-colors">
+                        {pillar.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
+                        {pillar.desc}
+                      </p>
+
+                      <div className="space-y-2 pt-4 border-t border-border/60 mb-5">
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                          Execution Scope
+                        </div>
+                        {pillar.features.map((feat, fIdx) => (
+                          <div key={fIdx} className="flex items-start gap-2 text-xs text-foreground/90">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                            <span>{feat}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-border/60 flex items-center justify-between">
+                      <div className="text-[11px] text-muted-foreground font-mono hidden sm:block">
+                        Deliverable: {pillar.deliverable.split(",")[0]}
+                      </div>
+                      <Link
+                        to={pillar.href as any}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark transition-colors ml-auto"
+                      >
+                        <span>Explore Solution</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 4: TECHNOLOGY PARTNER ECOSYSTEM ═══════════════════ */}
+        <section className="relative py-12 sm:py-16 bg-muted/20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Alliances &amp; Technology Stack
+                </div>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                  Enterprise Technology Partner Ecosystem
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
+                  Acceleron partners with global leaders in cloud infrastructure, cybersecurity, and IT operations to deliver certified enterprise solutions.
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-5">
+              {PARTNER_ECOSYSTEM.map((cat, idx) => (
+                <Reveal key={cat.category} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                    <div>
+                      <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-border/60">
+                        <div className="h-7 w-7 rounded-md bg-muted text-foreground flex items-center justify-center">
+                          <cat.icon className="h-3.5 w-3.5" />
+                        </div>
+                        <h3 className="text-sm sm:text-base font-semibold text-foreground">
+                          {cat.category}
+                        </h3>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2">
+                        {cat.partners.map((partner) => (
+                          <div
+                            key={partner}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-muted/50 border border-border/60 text-xs font-medium text-foreground"
+                          >
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand-red" />
+                            {partner}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 5: DELIVERY METHODOLOGY ═══════════════════ */}
+        <section className="relative py-12 sm:py-20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Lifecycle Execution
+                </div>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                  Phased Infrastructure Delivery Framework
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
+                  Our structured 4-stage lifecycle ensures zero unplanned downtime, hardened perimeter security, and continuous SLA governance.
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {DELIVERY_FRAMEWORK.map((step, idx) => (
+                <Reveal key={step.step} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                    <div>
+                      <div className="text-xs font-mono font-semibold text-brand-red mb-2">
+                        Phase {step.step}
+                      </div>
+                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 leading-snug">
+                        {step.phase}
+                      </h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+                        {step.desc}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-border/60">
+                      <div className="text-[10px] font-mono text-muted-foreground uppercase">
+                        Deliverable
+                      </div>
+                      <div className="text-xs font-medium text-foreground mt-0.5">
+                        {step.deliverable}
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 6: CLIENT SHOWCASE ═══════════════════ */}
+        <section className="relative py-12 sm:py-16 bg-muted/20 border-b border-border">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Proven Enterprise Impact
+                </div>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+                  Securing Operations for Industry Leaders
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
+                  Trusted by heavy manufacturing giants, logistics networks, and mission-critical enterprise environments.
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+              {CLIENT_SHOWCASE.map((client, idx) => (
+                <Reveal key={client.name} delay={idx * 0.03}>
+                  <div className="group flex items-center justify-center p-4 rounded-lg border border-border/70 bg-card hover:border-slate-400 dark:hover:border-slate-600 transition-colors h-24 sm:h-28 text-center shadow-2xs">
+                    {client.logo ? (
+                      <img
+                        src={getAssetUrl(client.logo)}
+                        alt={client.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="max-h-12 max-w-[80%] object-contain filter transition-transform group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="text-sm font-bold tracking-wider text-foreground group-hover:text-brand-red transition-colors">
+                        {client.name}
+                      </div>
+                    )}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 7: FREQUENTLY ASKED QUESTIONS ═══════════════════ */}
+        <section className="relative py-14 sm:py-20 border-b border-border">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <div className="text-center mb-10 sm:mb-14">
+              <Reveal>
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
+                  Advisory &amp; FAQ
+                </div>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+                  Frequently Asked Questions
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
+                  Key considerations regarding enterprise network defense, audit compliance, and managed support.
+                </p>
+              </Reveal>
+            </div>
+
+            <Reveal>
+              <Accordion type="single" collapsible className="w-full space-y-3">
+                {FAQS.map((faq, i) => (
+                  <AccordionItem
+                    key={i}
+                    value={`faq-${i}`}
+                    className="rounded-lg border border-border/70 bg-card px-5 data-[state=open]:border-slate-400 dark:data-[state=open]:border-slate-600 transition-colors shadow-2xs"
+                  >
+                    <AccordionTrigger className="text-sm sm:text-base font-semibold text-foreground hover:no-underline py-4 text-left">
+                      {faq.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-xs sm:text-sm text-muted-foreground leading-relaxed pb-4 pt-1 border-t border-border/50">
+                      {faq.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 8: EXECUTIVE CONSULTATION PANEL ═══════════════════ */}
+        <section className="relative py-14 sm:py-20">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <Reveal>
+              <div className="rounded-xl border border-border bg-card p-8 sm:p-12 text-center shadow-xs">
+                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-3">
+                  Initiate Engagement
+                </div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-3">
+                  Schedule an Enterprise Infrastructure Assessment
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-6">
+                  Engage directly with our senior infrastructure architects and cybersecurity specialists to review your network perimeter, evaluate zero-trust readiness, or design 24/7 managed NOC operations.
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <Link
+                    to="/contact"
+                    hash="form"
+                    className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors"
+                  >
+                    <span>Schedule Assessment</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href="mailto:enquiry@acceleronsolutions.io"
+                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background hover:bg-muted px-5 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
+                  >
+                    <Mail className="h-4 w-4 text-brand-red" />
+                    <span>enquiry@acceleronsolutions.io</span>
+                  </a>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-border/70 flex flex-wrap items-center justify-center gap-6 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                  <span>Gainwell Lineage</span>
+                  <span>•</span>
+                  <span>ISO 27001 Aligned</span>
+                  <span>•</span>
+                  <span>Direct Dial: +91 33 3534 6222</span>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

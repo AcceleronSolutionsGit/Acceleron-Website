@@ -106,7 +106,7 @@ const PAST_EVENTS = [
 
 function EventsPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       {/* PAGE HEADER & INTRODUCTION */}
       <PageHero
         badge="CONFERENCES, WEBINARS &amp; ROUNDTABLES"
