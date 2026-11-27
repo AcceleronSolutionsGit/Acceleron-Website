@@ -359,7 +359,7 @@ function CareersPage() {
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center shrink-0">
+                <div className="flex items-center justify-center text-brand-red shrink-0">
                   <Award className="h-5 w-5" />
                 </div>
                 <div>
@@ -371,7 +371,7 @@ function CareersPage() {
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center shrink-0">
+                <div className="flex items-center justify-center text-brand-red shrink-0">
                   <Building2 className="h-5 w-5" />
                 </div>
                 <div>
@@ -383,7 +383,7 @@ function CareersPage() {
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center shrink-0">
+                <div className="flex items-center justify-center text-brand-red shrink-0">
                   <Layers className="h-5 w-5" />
                 </div>
                 <div>
@@ -395,7 +395,7 @@ function CareersPage() {
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center shrink-0">
+                <div className="flex items-center justify-center text-brand-red shrink-0">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
@@ -415,10 +415,7 @@ function CareersPage() {
             {/* Left Column: Narrative */}
             <div className="lg:col-span-7 space-y-6">
               <Reveal>
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red">
-                  Our Shared Ambition
-                </div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight tracking-tight mt-3">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight tracking-tight">
                   Shape Enterprise Transformation With A Close-Knit Team
                 </h2>
               </Reveal>
@@ -488,7 +485,7 @@ function CareersPage() {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
-                    <div className="absolute top-4 right-4 bg-white/95 dark:bg-slate-900/90 backdrop-blur-md rounded-md p-2 shadow-xs border border-border">
+                    <div className="absolute top-4 right-4 bg-white rounded-md p-2 border border-neutral-200">
                       <img
                         src={getAssetUrl("/batch.png")}
                         alt="Great Place To Work Certified"
@@ -532,9 +529,6 @@ function CareersPage() {
         <section className="container mx-auto px-4 sm:px-6 max-w-7xl py-16 sm:py-20 border-b border-border">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-14">
-              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                Core Employee Value Proposition
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight tracking-tight">
                 Why Build Your Career at Acceleron?
               </h2>
@@ -547,10 +541,10 @@ function CareersPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {WHY_WORK_WITH_US.map((pillar, idx) => (
               <Reveal key={pillar.title} delay={idx * 0.08} className="h-full">
-                <div className="rounded-md border border-border bg-card p-6 h-full flex flex-col justify-between shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors">
+                <div className="rounded-md border border-border bg-card p-6 h-full flex flex-col justify-between shadow-xs hover:border-black transition-colors">
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                      <div className="flex items-center justify-center text-brand-red shrink-0">
                         <pillar.icon className="h-5 w-5" />
                       </div>
                       <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground bg-muted px-2 py-0.5 rounded-sm border border-border">
@@ -579,9 +573,6 @@ function CareersPage() {
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
               <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                  Career Opportunities
-                </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight tracking-tight">
                   Current Open Positions
                 </h2>
@@ -683,11 +674,11 @@ function CareersPage() {
                 const isExpanded = expandedJobId === job.id;
                 return (
                   <Reveal key={job.id} delay={idx * 0.05}>
-                    <div className="rounded-md border border-border bg-card p-6 sm:p-7 hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs">
+                    <div className="rounded-md border border-border bg-card p-6 sm:p-7 hover:border-black transition-colors shadow-xs">
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                         <div className="space-y-2.5 max-w-3xl">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-block px-2.5 py-0.5 rounded-sm text-[11px] font-semibold uppercase tracking-wider bg-brand-red/10 text-brand-red border border-brand-red/20">
+                            <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-red">
                               {job.department}
                             </span>
                             <span className="inline-block px-2.5 py-0.5 rounded-sm text-[11px] font-semibold uppercase tracking-wider bg-muted text-muted-foreground border border-border">
@@ -711,7 +702,7 @@ function CareersPage() {
                             {job.skills.map((skill) => (
                               <span
                                 key={skill}
-                                className="text-[10px] font-mono font-medium text-foreground/80 bg-muted px-2 py-0.5 rounded-sm border border-border"
+                                className="text-[10px] font-mono font-medium text-black bg-neutral-100 px-2 py-0.5 rounded-sm border border-neutral-200"
                               >
                                 {skill}
                               </span>
@@ -810,13 +801,10 @@ function CareersPage() {
         </section>
 
         {/* SECTION 5: THE ACCELERON HIRING PROCESS */}
-        <section className="bg-muted/30 border-b border-border py-16 sm:py-20">
+        <section className="bg-white text-black border-b border-border py-16 sm:py-20">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <Reveal>
               <div className="text-center max-w-3xl mx-auto mb-14">
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                  Transparent Recruitment
-                </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight tracking-tight">
                   Our Engineering Hiring Process
                 </h2>
@@ -829,7 +817,7 @@ function CareersPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {HIRING_STAGES.map((stage, sIdx) => (
                 <Reveal key={stage.step} delay={sIdx * 0.08}>
-                  <div className="rounded-md border border-border bg-card p-6 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between">
+                  <div className="rounded-md border border-border bg-card p-6 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
                     <div>
                       <div className="text-2xl font-black text-brand-red tracking-tight mb-3">
                         {stage.step}
@@ -858,9 +846,6 @@ function CareersPage() {
         >
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-12">
-              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                Application Pathways
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight tracking-tight">
                 Submit Your Candidacy
               </h2>
@@ -881,7 +866,7 @@ function CareersPage() {
           <Reveal delay={0.08}>
             <div className="rounded-md border border-border bg-card p-6 sm:p-8 mb-10 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-md bg-muted text-brand-red flex items-center justify-center shrink-0">
+                <div className="flex items-center justify-center text-brand-red shrink-0">
                   <Mail className="h-6 w-6" />
                 </div>
                 <div>
@@ -912,9 +897,6 @@ function CareersPage() {
             <Reveal delay={0.12}>
               <div className="rounded-md border border-border bg-card p-6 sm:p-10 shadow-xs">
                 <div className="mb-8">
-                  <div className="text-xs font-bold uppercase tracking-wider text-brand-red mb-1">
-                    Direct Candidate Submission
-                  </div>
                   <h3 className="text-2xl font-bold text-foreground">
                     Online Application Portal
                   </h3>
@@ -1069,7 +1051,7 @@ function CareersPage() {
                           className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
                         />
                         <div className="flex flex-col items-center justify-center space-y-2">
-                          <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                          <div className="flex items-center justify-center text-brand-red shrink-0">
                             <Upload className="h-5 w-5" />
                           </div>
                           <div className="text-sm font-semibold text-foreground">
@@ -1118,13 +1100,10 @@ function CareersPage() {
         </section>
 
         {/* SECTION 7: EXECUTIVE TALENT ADVISORY (TCS STYLE) */}
-        <section className="py-16 sm:py-20 bg-muted/20">
+        <section className="py-16 sm:py-20 bg-white text-black">
           <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
             <Reveal>
               <div className="rounded-md border border-border bg-card p-8 sm:p-12 shadow-xs">
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-4">
-                  Talent &amp; Culture Advisory
-                </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
                   Ready to Build the Future of Enterprise Software?
                 </h2>

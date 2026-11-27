@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { BLOG_POSTS } from "../data/blogData";
 import { Calendar, Clock, ArrowLeft, Tag, Share2, Linkedin, Twitter } from "lucide-react";
 import { PageHero } from "../components/ui/PageHero";
-import { Reveal, WaveDivider } from "../components/ui/Animations";
+import { Reveal } from "../components/ui/Animations";
 import { getAssetUrl } from "../lib/assets";
 
 export const Route = createFileRoute("/blog_/$slug")({
@@ -29,7 +29,7 @@ function BlogDetailPage() {
         ctaHref="/blog"
       />
 
-      <section className="section-dark container mx-auto px-4 sm:px-6 max-w-4xl relative z-10 py-12 sm:py-16">
+      <section className="container mx-auto px-4 sm:px-6 max-w-4xl relative z-10 py-12 sm:py-16 bg-white text-black border-b border-neutral-200">
         
         {/* Back Link */}
         <Reveal>
@@ -67,7 +67,7 @@ function BlogDetailPage() {
 
         {/* Article Main Image */}
         <Reveal delay={0.2}>
-          <div className="relative h-56 sm:h-80 md:h-96 rounded-3xl overflow-hidden mb-8 sm:mb-12 shadow-glow border border-border">
+          <div className="relative h-56 sm:h-80 md:h-96 rounded-md overflow-hidden mb-8 sm:mb-12 border border-neutral-200">
             <img
               src={post.image}
               alt={post.title}
@@ -79,7 +79,7 @@ function BlogDetailPage() {
         {/* Article Body Content */}
         <Reveal delay={0.3}>
           <div
-            className="prose prose-invert max-w-none text-foreground/90 leading-relaxed text-base space-y-6"
+            className="prose max-w-none text-black leading-relaxed text-base space-y-6"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
         </Reveal>
@@ -102,13 +102,9 @@ function BlogDetailPage() {
         </Reveal>
       </section>
 
-      <WaveDivider from="dark" to="white" />
-
-      {/* Related Articles */}
-      <section className="container mx-auto px-6 max-w-7xl relative z-10 py-24">
+      <section className="container mx-auto px-6 max-w-7xl relative z-10 py-20 sm:py-24 bg-white text-black">
         <Reveal>
           <div className="text-center mb-16">
-            <div className="text-xs uppercase tracking-[0.4em] text-brand-red font-bold mb-2">Read Next</div>
             <h2 className="text-3xl font-bold text-foreground">Related <span className="text-gradient">Insights</span></h2>
           </div>
         </Reveal>
@@ -119,7 +115,7 @@ function BlogDetailPage() {
               <Link
                 to="/blog/$slug"
                 params={{ slug: rel.slug }}
-                className="group flex flex-col justify-between rounded-3xl border border-border/60 bg-muted/20 p-6 hover:bg-muted/40 hover:border-brand/40 transition-all duration-300 h-full shadow-soft"
+                className="group flex flex-col justify-between rounded-md border border-neutral-200 bg-white p-6 hover:border-black transition-all duration-300 h-full"
               >
                 <div>
                   <div className="relative h-44 rounded-2xl overflow-hidden mb-4 bg-muted">

@@ -282,9 +282,6 @@ function CustomSoftwareDevelopmentPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-border/60 gap-4">
               <div>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-1">
-                  Engineering Track Record
-                </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-foreground">
                   Key Metrics Driving Enterprise Impact
                 </h2>
@@ -297,10 +294,10 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {SOFTWARE_METRICS.map((metric, idx) => (
                 <Reveal key={metric.label} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center">
+                        <div className="flex items-center justify-center text-black shrink-0">
                           <metric.icon className="h-4 w-4" />
                         </div>
                         <span className="text-[10px] font-mono text-muted-foreground uppercase">
@@ -325,14 +322,9 @@ function CustomSoftwareDevelopmentPage() {
         </section>
 
         {/* ═══════════════════ SECTION 2: STRATEGIC CLIENT CHALLENGES ═══════════════════ */}
-        <section className="relative py-12 sm:py-16 bg-muted/20 border-b border-border">
+        <section className="relative py-12 sm:py-16 bg-white text-black border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Critical Enterprise Challenges
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Overcoming Software Bottlenecks &amp; Operational Friction
@@ -348,10 +340,10 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {CLIENT_CHALLENGES.map((challenge, idx) => (
                 <Reveal key={challenge.title} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <div className="h-7 w-7 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                        <div className="flex items-center justify-center text-brand-red shrink-0">
                           <challenge.icon className="h-3.5 w-3.5" />
                         </div>
                         <span className="text-[10px] font-mono font-semibold text-muted-foreground uppercase">
@@ -377,11 +369,6 @@ function CustomSoftwareDevelopmentPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 pb-4 border-b border-border/60 gap-4">
               <div>
-                <Reveal>
-                  <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-1">
-                    Specialized Software Disciplines
-                  </div>
-                </Reveal>
                 <Reveal delay={0.05}>
                   <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
                     Core Practice Capabilities &amp; Solutions
@@ -396,18 +383,18 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid md:grid-cols-2 gap-6">
               {PRACTICE_PILLARS.map((pillar, idx) => (
                 <Reveal key={pillar.slug} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-xl border border-border/80 bg-card p-6 sm:p-7 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs group">
+                  <div className="rounded-xl border border-border/80 bg-card p-6 sm:p-7 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs group">
                     <div>
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-2">
-                          <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center group-hover:text-brand-red transition-colors">
+                          <div className="flex items-center justify-center text-black group-hover:text-brand-red transition-colors">
                             <pillar.icon className="h-4 w-4" />
                           </div>
                           <span className="text-[10px] font-mono uppercase tracking-wider text-brand-red font-semibold">
                             {pillar.badge}
                           </span>
                         </div>
-                        <span className="text-xs font-mono font-semibold text-muted-foreground/60">
+                        <span className="text-xs font-mono font-semibold text-black">
                           0{idx + 1}
                         </span>
                       </div>
@@ -453,14 +440,9 @@ function CustomSoftwareDevelopmentPage() {
         </section>
 
         {/* ═══════════════════ SECTION 4: PROPRIETARY IP & PLATFORMS ═══════════════════ */}
-        <section className="relative py-12 sm:py-16 bg-muted/20 border-b border-border">
+        <section className="relative py-12 sm:py-16 bg-white text-black border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Accelerated Frameworks
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Proprietary Enterprise IP &amp; Platforms
@@ -476,7 +458,7 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {PROPRIETARY_IP.map((ip, idx) => (
                 <Reveal key={ip.name} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs group">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs group">
                     <div>
                       <div className="flex items-center justify-between mb-4">
                         <div className="h-10 w-24 rounded-md bg-muted px-2 py-1 flex items-center justify-center border border-border/60">
@@ -488,7 +470,7 @@ function CustomSoftwareDevelopmentPage() {
                             className="max-h-full max-w-full object-contain"
                           />
                         </div>
-                        <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-brand-red/10 text-brand-red">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand-red">
                           {ip.stat}
                         </span>
                       </div>
@@ -526,11 +508,6 @@ function CustomSoftwareDevelopmentPage() {
         <section className="relative py-12 sm:py-20 border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Engineering Lifecycle
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Phased Software Delivery Framework
@@ -546,7 +523,7 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {DELIVERY_FRAMEWORK.map((step, idx) => (
                 <Reveal key={step.step} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
                     <div>
                       <div className="text-xs font-mono font-semibold text-brand-red mb-2">
                         Phase {step.step}
@@ -575,14 +552,9 @@ function CustomSoftwareDevelopmentPage() {
         </section>
 
         {/* ═══════════════════ SECTION 6: CLIENT SHOWCASE ═══════════════════ */}
-        <section className="relative py-12 sm:py-16 bg-muted/20 border-b border-border">
+        <section className="relative py-12 sm:py-16 bg-white text-black border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-10">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Proven Enterprise Impact
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
                   Delivering Digital Excellence for Industry Leaders
@@ -598,7 +570,7 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
               {CLIENT_SHOWCASE.map((client, idx) => (
                 <Reveal key={client.name} delay={idx * 0.03}>
-                  <div className="group flex items-center justify-center p-4 rounded-lg border border-border/70 bg-card hover:border-slate-400 dark:hover:border-slate-600 transition-colors h-24 sm:h-28 text-center shadow-2xs">
+                  <div className="group flex items-center justify-center p-4 rounded-lg border border-border/70 bg-card hover:border-black transition-colors h-24 sm:h-28 text-center shadow-2xs">
                     {client.logo ? (
                       <img
                         src={getAssetUrl(client.logo)}
@@ -623,11 +595,6 @@ function CustomSoftwareDevelopmentPage() {
         <section className="relative py-14 sm:py-20 border-b border-border">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             <div className="text-center mb-10 sm:mb-14">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Advisory &amp; FAQ
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
                   Frequently Asked Questions
@@ -646,7 +613,7 @@ function CustomSoftwareDevelopmentPage() {
                   <AccordionItem
                     key={i}
                     value={`faq-${i}`}
-                    className="rounded-lg border border-border/70 bg-card px-5 data-[state=open]:border-slate-400 dark:data-[state=open]:border-slate-600 transition-colors shadow-2xs"
+                    className="rounded-lg border border-border/70 bg-card px-5 data-[state=open]:border-black transition-colors shadow-2xs"
                   >
                     <AccordionTrigger className="text-sm sm:text-base font-semibold text-foreground hover:no-underline py-4 text-left">
                       {faq.q}
@@ -666,9 +633,6 @@ function CustomSoftwareDevelopmentPage() {
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <Reveal>
               <div className="rounded-xl border border-border bg-card p-8 sm:p-12 text-center shadow-xs">
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-3">
-                  Initiate Engagement
-                </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-3">
                   Schedule an Enterprise Software Scoping Session
                 </h2>

@@ -12,20 +12,20 @@ type MockupProps = {
 
 export function UIMockup({ title, accentColor = "#4c5a8a", children }: MockupProps) {
   return (
-    <div className="rounded-3xl border border-border bg-muted/[0.04] backdrop-blur-xl shadow-glow overflow-hidden">
+    <div className="rounded-md border border-neutral-200 bg-white overflow-hidden">
       {/* Title bar */}
-      <div className="flex items-center justify-between border-b border-border px-5 py-3">
+      <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-3">
         <div className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-300/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+          <span className="h-2.5 w-2.5 rounded-full bg-brand-red" />
+          <span className="h-2.5 w-2.5 rounded-full bg-neutral-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-black" />
         </div>
-        <div className="text-[10px] font-medium uppercase tracking-[0.25em] text-foreground/55">
+        <div className="text-[10px] font-semibold uppercase tracking-[0.25em] text-black">
           {title}
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full animate-pulse" style={{ background: accentColor }} />
-          <span className="text-[9px] uppercase tracking-widest text-foreground/45">live</span>
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: accentColor }} />
+          <span className="text-[9px] font-semibold uppercase tracking-widest text-black">live</span>
         </div>
       </div>
       {/* Content */}
@@ -51,24 +51,24 @@ export function ProcessFlow({ steps, accentColor = "#4c5a8a" }: { steps: FlowSte
     count <= 3
       ? "max-w-4xl mx-auto"
       : count === 4
-      ? "max-w-5xl mx-auto"
-      : count === 5
-      ? "max-w-6xl mx-auto"
-      : "max-w-7xl mx-auto";
+        ? "max-w-5xl mx-auto"
+        : count === 5
+          ? "max-w-6xl mx-auto"
+          : "max-w-7xl mx-auto";
 
   // Grid columns tailored to the step count so items are evenly distributed and centered
   const gridClass =
     count === 1
       ? "grid-cols-1"
       : count === 2
-      ? "grid-cols-1 sm:grid-cols-2"
-      : count === 3
-      ? "grid-cols-1 sm:grid-cols-3"
-      : count === 4
-      ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-4"
-      : count === 5
-      ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
-      : "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6";
+        ? "grid-cols-1 sm:grid-cols-2"
+        : count === 3
+          ? "grid-cols-1 sm:grid-cols-3"
+          : count === 4
+            ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-4"
+            : count === 5
+              ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+              : "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6";
 
   const x1 = Math.round(1200 * (1 / (2 * count)));
   const x2 = Math.round(1200 * (1 - 1 / (2 * count)));
@@ -133,8 +133,8 @@ export function ProcessFlow({ steps, accentColor = "#4c5a8a" }: { steps: FlowSte
 export function MetricBar({ label, value, color = "#4c5a8a" }: { label: string; value: number; color?: string }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="w-20 text-[10px] uppercase tracking-widest text-foreground/50">{label}</span>
-      <div className="h-2 flex-1 rounded-full bg-muted/10 overflow-hidden">
+      <span className="w-20 text-[10px] uppercase tracking-widest text-black font-semibold">{label}</span>
+      <div className="h-2 flex-1 rounded-full bg-neutral-200 overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
           whileInView={{ width: `${value}%` }}
@@ -144,7 +144,7 @@ export function MetricBar({ label, value, color = "#4c5a8a" }: { label: string; 
           style={{ background: color }}
         />
       </div>
-      <span className="w-10 text-right text-[10px] text-foreground/50">{value}%</span>
+      <span className="w-10 text-right text-[10px] text-black font-semibold">{value}%</span>
     </div>
   );
 }

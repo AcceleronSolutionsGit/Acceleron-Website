@@ -15,7 +15,7 @@ import {
   Mail,
 } from "lucide-react";
 import { PageHero } from "../components/ui/PageHero";
-import { Reveal, WaveDivider } from "../components/ui/Animations";
+import { Reveal } from "../components/ui/Animations";
 import { GALLERY_ITEMS, type GalleryItem, type GalleryCategory } from "../data/galleryData";
 import { getAssetUrl } from "../lib/assets";
 
@@ -109,9 +109,6 @@ function GalleryPage() {
       >
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand mb-3">
-              Physical Presence &amp; Infrastructure
-            </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">
               Our Enterprise <span className="text-gradient">Delivery Hubs</span>
             </h2>
@@ -124,10 +121,10 @@ function GalleryPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
           {DELIVERY_HUBS.map((hub, idx) => (
             <Reveal key={hub.name} delay={idx * 0.1}>
-              <div className="rounded-3xl border border-border/80 bg-gradient-to-br from-card via-card to-brand/5 p-6 sm:p-8 h-full flex flex-col justify-between shadow-card hover:border-brand/40 transition-all">
+              <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-8 h-full flex flex-col justify-between hover:border-black transition-all">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-brand-red/10 text-brand-red border border-brand-red/20 px-3 py-1 rounded-full">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red">
                       {hub.highlight}
                     </span>
                     <div className="h-9 w-9 rounded-xl bg-muted/60 flex items-center justify-center text-brand">
@@ -171,15 +168,12 @@ function GalleryPage() {
       {/* GALLERY FILTER TABS & PHOTO GRID */}
       <section
         id="gallery-grid"
-        className="section-dark container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-border/60"
+        className="bg-white text-black container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-neutral-200"
       >
         <Reveal>
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6 mb-12">
             <div>
-              <div className="text-xs uppercase tracking-[0.4em] text-brand-red font-bold">
-                Showcase &amp; Moments
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2">
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground">
                 Explore Our <span className="text-gradient">Visual Highlights</span>
               </h2>
             </div>
@@ -193,10 +187,10 @@ function GalleryPage() {
                     setSelectedCategory(cat);
                     setLightboxIndex(null);
                   }}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 ${
+                  className={`px-4 py-2 rounded-md text-xs font-semibold transition-all duration-200 ${
                     selectedCategory === cat
-                      ? "bg-brand-gradient text-white shadow-glow"
-                      : "bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground border border-border/60"
+                      ? "bg-brand-red text-white"
+                      : "bg-white text-black hover:border-black border border-neutral-300"
                   }`}
                 >
                   {cat}
@@ -213,7 +207,7 @@ function GalleryPage() {
               <motion.div
                 whileHover={{ y: -6, scale: 1.01 }}
                 onClick={() => setLightboxIndex(idx)}
-                className="group relative cursor-pointer overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-card p-2.5 sm:p-4 shadow-card hover:border-brand/50 transition-all duration-300 flex flex-col justify-between h-full"
+                className="group relative cursor-pointer overflow-hidden rounded-md border border-neutral-200 bg-white p-2.5 sm:p-4 hover:border-black transition-all duration-300 flex flex-col justify-between h-full"
               >
                 <div>
                   <div className="relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden mb-2.5 sm:mb-3 bg-muted/40 flex items-center justify-center">
@@ -243,7 +237,7 @@ function GalleryPage() {
                   </div>
 
                   <div className="flex items-center justify-between text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1 sm:mb-1.5">
-                    <span className="text-primary dark:text-cyan-400 truncate pr-1">{item.category}</span>
+                    <span className="text-brand-red truncate pr-1">{item.category}</span>
                   </div>
 
                   <h3 className="font-bold text-xs sm:text-base text-foreground group-hover:text-brand transition-colors mb-1 line-clamp-1 sm:line-clamp-none">
@@ -314,7 +308,7 @@ function GalleryPage() {
 
             {/* Modal Content */}
             <div
-              className="relative max-h-[90vh] max-w-5xl rounded-3xl overflow-hidden bg-card border border-border shadow-2xl flex flex-col"
+              className="relative max-h-[90vh] max-w-5xl rounded-md overflow-hidden bg-white border border-neutral-200 shadow-2xl flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="relative overflow-hidden bg-black flex items-center justify-center max-h-[70vh]">
@@ -349,8 +343,6 @@ function GalleryPage() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <WaveDivider from="dark" to="white" />
     </main>
   );
 }

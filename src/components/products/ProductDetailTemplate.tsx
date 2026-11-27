@@ -136,12 +136,6 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
           <div className="grid lg:grid-cols-12 gap-12 sm:gap-16 items-start">
             {/* Left Column: Overview & Highlights */}
             <div className="lg:col-span-7 space-y-6">
-              <Reveal>
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red">
-                  {data.overviewBadge || "Operational Framework"}
-                </div>
-              </Reveal>
-
               <Reveal delay={0.08}>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight tracking-tight">
                   {data.overviewTitle}
@@ -164,7 +158,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                           key={hIdx}
                           className="rounded-md border border-border bg-card p-4 shadow-xs flex items-center gap-3.5"
                         >
-                          <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center shrink-0">
+                          <div className="flex items-center justify-center text-brand-red shrink-0">
                             <IconComp className="h-5 w-5" />
                           </div>
                           <div>
@@ -183,9 +177,6 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
             <div className="lg:col-span-5">
               <Reveal delay={0.15}>
                 <div className="rounded-md border border-border bg-card p-7 sm:p-8 shadow-xs">
-                  <div className="text-xs font-bold uppercase tracking-wider text-brand-red mb-2">
-                    {data.atAGlance.badge || `${data.productName} At A Glance`}
-                  </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-6">
                     {data.atAGlance.title}
                   </h3>
@@ -194,7 +185,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                     {data.atAGlance.bullets.map((bullet, bIdx) => (
                       <li key={bIdx} className="flex items-start gap-3">
                         <CheckCircle2 className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
-                        <span className="text-sm text-foreground/85 leading-relaxed">
+                        <span className="text-sm text-black leading-relaxed">
                           {bullet}
                         </span>
                       </li>
@@ -218,9 +209,6 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
         <section id="capabilities" className="container mx-auto px-4 sm:px-6 max-w-7xl py-16 sm:py-20">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-14">
-              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                {data.capabilitiesBadge || "Capabilities & Modules"}
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight tracking-tight">
                 {data.capabilitiesTitle}
               </h2>
@@ -233,10 +221,10 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
           <div className="grid md:grid-cols-2 gap-6">
             {data.capabilities.map((cap, idx) => (
               <Reveal key={cap.title} delay={idx * 0.08}>
-                <div className="rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between">
+                <div className="rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-5">
-                      <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                      <div className="flex items-center justify-center text-brand-red shrink-0">
                         <cap.icon className="h-5 w-5" />
                       </div>
                       {cap.metric && (
@@ -257,7 +245,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       <span>Enterprise Module</span>
                     </span>
-                    <span className="font-mono text-[11px] text-muted-foreground/60">
+                    <span className="font-mono text-[11px] text-black">
                       Standard SLA
                     </span>
                   </div>
@@ -272,9 +260,6 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
           <section className="container mx-auto px-4 sm:px-6 max-w-7xl pb-16 sm:pb-20">
             <Reveal>
               <div className="text-center max-w-3xl mx-auto mb-14">
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                  {data.secondaryCapabilities.badge || "Extended Capabilities"}
-                </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight tracking-tight">
                   {data.secondaryCapabilities.title}
                 </h2>
@@ -287,10 +272,10 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
             <div className="grid md:grid-cols-2 gap-6">
               {data.secondaryCapabilities.items.map((secCap, sIdx) => (
                 <Reveal key={secCap.title} delay={sIdx * 0.08}>
-                  <div className="rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between">
+                  <div className="rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-5">
-                        <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                        <div className="flex items-center justify-center text-brand-red shrink-0">
                           <secCap.icon className="h-5 w-5" />
                         </div>
                         {secCap.metric && (
@@ -311,7 +296,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         <span>Extended Module</span>
                       </span>
-                      <span className="font-mono text-[11px] text-muted-foreground/60">
+                      <span className="font-mono text-[11px] text-black">
                         Plug &amp; Play
                       </span>
                     </div>
@@ -323,13 +308,10 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
         )}
 
         {/* SECTION 4: OPERATIONAL WORKFLOW & PROCESS (NO WAVEDIVIDER / NO SECTION-DARK) */}
-        <section className="bg-muted/30 border-y border-border py-16 sm:py-20">
+        <section className="bg-white text-black border-y border-border py-16 sm:py-20">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <Reveal>
               <div className="text-center max-w-3xl mx-auto mb-14">
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                  {data.workflowBadge || "Operational Process"}
-                </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight tracking-tight">
                   {data.workflowTitle}
                 </h2>
@@ -347,9 +329,6 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
         <section className="container mx-auto px-4 sm:px-6 max-w-7xl py-16 sm:py-20">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-14">
-              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                {data.benefitsBadge || "Delivered Value"}
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight tracking-tight">
                 {data.benefitsTitle}
               </h2>
@@ -362,7 +341,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {data.benefits.map((ben, idx) => (
               <Reveal key={ben.title} delay={idx * 0.08}>
-                <div className="rounded-md border border-border bg-card p-6 text-center h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between">
+                <div className="rounded-md border border-border bg-card p-6 text-center h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
                   <div>
                     <div className="text-2xl sm:text-3xl font-extrabold text-brand-red tracking-tight mb-2">
                       {ben.metric}
@@ -382,7 +361,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
 
         {/* SECTION 6: SIBLING PRODUCTS IN CATEGORY (IF PROVIDED) */}
         {data.relatedProducts && data.relatedProducts.length > 0 && (
-          <section className="bg-muted/20 border-t border-border py-16">
+          <section className="bg-white text-black border-t border-border py-16">
             <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
@@ -407,7 +386,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                   <Link
                     key={rel.name}
                     to={rel.href as any}
-                    className="group rounded-md border border-border bg-card p-6 shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between"
+                    className="group rounded-md border border-border bg-card p-6 shadow-xs hover:border-black transition-colors flex flex-col justify-between"
                   >
                     <div>
                       <div className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-0.5 rounded-sm border border-border inline-block mb-3">
@@ -432,13 +411,10 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
         )}
 
         {/* SECTION 7: EXECUTIVE CONSULTATION PANEL (TCS STYLE) */}
-        <section className="border-t border-border py-16 sm:py-20 bg-muted/20">
+        <section className="border-t border-border py-16 sm:py-20 bg-white text-black">
           <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
             <Reveal>
               <div className="rounded-md border border-border bg-card p-8 sm:p-12 shadow-xs">
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-4">
-                  Enterprise Solution Advisory
-                </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
                   Deploy Acceleron's {data.productName} Across Your Enterprise
                 </h2>

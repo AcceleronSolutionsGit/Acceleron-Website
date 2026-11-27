@@ -51,11 +51,6 @@ export function SubServicePageView({ data }: SubServicePageProps) {
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Left Content Column */}
             <div className="lg:col-span-7 space-y-5">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold">
-                  {data.featuresTitle || "Core Capabilities"}
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight text-foreground">
                   Enterprise Capability &amp; Execution Scope
@@ -94,7 +89,7 @@ export function SubServicePageView({ data }: SubServicePageProps) {
                     className={idx >= 3 && !showAllFeatures ? "hidden sm:block" : "block"}
                   >
                     <Reveal delay={idx * 0.04}>
-                      <div className="p-4 sm:p-5 rounded-lg border border-border/70 bg-card hover:border-slate-400 dark:hover:border-slate-600 transition-all h-full shadow-xs">
+                      <div className="p-4 sm:p-5 rounded-lg border border-border/70 bg-card hover:border-black transition-all h-full shadow-xs">
                         <div className="flex items-center gap-2 mb-2">
                           <CheckCircle2 className="h-4 w-4 text-brand-red shrink-0" />
                           <h3 className="font-semibold text-foreground text-sm">
@@ -115,7 +110,7 @@ export function SubServicePageView({ data }: SubServicePageProps) {
                   <button
                     type="button"
                     onClick={() => setShowAllFeatures(!showAllFeatures)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-brand-red/30 bg-brand-red/5 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:border-black bg-white cursor-pointer transition-colors"
                     aria-expanded={showAllFeatures}
                   >
                     <span>
@@ -138,7 +133,7 @@ export function SubServicePageView({ data }: SubServicePageProps) {
               <Reveal delay={0.15}>
                 <div className="rounded-xl border border-border/80 bg-card p-6 space-y-5 shadow-xs">
                   <div className="flex items-center gap-2.5 pb-4 border-b border-border/70">
-                    <div className="h-8 w-8 rounded-md bg-muted text-brand-red flex items-center justify-center shrink-0">
+                    <div className="flex items-center justify-center text-brand-red shrink-0">
                       <Award className="h-4.5 w-4.5" />
                     </div>
                     <div>
@@ -190,14 +185,9 @@ export function SubServicePageView({ data }: SubServicePageProps) {
 
       {/* ═══════════════════ SECTION 2: IMPLEMENTATION & DELIVERY SCOPE ═══════════════════ */}
       {data.deliveryScope && data.deliveryScope.length > 0 && (
-        <section className="relative bg-muted/20 py-12 sm:py-16 border-b border-border">
+        <section className="relative bg-white text-black py-12 sm:py-16 border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Execution Scope
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
                   {data.deliveryScopeTitle ? (
@@ -217,7 +207,7 @@ export function SubServicePageView({ data }: SubServicePageProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-4.5 max-w-6xl mx-auto">
               {data.deliveryScope.map((scope, idx) => (
                 <Reveal key={idx} delay={idx * 0.05}>
-                  <div className="relative rounded-lg border border-border/70 bg-card p-5 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between overflow-hidden group">
+                  <div className="relative rounded-lg border border-border/70 bg-card p-5 h-full shadow-xs hover:border-black transition-all flex flex-col justify-between overflow-hidden group">
                     <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
 
                     <div>
@@ -225,7 +215,7 @@ export function SubServicePageView({ data }: SubServicePageProps) {
                         <span className="text-xs font-mono font-medium text-brand-red">
                           DELIVERABLE 0{idx + 1}
                         </span>
-                        <span className="text-[10px] font-mono text-muted-foreground/60 uppercase">
+                        <span className="text-[10px] font-mono text-black uppercase">
                           Standard
                         </span>
                       </div>
@@ -254,11 +244,6 @@ export function SubServicePageView({ data }: SubServicePageProps) {
         <section className="relative bg-background py-14 sm:py-20 border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Delivery Lifecycle
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
                   {data.processTitle ? (
@@ -282,7 +267,7 @@ export function SubServicePageView({ data }: SubServicePageProps) {
                   className={idx >= 3 && !showAllProcess ? "hidden sm:block h-full" : "block h-full"}
                 >
                   <Reveal delay={idx * 0.05} className="h-full">
-                    <div className="group relative rounded-lg border border-border/70 bg-card p-4.5 sm:p-5 flex flex-col justify-between h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all overflow-hidden">
+                    <div className="group relative rounded-lg border border-border/70 bg-card p-4.5 sm:p-5 flex flex-col justify-between h-full shadow-xs hover:border-black transition-all overflow-hidden">
                       <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
 
                       <div>
@@ -314,7 +299,7 @@ export function SubServicePageView({ data }: SubServicePageProps) {
                 <button
                   type="button"
                   onClick={() => setShowAllProcess(!showAllProcess)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-brand-red/30 bg-brand-red/5 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:border-black bg-white cursor-pointer transition-colors"
                   aria-expanded={showAllProcess}
                 >
                   <span>
@@ -336,12 +321,9 @@ export function SubServicePageView({ data }: SubServicePageProps) {
 
       {/* ═══════════════════ SECTION 4: RECOMMENDED CTA BANNER ═══════════════════ */}
       {data.ctaBanner && (
-        <section className="relative py-12 sm:py-16 bg-muted/30 border-b border-border">
+        <section className="relative py-12 sm:py-16 bg-white text-black border-b border-border">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center relative z-10">
             <Reveal>
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-red mb-3">
-                Recommended Advisory
-              </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-2.5">
                 {data.ctaBanner.headline}
               </h2>
@@ -372,11 +354,6 @@ export function SubServicePageView({ data }: SubServicePageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Left Column: Practice Info */}
             <div className="lg:col-span-6 space-y-5">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold">
-                  Initiate Engagement
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">
                   Accelerate Your {data.title} Journey
@@ -395,7 +372,7 @@ export function SubServicePageView({ data }: SubServicePageProps) {
                 </div>
 
                 <div className="flex items-start gap-3 text-xs text-muted-foreground">
-                  <div className="grid h-8 w-8 place-items-center rounded-md bg-muted text-brand-red shrink-0 mt-0.5">
+                  <div className="flex items-center justify-center text-brand-red shrink-0 mt-0.5">
                     <Phone className="h-4 w-4" />
                   </div>
                   <div>
@@ -413,7 +390,7 @@ export function SubServicePageView({ data }: SubServicePageProps) {
                 </div>
 
                 <div className="flex items-start gap-3 text-xs text-muted-foreground">
-                  <div className="grid h-8 w-8 place-items-center rounded-md bg-muted text-brand-red shrink-0 mt-0.5">
+                  <div className="flex items-center justify-center text-brand-red shrink-0 mt-0.5">
                     <Mail className="h-4 w-4" />
                   </div>
                   <div>
@@ -430,7 +407,7 @@ export function SubServicePageView({ data }: SubServicePageProps) {
                 </div>
 
                 <div className="flex items-start gap-3 text-xs text-muted-foreground">
-                  <div className="grid h-8 w-8 place-items-center rounded-md bg-muted text-brand-red shrink-0 mt-0.5">
+                  <div className="flex items-center justify-center text-brand-red shrink-0 mt-0.5">
                     <MapPin className="h-4 w-4" />
                   </div>
                   <div>

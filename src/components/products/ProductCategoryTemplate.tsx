@@ -116,9 +116,6 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
         <section className="container mx-auto px-4 sm:px-6 max-w-7xl py-16 sm:py-20 border-b border-border">
           <Reveal>
             <div className="max-w-4xl mx-auto text-center space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red">
-                Executive Overview
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight tracking-tight">
                 An Integrated Approach to {data.categoryTitle}
               </h2>
@@ -178,9 +175,6 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
               <div className="max-w-3xl space-y-3">
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red">
-                  Core Platforms &amp; Architecture
-                </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight tracking-tight">
                   Specialized Digital Platforms
                 </h2>
@@ -197,7 +191,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {data.products.map((prod, pIdx) => (
               <Reveal key={prod.name} delay={pIdx * 0.06} className="h-full">
-                <div className="group rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between">
+                <div className="group rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-5">
                       <ProductCardIcon
@@ -226,7 +220,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                           Key Capabilities
                         </div>
                         {prod.features.map((feat, fIdx) => (
-                          <div key={fIdx} className="flex items-start gap-2.5 text-xs text-foreground/85">
+                          <div key={fIdx} className="flex items-start gap-2.5 text-xs text-black">
                             <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
                             <span>{feat}</span>
                           </div>
@@ -243,7 +237,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                       <span>Explore Solution &amp; Demo</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
-                    <span className="text-[11px] font-semibold text-muted-foreground/60">
+                    <span className="text-[11px] font-semibold text-black">
                       Acceleron IP
                     </span>
                   </div>
@@ -254,13 +248,10 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
         </section>
 
         {/* SECTION 4: ARCHITECTURAL FOUNDATION & PILLARS */}
-        <section className="bg-muted/30 border-y border-border py-16 sm:py-20">
+        <section className="bg-white text-black border-y border-border py-16 sm:py-20">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <Reveal>
               <div className="text-center max-w-3xl mx-auto mb-14">
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                  Architectural Foundation
-                </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight tracking-tight">
                   Core Pillars of Our Ecosystem
                 </h2>
@@ -273,9 +264,9 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               {data.pillars.map((pillar, idx) => (
                 <Reveal key={pillar.title} delay={idx * 0.08}>
-                  <div className="rounded-md border border-border bg-card p-6 shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors h-full flex flex-col justify-between">
+                  <div className="rounded-md border border-border bg-card p-6 shadow-xs hover:border-black transition-colors h-full flex flex-col justify-between">
                     <div>
-                      <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center mb-5">
+                      <div className="flex items-center justify-start text-brand-red mb-5">
                         <pillar.icon className="h-5 w-5" />
                       </div>
                       <h3 className="text-lg font-bold text-foreground mb-2.5">
@@ -299,9 +290,6 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
             <div className="lg:col-span-7 space-y-6">
               <Reveal>
                 <div>
-                  <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                    Sector Application
-                  </div>
                   <h2 className="text-3xl sm:text-4xl font-bold text-foreground leading-tight mb-4 tracking-tight">
                     Key Industry Sectors We Serve
                   </h2>
@@ -314,8 +302,8 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
               <div className="space-y-3">
                 {data.sectors.map((sec, sIdx) => (
                   <Reveal key={sec.title} delay={sIdx * 0.06}>
-                    <div className="rounded-md border border-border bg-card p-5 shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex items-start gap-4">
-                      <div className="h-9 w-9 rounded-md bg-muted text-brand-red flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="rounded-md border border-border bg-card p-5 shadow-xs hover:border-black transition-colors flex items-start gap-4">
+                      <div className="flex items-center justify-center text-brand-red shrink-0 mt-0.5">
                         <Building2 className="h-4 w-4" />
                       </div>
                       <div>
@@ -347,7 +335,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                     {data.whyPartner.map((reason, rIdx) => (
                       <div key={rIdx} className="flex items-start gap-3">
                         <CheckCircle2 className="h-5 w-5 text-brand-red shrink-0 mt-0.5" />
-                        <span className="text-sm text-foreground/85 leading-relaxed">
+                        <span className="text-sm text-black leading-relaxed">
                           {reason}
                         </span>
                       </div>
@@ -368,7 +356,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
         </section>
 
         {/* SECTION 6: EXPLORE OTHER PRODUCT HUBS */}
-        <section className="bg-muted/20 border-t border-border py-16">
+        <section className="bg-white text-black border-t border-border py-16">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
               <div>
@@ -393,7 +381,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                 <Link
                   key={cat.slug}
                   to={cat.href as any}
-                  className="group rounded-md border border-border bg-card p-6 shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between"
+                  className="group rounded-md border border-border bg-card p-6 shadow-xs hover:border-black transition-colors flex flex-col justify-between"
                 >
                   <div>
                     <h4 className="text-lg font-bold text-foreground group-hover:text-brand-red transition-colors mb-2">
@@ -414,13 +402,10 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
         </section>
 
         {/* SECTION 7: EXECUTIVE CONSULTATION PANEL (TCS STYLE) */}
-        <section className="border-t border-border py-16 sm:py-20 bg-muted/20">
+        <section className="border-t border-border py-16 sm:py-20 bg-white text-black">
           <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
             <Reveal>
               <div className="rounded-md border border-border bg-card p-8 sm:p-12 shadow-xs">
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-4">
-                  Executive Solution Advisory
-                </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
                   Accelerate Your {data.categoryTitle} Transformation
                 </h2>

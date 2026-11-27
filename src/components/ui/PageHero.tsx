@@ -26,7 +26,7 @@ export type PageHeroProps = {
 };
 
 export function PageHero({
-  badge,
+  badge: _badge,
   title,
   subtitle,
   breadcrumbs,
@@ -46,7 +46,7 @@ export function PageHero({
       {/* ═══════════════════ TCS-STYLE FIXED HERO BANNER ═══════════════════ */}
       {split ? (
         /* Split Hero Layout (Left: Text, Right: Framed Image) */
-        <section className="tcs-sticky-hero sticky top-0 z-0 min-h-[480px] sm:min-h-[520px] lg:min-h-[580px] max-h-[700px] flex items-center overflow-hidden bg-gradient-to-b from-[#060a16] via-[#091024] to-[#0b132b] text-white pt-20 lg:pt-24 pb-12 sm:pb-16 w-full">
+        <section className="tcs-sticky-hero sticky top-0 z-0 min-h-[480px] sm:min-h-[520px] lg:min-h-[580px] max-h-[700px] flex items-center overflow-hidden bg-black text-white pt-20 lg:pt-24 pb-12 sm:pb-16 w-full">
           {/* Ambient Lighting & Glows */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-red/10 via-transparent to-transparent pointer-events-none" />
           <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-black/80 via-black/40 to-transparent z-[5] pointer-events-none" />
@@ -76,12 +76,6 @@ export function PageHero({
               <div className="lg:col-span-7 xl:col-span-6 flex flex-col items-start">
                 <Reveal>
                   <div className="flex flex-col items-start">
-                    {badge && (
-                      <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/90 mb-3 sm:mb-4 backdrop-blur-md">
-                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red" />
-                        {badge}
-                      </div>
-                    )}
                     <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3 sm:mb-5 leading-[1.15] break-words">
                       {title}
                     </h1>
@@ -150,7 +144,7 @@ export function PageHero({
         </section>
       ) : (
         /* Full-Bleed Standard Hero Banner (TCS / Wipro Aesthetic) */
-        <section className="tcs-sticky-hero sticky top-0 z-0 w-full overflow-hidden bg-slate-950 flex flex-col justify-end min-h-[480px] sm:min-h-[520px] lg:min-h-[580px] max-h-[700px] pt-20 lg:pt-24 pb-12 sm:pb-16">
+        <section className="tcs-sticky-hero sticky top-0 z-0 w-full overflow-hidden bg-black flex flex-col justify-end min-h-[480px] sm:min-h-[520px] lg:min-h-[580px] max-h-[700px] pt-20 lg:pt-24 pb-12 sm:pb-16">
           {/* Full-Bleed Background Image - Crisp, vivid, and clearly visible */}
           {image && (
             <div className="absolute inset-0 z-0">
@@ -176,12 +170,6 @@ export function PageHero({
           <div className="relative z-10 container mx-auto px-4 sm:px-6 max-w-7xl">
             <Reveal>
               <div className={`flex flex-col items-start ${contentMaxWidth || "max-w-4xl"}`}>
-                {badge && (
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/90 mb-3 sm:mb-4 shadow-xs backdrop-blur-md">
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand-red" />
-                    {badge}
-                  </div>
-                )}
                 <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-3 sm:mb-5 leading-[1.12] break-words">
                   {title}
                 </h1>

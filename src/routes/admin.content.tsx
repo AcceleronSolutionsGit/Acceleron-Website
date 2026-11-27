@@ -59,7 +59,7 @@ function AdminContent() {
   };
 
   const renderArticleTable = (data: any, isLoading: boolean, typeLabel: string) => (
-    <div className="rounded-md border bg-white dark:bg-gray-800">
+    <div className="rounded-md border bg-white">
       <Table>
         <TableHeader>
           <TableRow>
@@ -139,7 +139,7 @@ function AdminContent() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex-wrap h-auto">
+        <TabsList className="bg-white border border-gray-200 flex-wrap h-auto">
           <TabsTrigger value="services">Services</TabsTrigger>
           <TabsTrigger value="products">Products</TabsTrigger>
           <TabsTrigger value="brochures">Brochures</TabsTrigger>
@@ -151,7 +151,7 @@ function AdminContent() {
         </TabsList>
 
         <TabsContent value="services" className="space-y-4">
-          <div className="rounded-md border bg-white dark:bg-gray-800">
+          <div className="rounded-md border bg-white">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -202,7 +202,7 @@ function AdminContent() {
         </TabsContent>
 
         <TabsContent value="products" className="space-y-4">
-          <div className="rounded-md border bg-white dark:bg-gray-800">
+          <div className="rounded-md border bg-white">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -251,7 +251,7 @@ function AdminContent() {
         </TabsContent>
 
         <TabsContent value="brochures" className="space-y-4">
-          <div className="rounded-md border bg-white dark:bg-gray-800">
+          <div className="rounded-md border bg-white">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -315,7 +315,7 @@ function AdminContent() {
         <TabsContent value="csr" className="space-y-4">{renderArticleTable(csrData, isLoadingCSR, 'CSR Initiatives')}</TabsContent>
 
         <TabsContent value="gallery" className="space-y-4">
-          <div className="rounded-md border bg-white dark:bg-gray-800">
+          <div className="rounded-md border bg-white">
             <Table>
               <TableHeader>
                 <TableRow>

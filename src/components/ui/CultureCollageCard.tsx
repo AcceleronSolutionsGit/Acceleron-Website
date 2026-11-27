@@ -23,7 +23,7 @@ export function CultureCollageCard({
       className={`rounded-2xl border border-border/70 bg-card/80 backdrop-blur-sm p-2.5 sm:p-3 shadow-card ${className}`}
     >
       {/* Main Cover / Active Preview */}
-      <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-muted/60 dark:bg-black/40 border border-border/50 group/main">
+      <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-muted/60 border border-border/50 group/main">
         <button
           type="button"
           onClick={() => onOpenLightbox?.(activeImage, event.title)}
@@ -92,7 +92,7 @@ export function CultureCollageCard({
                 onClick={() => setActiveImage(thumbSrc)}
                 aria-label={`Select photo ${idx + 1} for ${event.title}`}
                 aria-pressed={isSelected}
-                className={`relative aspect-[4/3] rounded-lg overflow-hidden border transition-all duration-200 group/thumb bg-muted/50 dark:bg-black/30 flex items-center justify-center cursor-pointer ${
+                className={`relative aspect-[4/3] rounded-lg overflow-hidden border transition-all duration-200 group/thumb bg-muted/50 flex items-center justify-center cursor-pointer ${
                   isSelected
                     ? "border-brand-red ring-2 ring-brand-red/30 opacity-100"
                     : "border-border/60 hover:border-brand/60 opacity-75 hover:opacity-100"

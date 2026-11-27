@@ -62,7 +62,7 @@ export function ProductCardIcon({
 
   if (imageSrc) {
     return (
-      <div className="h-14 w-auto max-w-[140px] rounded-2xl bg-white border border-border/60 px-3 py-1.5 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
+      <div className="h-14 w-auto max-w-[140px] rounded-md bg-white border border-neutral-200 px-3 py-1.5 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
         <img
           src={getAssetUrl(imageSrc)}
           alt={name}
@@ -75,10 +75,8 @@ export function ProductCardIcon({
   }
 
   return (
-    <div
-      className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${gradient} text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform shrink-0`}
-    >
-      <FallbackIcon className="h-6 w-6" />
+    <div className="flex items-center justify-center text-brand-red shrink-0">
+      <FallbackIcon className="h-7 w-7" strokeWidth={1.6} aria-hidden="true" />
     </div>
   );
 }

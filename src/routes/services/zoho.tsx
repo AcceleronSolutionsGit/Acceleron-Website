@@ -371,9 +371,6 @@ function ZohoPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-border/70">
               <div>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Practice at a Glance
-                </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Institutional Scale &amp; Enterprise Track Record
                 </h2>
@@ -386,13 +383,13 @@ function ZohoPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {ZOHO_METRICS.map((metric, idx) => (
                 <Reveal key={metric.label} delay={idx * 0.05}>
-                  <div className="rounded-lg border border-border/70 bg-card p-5 sm:p-6 shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all h-full flex flex-col justify-between">
+                  <div className="rounded-lg border border-border/70 bg-card p-5 sm:p-6 shadow-xs hover:border-black transition-all h-full flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground font-mono">
                           {metric.value}
                         </span>
-                        <div className="h-8 w-8 rounded-md bg-muted text-brand-red flex items-center justify-center shrink-0">
+                        <div className="flex items-center justify-center text-brand-red shrink-0">
                           <metric.icon className="h-4 w-4" />
                         </div>
                       </div>
@@ -411,14 +408,9 @@ function ZohoPage() {
         </section>
 
         {/* ═══════════════════ SECTION 2: STRATEGIC CLIENT CHALLENGES ═══════════════════ */}
-        <section className="relative py-14 sm:py-20 border-b border-border bg-muted/20">
+        <section className="relative py-14 sm:py-20 border-b border-border bg-white text-black">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Strategic Client Challenges
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Overcoming Friction in Enterprise SaaS Adoption
@@ -438,13 +430,13 @@ function ZohoPage() {
                   className={idx >= 3 && !showAllChallenges ? "hidden md:block h-full" : "block h-full"}
                 >
                   <Reveal delay={idx * 0.05} className="h-full">
-                    <div className="rounded-lg border border-border/70 bg-card p-5 sm:p-6 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between">
+                    <div className="rounded-lg border border-border/70 bg-card p-5 sm:p-6 h-full shadow-xs hover:border-black transition-all flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between mb-4">
                           <span className="text-xs font-mono font-medium text-brand-red">
                             CHALLENGE 0{idx + 1}
                           </span>
-                          <div className="h-7 w-7 rounded-md bg-muted text-foreground/70 flex items-center justify-center">
+                          <div className="flex items-center justify-center text-black shrink-0">
                             <challenge.icon className="h-3.5 w-3.5" />
                           </div>
                         </div>
@@ -466,7 +458,7 @@ function ZohoPage() {
                 <button
                   type="button"
                   onClick={() => setShowAllChallenges(!showAllChallenges)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-brand-red/30 bg-brand-red/5 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:border-black bg-white cursor-pointer transition-colors"
                   aria-expanded={showAllChallenges}
                 >
                   <span>
@@ -475,9 +467,8 @@ function ZohoPage() {
                       : `+ View ${CLIENT_CHALLENGES.length - 3} more challenges`}
                   </span>
                   <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                      showAllChallenges ? "rotate-180" : ""
-                    }`}
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${showAllChallenges ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
               </div>
@@ -490,9 +481,6 @@ function ZohoPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-border/70">
               <div>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Practice Capabilities
-                </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Comprehensive Zoho Enterprise Offerings
                 </h2>
@@ -509,10 +497,10 @@ function ZohoPage() {
                   className={idx >= 3 && !showAllCapabilities ? "hidden md:block h-full" : "block h-full"}
                 >
                   <Reveal delay={idx * 0.05} className="h-full">
-                    <div className="group rounded-lg border border-border/70 bg-card p-6 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between">
+                    <div className="group rounded-lg border border-border/70 bg-card p-6 h-full shadow-xs hover:border-black transition-all flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between mb-4">
-                          <div className="h-12 w-12 rounded-md bg-white p-2 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0 shadow-2xs">
+                          <div className="h-12 w-12 rounded-md bg-white p-2 border border-neutral-200 flex items-center justify-center shrink-0 shadow-2xs">
                             <img
                               src={getAssetUrl(cap.logo)}
                               alt={cap.title}
@@ -557,7 +545,7 @@ function ZohoPage() {
                 <button
                   type="button"
                   onClick={() => setShowAllCapabilities(!showAllCapabilities)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-brand-red/30 bg-brand-red/5 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:border-black bg-white cursor-pointer transition-colors"
                   aria-expanded={showAllCapabilities}
                 >
                   <span>
@@ -566,9 +554,8 @@ function ZohoPage() {
                       : `+ View ${ZOHO_CAPABILITIES.length - 3} more capabilities`}
                   </span>
                   <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                      showAllCapabilities ? "rotate-180" : ""
-                    }`}
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${showAllCapabilities ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
               </div>
@@ -577,14 +564,9 @@ function ZohoPage() {
         </section>
 
         {/* ═══════════════════ SECTION 4: INTERACTIVE ECOSYSTEM DIRECTORY ═══════════════════ */}
-        <section className="relative py-14 sm:py-20 border-b border-border bg-muted/20">
+        <section className="relative py-14 sm:py-20 border-b border-border bg-white text-black">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Ecosystem Architecture
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Interactive Zoho Ecosystem Directory
@@ -604,11 +586,10 @@ function ZohoPage() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(idx)}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                      activeTab === idx
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer ${activeTab === idx
                         ? "bg-brand-red text-white shadow-2xs"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
-                    }`}
+                      }`}
                   >
                     <tab.icon className="h-3.5 w-3.5" />
                     <span>{tab.tabLabel}</span>
@@ -631,9 +612,6 @@ function ZohoPage() {
                   {/* Left Column: Domain Overview & Apps */}
                   <div className="lg:col-span-7 space-y-5">
                     <div>
-                      <div className="text-[10px] font-mono font-semibold uppercase tracking-widest text-brand-red mb-1.5">
-                        Domain Scope
-                      </div>
                       <h3 className="text-xl sm:text-2xl font-bold text-foreground">
                         {currentTab.fullTitle}
                       </h3>
@@ -662,7 +640,7 @@ function ZohoPage() {
 
                   {/* Right Column: Featured Offering Link Card */}
                   <div className="lg:col-span-5">
-                    <div className="rounded-lg border border-border/80 bg-muted/20 p-5 space-y-4">
+                    <div className="rounded-md border border-neutral-200 bg-white p-5 space-y-4">
                       <div className="flex items-center justify-between pb-3 border-b border-border/60">
                         <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
                           Featured Implementation
@@ -673,7 +651,7 @@ function ZohoPage() {
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <div className="h-12 w-12 rounded-md bg-white p-2 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0 shadow-2xs">
+                        <div className="h-12 w-12 rounded-md bg-white p-2 border border-neutral-200 flex items-center justify-center shrink-0 shadow-2xs">
                           <img
                             src={getAssetUrl(currentTab.featured.logo)}
                             alt={currentTab.featured.title}
@@ -715,11 +693,6 @@ function ZohoPage() {
         <section className="relative py-14 sm:py-20 border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Enterprise Connectivity
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Seamless Integration with Existing Systems
@@ -735,9 +708,9 @@ function ZohoPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {INTEGRATION_MATRIX.map((item, idx) => (
                 <Reveal key={item.category} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/70 bg-card p-5 sm:p-6 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between">
+                  <div className="rounded-lg border border-border/70 bg-card p-5 sm:p-6 h-full shadow-xs hover:border-black transition-all flex flex-col justify-between">
                     <div>
-                      <div className="h-9 w-9 rounded-md bg-muted text-brand-red flex items-center justify-center mb-4">
+                      <div className="flex items-center justify-start text-brand-red mb-4">
                         <item.icon className="h-4.5 w-4.5" />
                       </div>
                       <h3 className="text-sm sm:text-base font-bold text-foreground mb-1">
@@ -749,7 +722,7 @@ function ZohoPage() {
 
                       <div className="space-y-1.5 border-t border-border/60 pt-3">
                         {item.systems.map((sys) => (
-                          <div key={sys} className="flex items-center gap-2 text-xs text-foreground/85 font-medium">
+                          <div key={sys} className="flex items-center gap-2 text-xs text-black font-medium">
                             <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
                             <span>{sys}</span>
                           </div>
@@ -764,14 +737,9 @@ function ZohoPage() {
         </section>
 
         {/* ═══════════════════ SECTION 6: IMPLEMENTATION LIFECYCLE ═══════════════════ */}
-        <section className="relative py-14 sm:py-20 border-b border-border bg-muted/20">
+        <section className="relative py-14 sm:py-20 border-b border-border bg-white text-black">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Delivery Framework
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Structured 4-Phase Deployment Lifecycle
@@ -787,13 +755,13 @@ function ZohoPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {DEPLOYMENT_LIFECYCLE.map((step, idx) => (
                 <Reveal key={step.step} delay={idx * 0.05} className="h-full">
-                  <div className="relative rounded-lg border border-border/70 bg-card p-5 sm:p-6 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between">
+                  <div className="relative rounded-lg border border-border/70 bg-card p-5 sm:p-6 h-full shadow-xs hover:border-black transition-all flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <span className="text-2xl font-bold font-mono text-brand-red">
                           {step.step}
                         </span>
-                        <span className="text-[10px] font-mono uppercase text-muted-foreground/60">
+                        <span className="text-[10px] font-mono uppercase text-black">
                           Phase 0{idx + 1}
                         </span>
                       </div>
@@ -824,11 +792,6 @@ function ZohoPage() {
         <section className="relative py-14 sm:py-20 border-b border-border">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             <div className="text-center mb-10 sm:mb-14">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Advisory &amp; FAQ
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
                   Frequently Asked Questions
@@ -847,7 +810,7 @@ function ZohoPage() {
                   <AccordionItem
                     key={i}
                     value={`faq-${i}`}
-                    className="rounded-lg border border-border/70 bg-card px-5 data-[state=open]:border-slate-400 dark:data-[state=open]:border-slate-600 transition-colors shadow-2xs"
+                    className="rounded-lg border border-border/70 bg-card px-5 data-[state=open]:border-black transition-colors shadow-2xs"
                   >
                     <AccordionTrigger className="text-sm sm:text-base font-semibold text-foreground hover:no-underline py-4 text-left">
                       {faq.q}
@@ -867,9 +830,6 @@ function ZohoPage() {
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <Reveal>
               <div className="rounded-xl border border-border bg-card p-8 sm:p-12 text-center shadow-xs">
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-3">
-                  Initiate Engagement
-                </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-3">
                   Schedule an Enterprise Zoho Architecture Session
                 </h2>

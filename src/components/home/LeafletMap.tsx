@@ -165,22 +165,22 @@ export default function LeafletMap({ activeLocation }: { activeLocation: Locatio
         {MAP_PINS.map((loc) => (
           <Marker key={loc.id} position={[loc.lat, loc.lng]} icon={createPinIcon(loc.isHq, loc.isInternational)}>
             <Popup maxWidth={300} minWidth={240}>
-              <div className="font-sans text-slate-900 py-1">
+              <div className="font-sans text-black py-1">
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <div className="flex items-center gap-1.5 font-bold text-sm text-slate-900">
+                  <div className="flex items-center gap-1.5 font-bold text-sm text-black">
                     <span>{loc.city}</span>
                     {loc.isHq && (
-                      <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-rose-600 text-white">
+                      <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-brand-red text-white">
                         HQ
                       </span>
                     )}
                   </div>
-                  <span className="text-[11px] text-slate-500 font-medium">{loc.country}</span>
+                  <span className="text-[11px] text-neutral-700 font-medium">{loc.country}</span>
                 </div>
-                <div className="text-xs font-semibold text-rose-600 mb-1.5">
+                <div className="text-xs font-semibold text-brand-red mb-1.5">
                   {loc.label}
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed mb-3">
+                <p className="text-xs text-black leading-relaxed mb-3">
                   {loc.address}
                 </p>
                 {loc.directionsUrl && (
@@ -188,7 +188,7 @@ export default function LeafletMap({ activeLocation }: { activeLocation: Locatio
                     href={loc.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-rose-600 rounded-lg transition-colors shadow-sm"
+                    className="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 text-xs font-semibold text-white bg-black hover:bg-brand-red rounded-md transition-colors shadow-sm"
                     style={{ color: '#ffffff', textDecoration: 'none' }}
                   >
                     <svg style={{ width: '14px', height: '14px' }} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

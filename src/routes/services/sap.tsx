@@ -222,9 +222,6 @@ function SAPPage() {
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-              <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                Practice Track Record
-              </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
                 Enterprise Scale. Architectural Depth.
               </h2>
@@ -238,14 +235,14 @@ function SAPPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4.5">
             {SAP_METRICS.map((item, idx) => (
               <Reveal key={item.label} delay={0.05 * idx} className="h-full">
-                <div className="group relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between overflow-hidden">
+                <div className="group relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs hover:border-black transition-all flex flex-col justify-between overflow-hidden">
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <div className="h-9 w-9 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                      <div className="flex items-center justify-center text-brand-red shrink-0">
                         <item.icon className="h-4.5 w-4.5" />
                       </div>
-                      <span className="text-[10px] font-mono text-muted-foreground/60 tracking-wider uppercase">
+                      <span className="text-[10px] font-mono text-black tracking-wider uppercase">
                         KPI 0{idx + 1}
                       </span>
                     </div>
@@ -267,13 +264,10 @@ function SAPPage() {
       </section>
 
       {/* ═══════════════════ SECTION 3: STRATEGIC CLIENT CHALLENGES ═══════════════════ */}
-      <section className="relative bg-muted/20 py-12 sm:py-16 border-b border-border">
+      <section className="relative bg-white text-black py-12 sm:py-16 border-b border-border">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-              <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                Strategic Imperative
-              </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground leading-tight">
                 Architecting SAP for Continuity, Speed &amp; Compliance
               </h2>
@@ -290,14 +284,14 @@ function SAPPage() {
                 className={i >= 3 && !showAllChallenges ? "hidden sm:block h-full" : "block h-full"}
               >
                 <Reveal delay={0.04 * i} className="h-full">
-                  <div className="group relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between">
+                  <div className="group relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs hover:border-black transition-all flex flex-col justify-between">
                     <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <div className="h-9 w-9 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                        <div className="flex items-center justify-center text-brand-red shrink-0">
                           <card.icon className="h-4.5 w-4.5" />
                         </div>
-                        <span className="text-[11px] font-mono font-medium text-muted-foreground/60">
+                        <span className="text-[11px] font-mono font-medium text-black">
                           0{i + 1}
                         </span>
                       </div>
@@ -319,7 +313,7 @@ function SAPPage() {
               <button
                 type="button"
                 onClick={() => setShowAllChallenges(!showAllChallenges)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-brand-red/30 bg-brand-red/5 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:border-black bg-white cursor-pointer transition-colors"
                 aria-expanded={showAllChallenges}
               >
                 <span>{showAllChallenges ? "Show fewer challenges" : `+ View ${CLIENT_CHALLENGES.length - 3} more challenges`}</span>
@@ -335,9 +329,6 @@ function SAPPage() {
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-              <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                Practice Portfolio
-              </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3">
                 Core SAP Practice Offerings
               </h2>
@@ -355,13 +346,13 @@ function SAPPage() {
               >
                 <Reveal delay={i * 0.05} className="h-full">
                   <Link to={cap.href as any} className="block h-full group">
-                    <div className="rounded-xl border border-border/70 bg-card p-5 sm:p-6 h-full transition-all hover:border-slate-400 dark:hover:border-slate-600 shadow-xs hover:shadow-md flex flex-col justify-between relative overflow-hidden">
+                    <div className="rounded-xl border border-border/70 bg-card p-5 sm:p-6 h-full transition-all hover:border-black shadow-xs hover:shadow-md flex flex-col justify-between relative overflow-hidden">
                       <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
 
                       <div>
                         {/* Header: Logo & Action Arrow */}
                         <div className="flex items-center justify-between gap-3 mb-4">
-                          <div className="flex h-11 w-auto max-w-[150px] shrink-0 items-center justify-center rounded-md bg-white px-2.5 py-1 border border-slate-100 dark:border-slate-800 shadow-2xs">
+                          <div className="flex h-11 w-auto max-w-[150px] shrink-0 items-center justify-center rounded-md bg-white px-2.5 py-1 border border-neutral-200 shadow-2xs">
                             <img
                               src={getAssetUrl(cap.logo || "/sap_s4hana-transparentbg.png")}
                               alt={cap.title}
@@ -370,7 +361,7 @@ function SAPPage() {
                               className="h-full w-auto max-h-8 object-contain"
                             />
                           </div>
-                          <span className="h-8 w-8 rounded-md bg-muted text-muted-foreground group-hover:text-brand-red group-hover:bg-brand-red/10 flex items-center justify-center transition-colors">
+                          <span className="text-black group-hover:text-brand-red flex items-center justify-center transition-colors">
                             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           </span>
                         </div>
@@ -406,7 +397,7 @@ function SAPPage() {
               <button
                 type="button"
                 onClick={() => setShowAllCapabilities(!showAllCapabilities)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-brand-red/30 bg-brand-red/5 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:border-black bg-white cursor-pointer transition-colors"
                 aria-expanded={showAllCapabilities}
               >
                 <span>{showAllCapabilities ? "Show fewer offerings" : `+ View ${SAP_CAPABILITIES.length - 3} more offerings`}</span>
@@ -418,13 +409,10 @@ function SAPPage() {
       </section>
 
       {/* ═══════════════════ SECTION 5: BUSINESS VALUE REALIZATION ═══════════════════ */}
-      <section className="relative bg-muted/20 py-12 sm:py-16 border-b border-border">
+      <section className="relative bg-white text-black py-12 sm:py-16 border-b border-border">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-              <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                Value Realization
-              </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
                 Measurable Business Value Delivered
               </h2>
@@ -441,14 +429,14 @@ function SAPPage() {
                 className={idx >= 3 && !showAllValues ? "hidden md:block h-full" : "block h-full"}
               >
                 <Reveal delay={0.04 * idx} className="h-full">
-                  <div className="group relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between">
+                  <div className="group relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs hover:border-black transition-all flex flex-col justify-between">
                     <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <div className="h-9 w-9 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                        <div className="flex items-center justify-center text-brand-red shrink-0">
                           <val.icon className="h-4.5 w-4.5" />
                         </div>
-                        <span className="text-[11px] font-mono font-medium text-muted-foreground/60">
+                        <span className="text-[11px] font-mono font-medium text-black">
                           0{idx + 1}
                         </span>
                       </div>
@@ -470,7 +458,7 @@ function SAPPage() {
               <button
                 type="button"
                 onClick={() => setShowAllValues(!showAllValues)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-brand-red/30 bg-brand-red/5 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:border-black bg-white cursor-pointer transition-colors"
                 aria-expanded={showAllValues}
               >
                 <span>{showAllValues ? "Show fewer pillars" : `+ View ${BUSINESS_VALUES.length - 3} more value pillars`}</span>
@@ -486,9 +474,6 @@ function SAPPage() {
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-              <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                Execution Framework
-              </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3">
                 SAP Activate Delivery Lifecycle
               </h2>
@@ -501,7 +486,7 @@ function SAPPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {METHODOLOGY_STEPS.map((m, idx) => (
               <Reveal key={m.step} delay={idx * 0.06} className="h-full">
-                <div className="group relative rounded-lg border border-border/70 bg-card p-5 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between">
+                <div className="group relative rounded-lg border border-border/70 bg-card p-5 h-full shadow-xs hover:border-black transition-all flex flex-col justify-between">
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
 
                   <div>
@@ -509,7 +494,7 @@ function SAPPage() {
                       <span className="text-xs font-mono font-bold text-brand-red px-2 py-0.5 rounded-sm bg-muted border border-border">
                         PHASE {m.step}
                       </span>
-                      <CheckCircle2 className="h-4 w-4 text-muted-foreground/50 group-hover:text-brand-red transition-colors" />
+                      <CheckCircle2 className="h-4 w-4 text-black group-hover:text-brand-red transition-colors" />
                     </div>
 
                     <h3 className="text-sm sm:text-base font-semibold text-foreground mb-1.5 group-hover:text-brand-red transition-colors">
@@ -522,7 +507,7 @@ function SAPPage() {
                   </div>
 
                   <div className="pt-3 border-t border-border/60">
-                    <div className="text-[10px] uppercase tracking-wider text-muted-foreground/70 font-semibold mb-0.5">
+                    <div className="text-[10px] uppercase tracking-wider text-black font-semibold mb-0.5">
                       Key Milestone
                     </div>
                     <div className="text-xs font-medium text-foreground">
@@ -537,14 +522,11 @@ function SAPPage() {
       </section>
 
       {/* ═══════════════════ SECTION 7: EXECUTIVE CTA / NEXT STEPS ═══════════════════ */}
-      <section className="relative bg-muted/30 py-14 sm:py-20 border-b border-border text-center">
+      <section className="relative bg-white text-black py-14 sm:py-20 border-b border-border text-center">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl relative z-10">
           <Reveal>
             <div className="rounded-xl border border-border bg-card p-8 sm:p-12 shadow-sm relative overflow-hidden">
               <div className="relative z-10 space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-red">
-                  Executive Consultation
-                </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Ready to Modernize Your SAP Landscape?
                 </h2>

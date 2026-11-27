@@ -16,7 +16,7 @@ import {
   Building2,
 } from "lucide-react";
 import { PageHero } from "../components/ui/PageHero";
-import { Reveal, WaveDivider } from "../components/ui/Animations";
+import { Reveal } from "../components/ui/Animations";
 import { getAssetUrl } from "../lib/assets";
 
 export const Route = createFileRoute("/events")({
@@ -127,9 +127,6 @@ function EventsPage() {
       >
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand mb-3">
-              Mark Your Calendar
-            </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
               Upcoming <span className="text-gradient">Events &amp; Webinars</span>
             </h2>
@@ -142,7 +139,7 @@ function EventsPage() {
         <div className="space-y-8">
           {UPCOMING_EVENTS.map((evt) => (
             <Reveal key={evt.id}>
-              <div className="rounded-3xl border border-brand/40 bg-gradient-to-br from-card via-card to-brand/5 p-6 sm:p-10 shadow-glow relative overflow-hidden">
+              <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-10 relative overflow-hidden">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-gradient text-white shadow-md">
                     <Sparkles className="h-3.5 w-3.5" />
@@ -196,7 +193,7 @@ function EventsPage() {
                       <div className="space-y-3">
                         {evt.speakers.map((spk, sIdx) => (
                           <div key={sIdx} className="flex items-center gap-3">
-                            <div className="h-10 w-10 rounded-full bg-brand/10 text-brand flex items-center justify-center font-bold text-xs shrink-0">
+                            <div className="h-10 w-10 rounded-md border border-neutral-300 text-brand-red flex items-center justify-center font-bold text-xs shrink-0">
                               <Users className="h-5 w-5" />
                             </div>
                             <div>
@@ -235,14 +232,11 @@ function EventsPage() {
       {/* SECTION 2: PAST EVENTS & EVENT ARCHIVE */}
       <section
         id="past-events"
-        className="section-dark container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-border/60"
+        className="bg-white text-black container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-neutral-200"
       >
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/30 bg-brand-red/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                Knowledge Repository
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
                 Past Events &amp; <span className="text-gradient">Event Archive</span>
               </h2>
@@ -263,7 +257,7 @@ function EventsPage() {
         <div className="grid grid-cols-2 gap-2.5 sm:gap-6 md:gap-8">
           {PAST_EVENTS.map((past, pIdx) => (
             <Reveal key={past.id} delay={pIdx * 0.08} className="h-full">
-              <div className="rounded-2xl sm:rounded-3xl border border-border/80 bg-card p-3 sm:p-6 md:p-8 h-full flex flex-col justify-between shadow-card hover:border-brand/40 hover:-translate-y-1 transition-all duration-300">
+              <div className="rounded-md border border-neutral-200 bg-white p-3 sm:p-6 md:p-8 h-full flex flex-col justify-between hover:border-black transition-all duration-300">
                 <div>
                   <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden mb-3 sm:mb-5 bg-muted/40 flex items-center justify-center">
                     {/* Ambient blurred backdrop prevents blank space while avoiding crop */}
@@ -322,20 +316,17 @@ function EventsPage() {
       {/* SECTION 3: EVENT REGISTRATION & ENGAGEMENT CTA */}
       <section className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10 py-16 sm:py-24">
         <Reveal>
-          <div className="rounded-3xl border border-brand/30 bg-gradient-to-br from-card via-card to-brand/5 p-8 sm:p-14 shadow-glow text-center relative overflow-hidden">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.25em] text-brand mb-4">
-              Speaker &amp; Partner Inquiries
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground max-w-2xl mx-auto leading-tight mb-4">
+          <div className="rounded-md border border-neutral-200 bg-white p-8 sm:p-14 text-center relative overflow-hidden">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black max-w-2xl mx-auto leading-tight mb-4">
               Looking for a Keynote Speaker or Technical Panelist?
             </h2>
-            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-8">
+            <p className="text-black text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-8">
               Visitors can register for upcoming sessions or request presentation decks and recordings from past webinars by reaching out via our contact page.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-gradient px-8 py-3.5 text-xs font-bold text-white shadow-glow hover:scale-105 transition-all"
+                className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-8 py-3.5 text-xs font-bold text-white transition-colors"
               >
                 <span>Get in Touch with Our Events Team</span>
                 <ArrowRight className="h-4 w-4" />
@@ -344,8 +335,6 @@ function EventsPage() {
           </div>
         </Reveal>
       </section>
-
-      <WaveDivider from="dark" to="white" />
     </main>
   );
 }

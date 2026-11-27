@@ -37,7 +37,7 @@ function AdminCVSubmissions() {
         </div>
       </div>
 
-      <div className="rounded-md border bg-white dark:bg-gray-800">
+      <div className="rounded-md border bg-white">
         <Table>
           <TableHeader>
             <TableRow>

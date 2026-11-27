@@ -548,9 +548,6 @@ function ProductsHub() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-border/60 gap-4">
               <div>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-1">
-                  Proprietary IP Track Record
-                </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-foreground">
                   Key Metrics Driving Enterprise Impact
                 </h2>
@@ -563,7 +560,7 @@ function ProductsHub() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {PRODUCT_METRICS.map((metric, idx) => (
                 <Reveal key={metric.label} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center">
@@ -591,14 +588,9 @@ function ProductsHub() {
         </section>
 
         {/* ═══════════════════ SECTION 2: 4 SPECIALIZED LANDING HUBS ═══════════════════ */}
-        <section className="relative py-12 sm:py-16 bg-muted/20 border-b border-border">
+        <section className="relative py-12 sm:py-16 bg-white text-black border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Specialized Product Landing Hubs
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Explore Our 4 Product Ecosystems
@@ -616,7 +608,7 @@ function ProductsHub() {
                 <Reveal key={cat.id} delay={cIdx * 0.05} className="h-full">
                   <Link
                     to={cat.landingHref as any}
-                    className="group rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs block"
+                    className="group rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs block"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/60">
@@ -642,7 +634,7 @@ function ProductsHub() {
                         {cat.products.map((p) => (
                           <div
                             key={p.name}
-                            className="truncate text-foreground/80 group-hover:text-foreground transition-colors flex items-center gap-1.5"
+                            className="truncate text-black group-hover:text-foreground transition-colors flex items-center gap-1.5"
                           >
                             <span className="h-1 w-1 rounded-full bg-brand-red shrink-0" />
                             <span className="truncate">{p.name.split(" - ")[0]}</span>
@@ -670,11 +662,6 @@ function ProductsHub() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 pb-4 border-b border-border/60 gap-4">
               <div>
-                <Reveal>
-                  <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-1">
-                    Complete Product Matrix
-                  </div>
-                </Reveal>
                 <Reveal delay={0.05}>
                   <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
                     Direct Navigation by Solution Category
@@ -689,7 +676,7 @@ function ProductsHub() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {PRODUCT_CATEGORIES.map((cat, idx) => (
                 <Reveal key={cat.id} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
                     <div>
                       <div className="flex items-center justify-between mb-3 pb-2 border-b border-border/60">
                         <span className="text-[11px] font-mono font-semibold uppercase text-brand-red">
@@ -710,10 +697,10 @@ function ProductsHub() {
                           <Link
                             key={p.id}
                             to={p.href as any}
-                            className="group flex items-center justify-between rounded-md px-2 py-1.5 text-xs text-foreground/80 hover:text-brand-red hover:bg-muted/50 transition-colors"
+                            className="group flex items-center justify-between rounded-md px-2 py-1.5 text-xs text-black hover:text-brand-red hover:bg-muted/50 transition-colors"
                           >
                             <span className="truncate pr-2">{p.name.split(" - ")[0]}</span>
-                            <ChevronRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-brand-red group-hover:translate-x-0.5 transition-transform shrink-0" />
+                            <ChevronRight className="h-3 w-3 text-black group-hover:text-brand-red group-hover:translate-x-0.5 transition-transform shrink-0" />
                           </Link>
                         ))}
                       </div>
@@ -747,17 +734,13 @@ function ProductsHub() {
           <section
             key={cat.id}
             id={cat.anchorId}
-            className={`relative py-12 sm:py-20 border-b border-border ${
-              catIdx % 2 === 1 ? "bg-muted/15" : "bg-background"
-            }`}
+            className={`relative py-12 sm:py-20 border-b border-border ${catIdx % 2 === 1 ? "bg-muted/15" : "bg-background"
+              }`}
           >
             <div className="mx-auto max-w-7xl px-4 sm:px-6">
               <Reveal>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 pb-4 border-b border-border/60 gap-4">
                   <div className="max-w-3xl space-y-2">
-                    <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold">
-                      {cat.badge}
-                    </div>
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
                       {cat.title}
                     </h2>
@@ -789,7 +772,7 @@ function ProductsHub() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {cat.products.map((prod, pIdx) => (
                   <Reveal key={prod.id} delay={pIdx * 0.05} className="h-full">
-                    <div className="group rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                    <div className="group rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
                       <div>
                         <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-border/60">
                           <ProductCardIcon
@@ -822,7 +805,7 @@ function ProductsHub() {
                           {prod.features.map((feat, fIdx) => (
                             <div
                               key={fIdx}
-                              className="flex items-start gap-2 text-xs text-foreground/85"
+                              className="flex items-start gap-2 text-xs text-black"
                             >
                               <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
                               <span>{feat}</span>
@@ -855,11 +838,6 @@ function ProductsHub() {
         <section className="relative py-12 sm:py-20 border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Architectural Foundation
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Why Enterprise Leaders Partner with Acceleron
@@ -875,7 +853,7 @@ function ProductsHub() {
             <div className="grid md:grid-cols-3 gap-5">
               {DIFFERENTIATORS.map((diff, idx) => (
                 <Reveal key={diff.title} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
                     <div>
                       <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/60">
                         <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center">
@@ -903,11 +881,6 @@ function ProductsHub() {
         <section className="relative py-14 sm:py-20 border-b border-border">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             <div className="text-center mb-10 sm:mb-14">
-              <Reveal>
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-2">
-                  Advisory &amp; FAQ
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
                   Frequently Asked Questions
@@ -926,7 +899,7 @@ function ProductsHub() {
                   <AccordionItem
                     key={i}
                     value={`item-${i}`}
-                    className="rounded-lg border border-border/70 bg-card px-5 data-[state=open]:border-slate-400 dark:data-[state=open]:border-slate-600 transition-colors shadow-2xs"
+                    className="rounded-lg border border-border/70 bg-card px-5 data-[state=open]:border-black transition-colors shadow-2xs"
                   >
                     <AccordionTrigger className="text-sm sm:text-base font-semibold text-foreground hover:no-underline py-4 text-left">
                       {faq.q}
@@ -946,9 +919,6 @@ function ProductsHub() {
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <Reveal>
               <div className="rounded-xl border border-border bg-card p-8 sm:p-12 text-center shadow-xs">
-                <div className="text-xs uppercase tracking-[0.25em] text-brand-red font-semibold mb-3">
-                  Initiate Engagement
-                </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-3">
                   Ready to Deploy Acceleron’s Proprietary Platforms?
                 </h2>

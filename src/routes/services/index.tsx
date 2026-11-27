@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  CheckCircle2,
   ShieldCheck,
   Layers,
   Database,
@@ -19,9 +20,7 @@ import {
   Mail,
   Phone,
   Clock,
-  Sparkles,
   ChevronRight,
-  ChevronDown,
   Award,
   Users,
   Compass,
@@ -29,8 +28,11 @@ import {
   Lock,
   Headphones,
   Globe,
+  Search,
+  X,
+  SlidersHorizontal,
 } from "lucide-react";
-import { Reveal, WaveDivider } from "../../components/ui/Animations";
+import { Reveal } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ZohoLogo } from "../../components/ui/Icons";
 import { getAssetUrl } from "../../lib/assets";
@@ -45,12 +47,12 @@ export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
       {
-        title: "Our Enterprise Service Offerings | Acceleron Solutions",
+        title: "Enterprise Practices & Consulting Services | Acceleron Solutions",
       },
       {
         name: "description",
         content:
-          "Comprehensive enterprise practices covering SAP transformation, custom IT solutions, Zoho suite implementations, and ManageEngine infrastructure management.",
+          "Comprehensive enterprise technology practices: SAP S/4HANA transformation, custom software & AI engineering, Zoho ecosystem deployments, and ManageEngine unified IT infrastructure governance.",
       },
     ],
   }),
@@ -65,6 +67,7 @@ export interface CapabilityCard {
   features: string[];
   href: string;
   icon: any;
+  logoImage?: string;
 }
 
 export interface PracticeSection {
@@ -77,9 +80,38 @@ export interface PracticeSection {
   icon: any;
   gradient: string;
   img?: string;
+  logoImg?: string;
   useZohoLogo?: boolean;
+  tags: string[];
   capabilities: CapabilityCard[];
 }
+
+const SERVICES_METRICS = [
+  {
+    value: "4 CoEs",
+    label: "Enterprise Centers of Excellence",
+    desc: "Dedicated practices spanning SAP ERP, Custom Software & AI, Zoho, and ManageEngine.",
+    icon: Layers,
+  },
+  {
+    value: "21 Solutions",
+    label: "Core Enterprise Capabilities",
+    desc: "From full-lifecycle greenfield ERP implementations to 24/7 SLA-governed managed services.",
+    icon: CheckCircle2,
+  },
+  {
+    value: "99.98%",
+    label: "Mission-Critical SLA Uptime",
+    desc: "Sub-15 minute P1 response times backed by ITIL governance and certified engineers.",
+    icon: ShieldCheck,
+  },
+  {
+    value: "24/7 Support",
+    label: "Global Delivery Network",
+    desc: "Follow-the-sun monitoring across Kolkata Global HQ, Delhi NCR, USA, and APAC.",
+    icon: Globe,
+  },
+];
 
 const PRACTICES: PracticeSection[] = [
   {
@@ -88,11 +120,12 @@ const PRACTICES: PracticeSection[] = [
     title: "SAP Practice",
     badge: "ENTERPRISE ERP & S/4HANA TRANSFORMATION",
     overview:
-      "End-to-end SAP consulting — from S/4HANA transformation and RISE with SAP to managed services and cloud migration.",
+      "End-to-end SAP consulting — from S/4HANA transformation and RISE with SAP to 24/7 managed application services and clean-core BTP cloud modernization.",
     hubUrl: "/services/sap",
     icon: Database,
     gradient: "from-blue-600 via-indigo-600 to-purple-600",
-    img: "/SAP_Homepage.jpg",
+    img: "/services/sap-hub-cover.webp",
+    tags: ["S/4HANA Migration", "RISE with SAP", "SAP AMS 24/7", "BTP Clean Core", "Integration Suite"],
     capabilities: [
       {
         title: "SAP AMS",
@@ -106,6 +139,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/sap/sap-ams",
         icon: Headphones,
+        logoImage: "/icons/sap/SAP_AMS__1_-removebg-preview.png",
       },
       {
         title: "SAP S/4HANA Implementation",
@@ -119,6 +153,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/sap/sap-s-4hana-implementation",
         icon: Database,
+        logoImage: "/icons/sap/SAP_S4HNA-removebg-preview.png",
       },
       {
         title: "SAP Integration",
@@ -132,6 +167,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/sap/sap-integration",
         icon: Zap,
+        logoImage: "/icons/sap/SAP_Integration_to_Cloud-removebg-preview.png",
       },
       {
         title: "RISE with S/4HANA Implementation",
@@ -145,6 +181,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/sap/rise-with-s-4hana-implementation",
         icon: Layers,
+        logoImage: "/icons/sap/RISE_with_SAP_s4_HANA-removebg-preview.png",
       },
       {
         title: "SAP Migration to Cloud",
@@ -158,6 +195,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/sap/sap-migration-to-cloud",
         icon: Server,
+        logoImage: "/icons/sap/SAP_Migration_to_Cloud-removebg-preview.png",
       },
       {
         title: "SAP Custom Development",
@@ -171,6 +209,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/sap/sap-custom-development",
         icon: Code2,
+        logoImage: "/icons/sap/SAP_Custom_Development-removebg-preview.png",
       },
     ],
   },
@@ -180,16 +219,18 @@ const PRACTICES: PracticeSection[] = [
     title: "IT & Custom Solutions",
     badge: "CUSTOM SOFTWARE, CLOUD & CYBERSECURITY",
     overview:
-      "Custom software, AI development, network security, and comprehensive IT infrastructure services.",
+      "Enterprise custom software, autonomous AI agent systems, zero-trust network perimeter defense, and comprehensive hybrid cloud infrastructure services.",
     hubUrl: "/services/it-custom-solutions",
     icon: Code2,
     gradient: "from-emerald-600 via-teal-600 to-cyan-600",
+    img: "/services/it-n-cloud-infrastructure.webp",
+    tags: ["Full-Stack Engineering", "Agentic AI", "Zero Trust", "VAPT & ISO 27001", "Hybrid Cloud & DR"],
     capabilities: [
       {
         title: "IT Infrastructure Services",
         subtitle: "Cloud, Networks & 24/7 SLA Management",
         badge: "Infrastructure",
-        desc: " Robust, high-availability hybrid cloud and network management engineered for 99.99% uptime",
+        desc: "Robust, high-availability hybrid cloud and network management engineered for 99.99% uptime with proactive telemetry.",
         features: [
           "Cloud infrastructure management across AWS, Azure, and GCP",
           "Enterprise email management (M365, Google Workspace, Zimbra)",
@@ -202,9 +243,9 @@ const PRACTICES: PracticeSection[] = [
         title: "Custom Software Application Development",
         subtitle: "Bespoke Web, Mobile & Microservices",
         badge: "Software Engineering",
-        desc: "Tailor-made software solutions designed to solve your unique business challenges.",
+        desc: "Tailor-made software platforms engineered with high-throughput microservices to solve your most complex operational challenges.",
         features: [
-          "Full-stack web apps (React, Angular, Node.js, Python, Java)",
+          "Full-stack web apps (React, Angular, Node.js, Python, Go)",
           "Enterprise mobile applications for field workforce enablement",
           "Legacy software modernization into modular microservices",
         ],
@@ -215,7 +256,7 @@ const PRACTICES: PracticeSection[] = [
         title: "Custom AI Application Development",
         subtitle: "Autonomous Agents & Predictive Intelligence",
         badge: "Applied AI",
-        desc: "Intelligent AI-driven applications to automate processes and generate insights.",
+        desc: "Intelligent AI-driven applications and agentic workflows to automate decision-making, predictive maintenance, and document processing.",
         features: [
           "Autonomous multi-agent AI swarms for complex decision execution",
           "Predictive analytics engines for maintenance & demand forecasting",
@@ -228,10 +269,10 @@ const PRACTICES: PracticeSection[] = [
         title: "Network Security Implementation",
         subtitle: "Zero-Trust & Next-Gen Perimeter Defense",
         badge: "Zero-Trust Defense",
-        desc: "Robust cybersecurity architectures to protect your data and network perimeter.",
+        desc: "Robust cybersecurity architectures to protect your enterprise network, hybrid endpoints, and confidential intellectual property.",
         features: [
           "Next-Generation Firewalls (Fortinet, Check Point, Sophos, Cisco)",
-          "Zero Trust Network Access (ZTNA) & Zscaler micro-segmentation",
+          "Zero Trust Network Access (ZTNA) & micro-segmentation",
           "Endpoint Detection & Response (CrowdStrike, Sophos EDR/XDR)",
         ],
         href: "/services/it-custom-solutions/network-security-implementation",
@@ -241,7 +282,7 @@ const PRACTICES: PracticeSection[] = [
         title: "Security Audits",
         subtitle: "VAPT & ISO 27001 Posture Review",
         badge: "Vulnerability & VAPT",
-        desc: "Comprehensive vulnerability assessments and penetration testing to identify risks.",
+        desc: "Comprehensive vulnerability assessments and penetration testing to identify architectural risks and maintain regulatory posture.",
         features: [
           "Black-box, grey-box, and white-box penetration testing (VAPT)",
           "ISO 27001 & DPDP compliance readiness gap analysis",
@@ -254,7 +295,7 @@ const PRACTICES: PracticeSection[] = [
         title: "IT System Audits",
         subtitle: "ITGC Governance, FinOps & BCP/DR Audits",
         badge: "Compliance & Governance",
-        desc: "In-depth evaluations of your IT infrastructure for performance, efficiency, and alignment.",
+        desc: "In-depth evaluations of your IT infrastructure for performance, cost efficiency, disaster recovery readiness, and governance.",
         features: [
           "IT General Controls (ITGC) access, changes & audit trails",
           "Cloud FinOps reviews eliminating idle compute to reduce spend",
@@ -271,11 +312,13 @@ const PRACTICES: PracticeSection[] = [
     title: "Zoho Practice",
     badge: "PREMIUM ZOHO ENTERPRISE SUITE",
     overview:
-      "Premium Zoho partner deploying CRM, ERP, Analytics, and the full Zoho suite.",
+      "Enterprise Zoho consulting and deployment covering CRM, GST financial accounting, hire-to-retire HRMS, and low-code operational orchestration.",
     hubUrl: "/services/zoho",
     icon: Blocks,
     gradient: "from-red-600 via-rose-600 to-orange-600",
+    img: "/services/zoho-experts.webp",
     useZohoLogo: true,
+    tags: ["Zoho One", "Zoho CRM Plus", "GST Accounting (Books)", "People & Payroll", "Low-Code Creator"],
     capabilities: [
       {
         title: "Zoho CRM",
@@ -289,6 +332,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/zoho/zoho-crm",
         icon: Users,
+        logoImage: "/icons/zoho/Zoho_CRM_Icon_-_Acceleron_Solution-removebg-preview.png",
       },
       {
         title: "Zoho Books",
@@ -302,6 +346,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/zoho/zoho-books",
         icon: Award,
+        logoImage: "/icons/zoho/Zoho_Books_Icon_-_Acceleron_Solution-removebg-preview.png",
       },
       {
         title: "Zoho HRMS (People and Payroll)",
@@ -315,6 +360,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/zoho/zoho-hrms-people-and-payroll",
         icon: Briefcase,
+        logoImage: "/icons/zoho/Zoho_People_and_Payroll_-_Zoho_HRMS_-_Acceleron_Solutions-removebg-preview.png",
       },
       {
         title: "Zoho ERP",
@@ -328,6 +374,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/zoho/zoho-erp",
         icon: Layers,
+        logoImage: "/icons/zoho/Zoho_ERP_Icon_-_Acceleron_Solution-removebg-preview.png",
       },
       {
         title: "Zoho Mail",
@@ -341,6 +388,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/zoho/zoho-mail",
         icon: Mail,
+        logoImage: "/icons/zoho/Zoho_Mail_Icon_-_Acceleron_Solution-removebg-preview.png",
       },
     ],
   },
@@ -350,11 +398,13 @@ const PRACTICES: PracticeSection[] = [
     title: "ManageEngine Practice",
     badge: "UNIFIED IT INFRASTRUCTURE & ENDPOINT GOVERNANCE",
     overview:
-      "Comprehensive IT management software for all your business needs.",
+      "Enterprise ManageEngine implementation and managed support: unified endpoint management, network telemetry, mobile device security, and ITIL service desks.",
     hubUrl: "/services/manageengine",
     icon: Server,
     gradient: "from-slate-600 via-zinc-700 to-slate-800",
-    img: "/ManageEngine-logo.png",
+    img: "/services/ManageEngine-Acceleron Solutions.png",
+    logoImg: "/ManageEngine/ManageEngine Logo.png",
+    tags: ["ITSM ServiceDesk Plus", "OpManager Telemetry", "Endpoint Central", "MDM Fleet Management", "Patch Automation"],
     capabilities: [
       {
         title: "ManageEngine-ITSM",
@@ -368,6 +418,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/manageengine/manageengine-itsm",
         icon: Headphones,
+        logoImage: "/ManageEngine/ManageEngine Logo.png",
       },
       {
         title: "ManageEngine-Op Manager",
@@ -381,12 +432,13 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/manageengine/manageengine-op-manager",
         icon: Activity,
+        logoImage: "/ManageEngine/ManageEngine Logo.png",
       },
       {
         title: "ManageEngine-Endpoint Control",
         subtitle: "Endpoint Central Unified Management",
         badge: "Endpoint Security",
-        desc: "Centralized patch management, automated software deployment, remote troubleshooting, and asset vulnerability remediation.",
+        desc: "Centralized patch management, automated software deployment, remote troubleshooting, and asset vulnerability remediation across OS fleets.",
         features: [
           "Automated OS and third-party software patch management",
           "Standardized software package deployment across distributed fleets",
@@ -394,6 +446,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/manageengine/manageengine-endpoint-control",
         icon: ShieldCheck,
+        logoImage: "/ManageEngine/ManageEngine Logo.png",
       },
       {
         title: "ManageEngine-MDM Plus",
@@ -407,6 +460,7 @@ const PRACTICES: PracticeSection[] = [
         ],
         href: "/services/manageengine/manageengine-mdm-plus",
         icon: Server,
+        logoImage: "/ManageEngine/ManageEngine Logo.png",
       },
     ],
   },
@@ -425,7 +479,6 @@ const LOCATIONS = [
       "Zoho Suite Unified Demonstration Center",
     ],
     icon: Building2,
-    gradient: "from-blue-600 to-indigo-700",
   },
   {
     name: "Acceleron Solutions Pvt. Ltd.",
@@ -439,7 +492,6 @@ const LOCATIONS = [
       "Executive Briefing & Strategy Suite",
     ],
     icon: Compass,
-    gradient: "from-teal-600 to-emerald-700",
   },
   {
     name: "Acceleron Global Network",
@@ -453,7 +505,6 @@ const LOCATIONS = [
       "Real-Time Telemetry & Field Mobility Systems",
     ],
     icon: Globe,
-    gradient: "from-purple-600 to-indigo-800",
   },
   {
     name: "Acceleron Global Network",
@@ -467,7 +518,6 @@ const LOCATIONS = [
       "Cross-Border Digital Engineering & Integration",
     ],
     icon: Server,
-    gradient: "from-emerald-600 to-teal-800",
   },
 ];
 
@@ -478,11 +528,19 @@ const FAQS = [
   },
   {
     q: "What SLA commitments are backed by Acceleron's Managed Services?",
-    a: "Our Managed Services (AMS and IT Infrastructure) feature tiered SLAs with guaranteed response times under 15 minutes for critical P1 incidents. We commit to 99.9%+ system availability, proactive system hygiene checks, and root-cause remediation rather than temporary ticket closures.",
+    a: "Our Managed Services (AMS and IT Infrastructure) feature tiered SLAs with guaranteed response times under 15 minutes for critical P1 incidents. We commit to 99.98%+ system availability, proactive system hygiene checks, and root-cause remediation rather than temporary ticket closures.",
   },
   {
     q: "Can Acceleron help transition existing legacy systems to SAP or Cloud?",
     a: "Yes. Our team specializes in complex data transitions, cloud migrations, and ERP modernizations. Utilizing Near-Zero Downtime (NZDT) data replication, pre-built migration accelerators, and phased cutover roadmaps, we migrate mission-critical systems with minimal impact on daily manufacturing and business operations.",
+  },
+  {
+    q: "How does Acceleron handle information security and data compliance?",
+    a: "We adhere to ISO 27001, SOC 2, and DPDP compliance standards. Our engineers implement zero-trust perimeter defense, role-based access control (RBAC), end-to-end data encryption in transit and at rest, and regular automated VAPT audits across all customer environments.",
+  },
+  {
+    q: "What engagement models are available for enterprise clients?",
+    a: "We offer flexible, client-aligned engagement models including dedicated Center of Excellence (CoE) retainers, outcome-based fixed-fee deliverables, specialized talent augmentation, and 24/7 follow-the-sun AMS support with transparent monthly SLA performance dashboards.",
   },
   {
     q: "How can we engage Acceleron for a preliminary assessment or POC?",
@@ -492,73 +550,58 @@ const FAQS = [
 
 function CapabilityCardItem({
   cap,
-  practiceGradient,
+  practiceTitle,
 }: {
   cap: CapabilityCard;
-  practiceGradient: string;
+  practiceTitle: string;
 }) {
-  const [isExpanded, setIsExpanded] = useState(false);
-
   return (
-    <div className="group rounded-2xl sm:rounded-3xl border border-border/70 bg-card p-5 sm:p-6 md:p-7 h-full shadow-card hover:shadow-elevated hover:border-brand-red/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+    <article className="group relative rounded-xl border border-border/80 bg-card p-5 sm:p-6 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
       <div>
-        <div className="flex items-center justify-between mb-4 sm:mb-5">
-          <div
-            className={`h-11 w-11 sm:h-12 sm:w-12 rounded-xl sm:rounded-2xl bg-gradient-to-br ${practiceGradient} text-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform`}
-          >
-            <cap.icon className="h-5 w-5 sm:h-6 sm:w-6" />
+        {/* Card Header: Icon & Badge */}
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <div className="h-11 w-11 rounded-lg bg-muted border border-border/60 p-2 flex items-center justify-center shrink-0">
+            {cap.logoImage ? (
+              <img
+                src={getAssetUrl(cap.logoImage)}
+                alt={`${cap.title} logo`}
+                loading="lazy"
+                className="max-h-full max-w-full object-contain filter"
+              />
+            ) : (
+              <cap.icon className="h-5 w-5 text-brand-red" />
+            )}
           </div>
-          <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-muted-foreground bg-muted/60 px-2.5 sm:px-3 py-1 rounded-full border border-border/50">
+          <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-muted-foreground bg-muted/60 px-2.5 py-1 rounded-md border border-border/60 text-right">
             {cap.badge}
           </span>
         </div>
 
-        <h3 className="text-lg sm:text-xl font-bold text-foreground mb-1 group-hover:text-brand-red transition-colors">
+        {/* Title & Subtitle */}
+        <h3 className="text-base sm:text-lg font-bold text-foreground mb-1 group-hover:text-brand-red transition-colors leading-snug">
           {cap.title}
         </h3>
-        <div className="text-xs font-semibold text-brand-red mb-3 sm:mb-4">
+        <div className="text-xs font-semibold text-brand-red mb-3">
           {cap.subtitle}
         </div>
 
-        {/* Clamped description on mobile with toggle */}
-        <p
-          className={`text-muted-foreground text-xs sm:text-sm leading-relaxed mb-3 sm:mb-5 ${
-            isExpanded ? "" : "line-clamp-2 sm:line-clamp-none"
-          }`}
-        >
+        {/* Description */}
+        <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed mb-4">
           {cap.desc}
         </p>
 
-        {/* Mobile toggle button */}
-        <div className="sm:hidden mb-4">
-          <button
-            type="button"
-            onClick={() => setIsExpanded(!isExpanded)}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-red hover:text-red-700 transition-colors py-1 cursor-pointer"
-            aria-expanded={isExpanded}
-          >
-            <span>{isExpanded ? "Show less" : "Read more & key deliverables"}</span>
-            <ChevronDown
-              className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                isExpanded ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-        </div>
-
-        {/* Key Deliverables - collapsed by default on mobile, always visible on sm+ */}
-        <div
-          className={`${
-            isExpanded ? "block" : "hidden sm:block"
-          } space-y-2 sm:space-y-2.5 pt-3 sm:pt-4 border-t border-border/50 mb-5 sm:mb-6 animate-in fade-in duration-200`}
-        >
-          <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80 mb-2">
-            Key Deliverables
+        {/* Deliverables Block */}
+        <div className="space-y-2 pt-3 border-t border-border/50 mb-5 bg-white p-3 rounded-md border border-neutral-200">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80 flex items-center justify-between">
+            <span>Key Deliverables</span>
+            <span className="text-[10px] font-mono text-brand-red font-semibold">
+              3 Scopes
+            </span>
           </div>
           {cap.features.map((feat: string, fIdx: number) => (
             <div
               key={fIdx}
-              className="flex items-start gap-2 text-xs text-foreground/85"
+              className="flex items-start gap-2 text-xs text-black leading-snug"
             >
               <Check className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
               <span>{feat}</span>
@@ -567,487 +610,713 @@ function CapabilityCardItem({
         </div>
       </div>
 
-      {/* Prominent Red CTA Button */}
-      <div className="pt-3.5 sm:pt-4 border-t border-border/50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      {/* Card Action Button */}
+      <div className="pt-3.5 border-t border-border/50 flex items-center justify-between gap-3">
         <Link
           to={cap.href as any}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white px-5 py-2.5 text-xs sm:text-sm font-bold shadow-md shadow-red-600/30 hover:shadow-lg hover:shadow-red-600/50 hover:from-red-500 hover:to-rose-500 hover:scale-[1.02] active:scale-[0.98] transition-all w-full sm:w-auto"
+          className="btn btn-primary btn-sm w-full sm:w-auto"
         >
           <span>Explore Capability</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
-        <span className="text-[10px] sm:text-[11px] font-medium text-muted-foreground/60 text-center sm:text-right">
-          Practice Service
+        <span className="text-[11px] font-medium text-black hidden sm:inline">
+          {practiceTitle}
         </span>
       </div>
-    </div>
+    </article>
   );
 }
 
 function ServicesHub() {
-  const [showAllPractices, setShowAllPractices] = useState(false);
-  const [showAllLocations, setShowAllLocations] = useState(false);
-  const [showAllReasons, setShowAllReasons] = useState(false);
+  const [selectedPractice, setSelectedPractice] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+
+  // Filtered practices and capabilities based on user selection & search query
+  const filteredPractices = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+
+    return PRACTICES.map((practice) => {
+      // Check practice filter
+      const matchesPracticeTab =
+        selectedPractice === "all" || practice.id === selectedPractice;
+
+      if (!matchesPracticeTab) {
+        return null;
+      }
+
+      // Check capabilities inside practice
+      if (!q) {
+        return practice;
+      }
+
+      const matchingCaps = practice.capabilities.filter(
+        (cap) =>
+          cap.title.toLowerCase().includes(q) ||
+          cap.subtitle.toLowerCase().includes(q) ||
+          cap.badge.toLowerCase().includes(q) ||
+          cap.desc.toLowerCase().includes(q) ||
+          cap.features.some((f) => f.toLowerCase().includes(q))
+      );
+
+      // If practice title matches query, keep all capabilities, else keep matching ones
+      const practiceMatches =
+        practice.title.toLowerCase().includes(q) ||
+        practice.overview.toLowerCase().includes(q) ||
+        practice.tags.some((t) => t.toLowerCase().includes(q));
+
+      if (practiceMatches) {
+        return practice;
+      }
+
+      if (matchingCaps.length > 0) {
+        return {
+          ...practice,
+          capabilities: matchingCaps,
+        };
+      }
+
+      return null;
+    }).filter(Boolean) as PracticeSection[];
+  }, [selectedPractice, searchQuery]);
+
+  // Total matching capability count
+  const totalMatchingCapabilities = useMemo(() => {
+    return filteredPractices.reduce(
+      (acc, p) => acc + p.capabilities.length,
+      0
+    );
+  }, [filteredPractices]);
+
   return (
     <main className="relative min-h-screen overflow-x-clip bg-background">
-      {/* SECTION 1: HERO BANNER */}
+      {/* ═══════════════════ SECTION 1: FIXED CURTAIN HERO BANNER ═══════════════════ */}
       <PageHero
         badge="ENTERPRISE PRACTICES & CONSULTING"
-        title="Our Enterprise Service Offerings"
-        subtitle="Comprehensive enterprise practices covering SAP transformation, custom IT solutions, Zoho suite implementations, and ManageEngine infrastructure management."
+        title="Enterprise Practices & Consulting Services"
+        subtitle="Comprehensive technology consulting covering SAP enterprise transformation, custom software & AI engineering, modern Zoho deployments, and ManageEngine unified IT infrastructure governance."
         breadcrumbs={[{ label: "Services" }]}
         image="/capital_goods.jpg"
-        ctaText="Explore Practice Offerings"
-        ctaHref="#practices"
+        ctaText="Explore Practice Portfolio"
+        ctaHref="#practice-navigation"
         secondaryCtaText="Consult Practice Leads"
-        secondaryCtaHref="/contact"
+        secondaryCtaHref="/contact#form"
       />
 
-      {/* QUICK JUMP / PRACTICE ANCHOR BAR (Hidden on mobile) */}
-      <div className="hidden md:block sticky top-14 lg:top-16 z-30 border-y border-border/60 bg-background/95 backdrop-blur-md py-2.5 sm:py-3 shadow-sm">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl flex items-center justify-between gap-3 sm:gap-4 overflow-x-auto no-scrollbar scroll-smooth">
-          <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground shrink-0 hidden md:block">
-            Jump to Practice:
-          </div>
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            {PRACTICES.map((p) => (
-              <a
-                key={p.id}
-                href={`#${p.anchorId}`}
-                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-border/80 bg-muted/40 hover:bg-brand-red/10 hover:border-brand-red/40 hover:text-brand-red px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-foreground transition-all duration-200"
-              >
-                <p.icon className="h-3.5 w-3.5 text-brand-red" />
-                <span>{p.title}</span>
-              </a>
-            ))}
-            <a
-              href="#delivery-locations"
-              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-border/80 bg-muted/40 hover:bg-brand-red/10 hover:border-brand-red/40 hover:text-brand-red px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-foreground transition-all duration-200"
-            >
-              <MapPin className="h-3.5 w-3.5 text-brand-red" />
-              <span>Locations</span>
-            </a>
-          </div>
-          <Link
-            to="/contact"
-            hash="form"
-            className="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold text-brand-red hover:text-red-700 transition-colors shrink-0"
-          >
-            <span>Talk to Solution Architects</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-      </div>
-
-      {/* SECTION 2: EXECUTIVE PRACTICE DIRECTORY */}
-      <section
-        id="practices"
-        className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-12 sm:py-16 md:py-20 border-b border-border"
-      >
-        <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
-            <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-              Enterprise Practice Portfolio
-            </div>
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4 leading-tight">
-              One Technology Partner. Every Layer of Your Stack.
-            </h2>
-            <p className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
-              From enterprise SAP ERP consulting to custom AI development, modern Zoho deployment, and ManageEngine infrastructure monitoring, our practices provide integrated end-to-end execution.
-            </p>
-          </div>
-        </Reveal>
-
-        {/* 4 PRACTICE SUMMARY CARDS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {PRACTICES.map((practice, idx) => (
-            <div key={practice.id} className={idx >= 3 && !showAllPractices ? "hidden sm:block h-full" : "block h-full"}>
-              <Reveal delay={idx * 0.08} className="h-full">
-                <div className="rounded-md border border-border bg-card p-5 sm:p-6 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-sm bg-muted text-brand-red border border-border">
-                        {practice.capabilities.length} Capabilities
-                      </span>
-                      <div className="h-8 w-8 rounded-md bg-muted flex items-center justify-center text-foreground">
-                        {practice.useZohoLogo ? (
-                          <ZohoLogo className="h-4 w-4" />
-                        ) : (
-                          <practice.icon className="h-4 w-4 text-brand-red" />
-                        )}
-                      </div>
-                    </div>
-
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground mb-1">{practice.title}</h3>
-                    <p className="text-xs text-muted-foreground mb-4 line-clamp-2">
-                      {practice.overview}
-                    </p>
-
-                    <div className="space-y-1 pt-3 border-t border-border">
-                      {practice.capabilities.map((c) => (
-                        <Link
-                          key={c.title}
-                          to={c.href as any}
-                          className="group flex items-center justify-between rounded px-2 py-1.5 text-xs font-medium text-foreground/85 hover:text-brand-red hover:bg-muted transition-colors"
-                        >
-                          <span className="flex items-center gap-2 truncate">
-                            <span className="h-1.5 w-1.5 rounded-full bg-brand-red/60 group-hover:bg-brand-red transition-colors shrink-0" />
-                            <span className="truncate">{c.title}</span>
-                          </span>
-                          <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60 group-hover:text-brand-red group-hover:translate-x-0.5 transition-all shrink-0" />
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-4 mt-4 border-t border-border">
-                    <a
-                      href={`#${practice.anchorId}`}
-                      className="btn btn-primary btn-sm w-full justify-center"
-                    >
-                      <span>Explore {practice.title}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          ))}
-        </div>
-
-        {PRACTICES.length > 3 && (
-          <div className="sm:hidden pt-5 text-center">
-            <button
-              type="button"
-              onClick={() => setShowAllPractices(!showAllPractices)}
-              className="inline-flex items-center gap-2 text-xs font-bold text-brand-red hover:text-red-700 py-2.5 px-5 rounded-full border border-brand-red/30 bg-brand-red/5 hover:bg-brand-red/10 shadow-sm transition-all cursor-pointer"
-              aria-expanded={showAllPractices}
-            >
-              <span>{showAllPractices ? "Show fewer practices" : `+ View ${PRACTICES.length - 3} more practice`}</span>
-              <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${showAllPractices ? "rotate-180" : ""}`} />
-            </button>
-          </div>
-        )}
-      </section>
-
-      {/* SECTION 3: 4 DEEP-DIVE PRACTICE SECTIONS WITH CAPABILITY CARDS */}
-      {PRACTICES.map((practice, pIdx) => (
-        <section
-          key={practice.id}
-          id={practice.anchorId}
-          className={`container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 ${pIdx < PRACTICES.length - 1 ? "border-b border-border/60" : ""
-            }`}
-        >
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 lg:mb-16 gap-6">
-              <div className="max-w-3xl space-y-3">
-                <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red">
-                  {practice.badge}
-                </div>
-                <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
-                  {practice.title}
+      {/* ═══════════════════ CONTINUOUS CURTAIN SHEET ═══════════════════ */}
+      {/* Solid background wrapper that smoothly slides over the sticky hero on scroll */}
+      <div className="relative z-10 bg-background w-full">
+        {/* ═══════════════════ SECTION 1.5: KEY METRICS STRIP ═══════════════════ */}
+        <section className="relative bg-background py-10 sm:py-14 border-b border-border">
+          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-border/60 gap-4">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground">
+                  Key Metrics Driving Transformation Impact
                 </h2>
-                <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed">
-                  {practice.overview}
-                </p>
               </div>
-
-              <div className="shrink-0 flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-                <Link
-                  to={practice.hubUrl as any}
-                  className="btn btn-secondary btn-sm flex-1 sm:flex-initial"
-                >
-                  <span>Practice Hub</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  to="/contact"
-                  hash="form"
-                  className="btn btn-primary btn-sm flex-1 sm:flex-initial"
-                >
-                  Consult Specialists
-                </Link>
-              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
+                Battle-tested consulting practices combining Gainwell's industrial heritage with modern digital execution.
+              </p>
             </div>
-          </Reveal>
 
-          {/* CAPABILITY CARDS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-7">
-            {practice.capabilities.map((cap, cIdx) => (
-              <Reveal key={cap.title} delay={cIdx * 0.08} className="h-full">
-                <CapabilityCardItem
-                  cap={cap}
-                  practiceGradient={practice.gradient}
-                />
-              </Reveal>
-            ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {SERVICES_METRICS.map((metric, idx) => (
+                <Reveal key={metric.label} delay={idx * 0.05} className="h-full">
+                  <div className="rounded-xl border border-border/80 bg-card p-5 shadow-xs hover:border-black transition-colors h-full flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-3 pb-2 border-b border-border/60">
+                        <span className="text-xl sm:text-2xl font-bold font-mono text-foreground tracking-tight">
+                          {metric.value}
+                        </span>
+                        <div className="flex items-center justify-center text-brand-red shrink-0">
+                          <metric.icon className="h-4 w-4" />
+                        </div>
+                      </div>
+                      <div className="text-xs sm:text-sm font-bold text-foreground mb-1">
+                        {metric.label}
+                      </div>
+                      <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed">
+                        {metric.desc}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
-      ))}
 
-      {/* SECTION 4: CONTACT & DELIVERY LOCATIONS */}
-      <section
-        id="delivery-locations"
-        className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-t border-border/60"
-      >
-        <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-            <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-              Global Delivery Infrastructure
+        {/* ═══════════════════ STICKY DISCOVERY & FILTER BAR ═══════════════════ */}
+        <div
+          id="practice-navigation"
+          className="sticky top-14 lg:top-16 z-30 border-b border-neutral-200 bg-white/95 backdrop-blur-md py-3 shadow-xs"
+        >
+          <div className="container mx-auto px-4 sm:px-6 max-w-7xl space-y-3">
+            {/* Top Row: Search Input + Direct Anchor Links */}
+            <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+              {/* Search Input */}
+              <div className="relative flex-1 max-w-md">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search capabilities (e.g. S/4HANA, VAPT, CRM, ITSM)..."
+                  className="w-full pl-9 pr-9 py-2 text-xs sm:text-sm rounded-md border border-neutral-300 bg-white text-black placeholder:text-neutral-500 focus:outline-none focus:border-black transition-all"
+                  aria-label="Search enterprise service capabilities"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5 rounded cursor-pointer"
+                    aria-label="Clear search query"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+
+              {/* Quick Jumps */}
+              <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth shrink-0 py-0.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground hidden xl:inline shrink-0 mr-1">
+                  Jump to:
+                </span>
+                {PRACTICES.map((p) => (
+                  <a
+                    key={p.id}
+                    href={`#${p.anchorId}`}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-card hover:bg-muted hover:border-brand-red/40 hover:text-brand-red px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-foreground transition-all shrink-0"
+                  >
+                    <p.icon className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                    <span>{p.title.replace(" Practice", "")}</span>
+                  </a>
+                ))}
+                <a
+                  href="#delivery-locations"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-card hover:bg-muted hover:border-brand-red/40 hover:text-brand-red px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-foreground transition-all shrink-0"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                  <span>Locations</span>
+                </a>
+                <a
+                  href="#faqs"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-card hover:bg-muted hover:border-brand-red/40 hover:text-brand-red px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-foreground transition-all shrink-0"
+                >
+                  <span>FAQs</span>
+                </a>
+              </div>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight">
-              Global Delivery Hubs &amp; Strategic Network
-            </h2>
-            <p className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-              Serving enterprise clients worldwide with 24/7 follow-the-sun governance from our Global Delivery Headquarters, executive advisory centers, and cross-border international delivery network.
-            </p>
-          </div>
-        </Reveal>
 
-        {/* 4 GLOBAL DELIVERY HUBS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-8">
-          {LOCATIONS.map((loc, idx) => (
-            <div key={loc.city} className={idx >= 3 && !showAllLocations ? "hidden sm:block h-full" : "block h-full"}>
-              <Reveal delay={idx * 0.08} className="h-full">
-                <div className="rounded-md border border-border bg-card p-6 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div
-                        className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center"
-                      >
-                        <loc.icon className="h-5 w-5" />
-                      </div>
-                      <span className="text-[10px] font-semibold tracking-wider uppercase bg-muted text-brand-red px-2 py-0.5 rounded-sm border border-border">
-                        {loc.badge}
-                      </span>
-                    </div>
-
-                    <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
-                      {loc.name}
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground mb-2.5">{loc.city}</h3>
-
-                    <div className="flex items-start gap-2.5 text-xs text-foreground/85 bg-muted/40 p-3 rounded-md border border-border mb-5">
-                      <MapPin className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
-                      <span className="leading-relaxed">{loc.address}</span>
-                    </div>
-
-                    <div className="space-y-2 pt-1">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
-                        Key Capabilities
-                      </div>
-                      {loc.features.map((feat, fIdx) => (
-                        <div key={fIdx} className="flex items-center gap-2 text-xs text-foreground/80">
-                          <Check className="h-3.5 w-3.5 text-brand-red shrink-0" />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-4 mt-4 border-t border-border">
-                    <Link
-                      to="/contact"
-                      hash="form"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:underline transition-colors"
+            {/* Bottom Row: Filter Tabs & Results Status */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-border/40">
+              {/* Filter Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 w-full sm:w-auto">
+                <span className="text-[11px] font-semibold text-muted-foreground mr-1 hidden sm:inline">
+                  Filter:
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedPractice("all")}
+                  className={`px-3 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer shrink-0 ${
+                    selectedPractice === "all"
+                      ? "bg-brand-red text-white shadow-xs"
+                      : "bg-muted text-muted-foreground hover:text-foreground border border-border/60"
+                  }`}
+                >
+                  All Practices ({PRACTICES.reduce((acc, p) => acc + p.capabilities.length, 0)})
+                </button>
+                {PRACTICES.map((p) => {
+                  const isSelected = selectedPractice === p.id;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setSelectedPractice(p.id)}
+                      className={`px-3 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer shrink-0 ${
+                        isSelected
+                          ? "bg-brand-red text-white shadow-xs"
+                          : "bg-muted text-muted-foreground hover:text-foreground border border-border/60"
+                      }`}
                     >
-                      <span>Connect With Hub</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-brand-red" />
-                    </Link>
-                  </div>
+                      {p.title.replace(" Practice", "")} ({p.capabilities.length})
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Live Filter Indicator */}
+              {(selectedPractice !== "all" || searchQuery) && (
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span>
+                    Showing <strong className="text-foreground">{totalMatchingCapabilities}</strong> of{" "}
+                    {PRACTICES.reduce((acc, p) => acc + p.capabilities.length, 0)} capabilities
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedPractice("all");
+                      setSearchQuery("");
+                    }}
+                    className="text-xs font-bold text-brand-red hover:underline cursor-pointer"
+                  >
+                    Reset filters
+                  </button>
                 </div>
-              </Reveal>
+              )}
             </div>
-          ))}
+          </div>
         </div>
 
-        {LOCATIONS.length > 3 && (
-          <div className="sm:hidden -mt-4 mb-8 text-center">
-            <button
-              type="button"
-              onClick={() => setShowAllLocations(!showAllLocations)}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-2 px-4 rounded-md border border-brand-red/30 bg-muted transition-colors cursor-pointer"
-              aria-expanded={showAllLocations}
-            >
-              <span>{showAllLocations ? "Show fewer hubs" : `+ View ${LOCATIONS.length - 3} more delivery hub`}</span>
-              <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${showAllLocations ? "rotate-180" : ""}`} />
-            </button>
-          </div>
-        )}
-
-        {/* DIRECT COMMUNICATIONS BANNER */}
-        <Reveal delay={0.3}>
-          <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
-              <div className="h-12 w-12 rounded-md bg-muted text-brand-red flex items-center justify-center shrink-0">
-                <Headphones className="h-6 w-6" />
-              </div>
-              <div>
-                <div className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-wider uppercase bg-muted text-brand-red px-2 py-0.5 rounded-sm border border-border mb-1">
-                  24/7 Global Enterprise Support Desk
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-foreground">Reach Our Global Delivery Specialists</h3>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                  Direct escalation lines backed by defined enterprise SLAs and 24/7 NOC/SOC coverage.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
-              <a
-                href="mailto:enquiry@acceleronsolutions.io"
-                className="btn btn-secondary btn-sm"
-              >
-                <Mail className="h-4 w-4 text-brand-red" />
-                <span>enquiry@acceleronsolutions.io</span>
-              </a>
-              <a
-                href="tel:+913335346222"
-                className="btn btn-secondary btn-sm"
-              >
-                <Phone className="h-4 w-4 text-brand-red" />
-                <span>033 3534 6222</span>
-              </a>
-              <Link
-                to="/contact"
-                hash="form"
-                className="btn btn-primary btn-sm justify-center"
-              >
-                <span>Consult Global Specialists</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* SECTION 5: ENTERPRISE DIFFERENTIATORS */}
-      <section className="bg-muted/30 border-y border-border/60 py-12 sm:py-16 md:py-20 relative z-10">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+        {/* ═══════════════════ SECTION 2: EXECUTIVE PRACTICE DIRECTORY ═══════════════════ */}
+        <section
+          id="practices"
+          className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-12 sm:py-16 md:py-20 border-b border-border/80 scroll-mt-28"
+        >
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
-                Why Enterprises Partner With Acceleron
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4 leading-tight">
+                One Technology Partner. Every Layer of Your Stack.
               </h2>
-              <p className="text-muted-foreground text-xs sm:text-sm">
-                Combining industrial engineering heritage with agile digital expertise to deliver measurable P&amp;L impact.
+              <p className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
+                From enterprise SAP ERP consulting to custom AI development, modern Zoho deployment, and ManageEngine infrastructure monitoring, our practices provide integrated end-to-end execution.
               </p>
             </div>
           </Reveal>
 
+          {/* 4 PRACTICE SUMMARY CARDS */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {[
-              {
-                title: "80+ Years Industrial Pedigree",
-                desc: "Rooted in Gainwell Group's heavy industry legacy, understanding plant operations from the ground up.",
-                icon: Building2,
-              },
-              {
-                title: "Guaranteed SLA Governance",
-                desc: "Strict enterprise response commitments with real-time ITSM monitoring and dedicated account partners.",
-                icon: Clock,
-              },
-              {
-                title: "Certified Multi-Cloud Teams",
-                desc: "Certified professionals across SAP S/4HANA, BTP, AWS, Azure, Zoho, and ManageEngine.",
-                icon: Award,
-              },
-              {
-                title: "Accelerated Value Realization",
-                desc: "Pre-built integration accelerators, industry templates, and modular delivery models for rapid time-to-value.",
-                icon: Zap,
-              },
-            ].map((d, dIdx) => (
-              <div key={d.title} className={dIdx >= 3 && !showAllReasons ? "hidden sm:block h-full" : "block h-full"}>
-                <Reveal delay={dIdx * 0.08} className="h-full">
-                  <div className="rounded-2xl border border-border/60 bg-card p-5 sm:p-6 shadow-sm hover:border-brand-red/40 transition-colors h-full">
-                    <div className="h-10 w-10 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center mb-4">
-                      <d.icon className="h-5 w-5" />
+            {PRACTICES.map((practice, idx) => (
+              <div key={practice.id} className="h-full">
+                <Reveal delay={idx * 0.08} className="h-full">
+                  <div className="rounded-xl border border-border/80 bg-card p-5 sm:p-6 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
+                    <div>
+                      {/* Top Row */}
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-muted text-brand-red border border-border/70">
+                          {practice.capabilities.length} Capabilities
+                        </span>
+                        <div className="h-9 w-9 rounded-lg bg-muted border border-border/60 flex items-center justify-center text-foreground p-1.5">
+                          {practice.useZohoLogo ? (
+                            <ZohoLogo className="h-5 w-5" />
+                          ) : practice.logoImg ? (
+                            <img
+                              src={getAssetUrl(practice.logoImg)}
+                              alt={practice.title}
+                              className="max-h-full max-w-full object-contain"
+                            />
+                          ) : (
+                            <practice.icon className="h-5 w-5 text-brand-red" />
+                          )}
+                        </div>
+                      </div>
+
+                      <h3 className="text-lg sm:text-xl font-bold text-foreground mb-1">
+                        {practice.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground mb-3 line-clamp-2">
+                        {practice.overview}
+                      </p>
+
+                      {/* Tech Stack Pills */}
+                      <div className="flex flex-wrap gap-1 mb-4">
+                        {practice.tags.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-[10px] font-medium bg-muted/70 text-black px-2 py-0.5 rounded border border-border/50"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Capability List */}
+                      <div className="space-y-1 pt-3 border-t border-border/60">
+                        {practice.capabilities.map((c) => (
+                          <Link
+                            key={c.title}
+                            to={c.href as any}
+                            className="group flex items-center justify-between rounded-md px-2 py-1.5 text-xs font-medium text-black hover:text-brand-red hover:bg-muted transition-colors"
+                          >
+                            <span className="flex items-center gap-2 truncate">
+                              <span className="h-1.5 w-1.5 rounded-full bg-brand-red/60 group-hover:bg-brand-red transition-colors shrink-0" />
+                              <span className="truncate">{c.title}</span>
+                            </span>
+                            <ChevronRight className="h-3.5 w-3.5 text-black group-hover:text-brand-red group-hover:translate-x-0.5 transition-all shrink-0" />
+                          </Link>
+                        ))}
+                      </div>
                     </div>
-                    <h4 className="text-sm sm:text-base font-bold text-foreground mb-1.5">{d.title}</h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{d.desc}</p>
+
+                    <div className="pt-4 mt-4 border-t border-border/60 flex items-center gap-2">
+                      <a
+                        href={`#${practice.anchorId}`}
+                        className="btn btn-primary btn-sm flex-1 justify-center"
+                      >
+                        <span>Explore Practice</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </a>
+                      <Link
+                        to={practice.hubUrl as any}
+                        className="btn btn-secondary btn-sm px-2.5"
+                        title={`Open dedicated ${practice.title} page`}
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 3: DEEP-DIVE PRACTICE SECTIONS ═══════════════════ */}
+        {filteredPractices.length === 0 ? (
+          <section className="container mx-auto px-4 sm:px-6 max-w-3xl py-16 text-center">
+            <div className="rounded-xl border border-dashed border-border/80 bg-card p-10 shadow-xs">
+              <SlidersHorizontal className="h-10 w-10 text-muted-foreground mx-auto mb-4" />
+              <h3 className="text-xl font-bold text-foreground mb-2">
+                No matching capabilities found
+              </h3>
+              <p className="text-muted-foreground text-sm mb-6 max-w-md mx-auto">
+                We couldn't find any service capabilities matching "{searchQuery}". Try searching for terms like "S/4HANA", "CRM", "Security", or "Cloud".
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedPractice("all");
+                    setSearchQuery("");
+                  }}
+                  className="btn btn-secondary btn-sm"
+                >
+                  Clear Search &amp; Filters
+                </button>
+                <Link to="/contact" className="btn btn-primary btn-sm">
+                  Request Custom Solution
+                </Link>
+              </div>
+            </div>
+          </section>
+        ) : (
+          filteredPractices.map((practice, pIdx) => (
+            <section
+              key={practice.id}
+              id={practice.anchorId}
+              className={`container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-20 scroll-mt-28 ${
+                pIdx < filteredPractices.length - 1 ? "border-b border-border/80" : ""
+              }`}
+            >
+              <Reveal>
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-6">
+                  <div className="max-w-3xl space-y-3">
+                    <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
+                      {practice.title}
+                    </h2>
+                    <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed">
+                      {practice.overview}
+                    </p>
+                    {/* Practice Tags */}
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {practice.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[11px] font-medium bg-muted text-black px-2.5 py-0.5 rounded-md border border-border/60"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="shrink-0 flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+                    <Link
+                      to={practice.hubUrl as any}
+                      className="btn btn-secondary btn-sm flex-1 sm:flex-initial"
+                    >
+                      <span>Dedicated Hub</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      to="/contact"
+                      hash="form"
+                      className="btn btn-primary btn-sm flex-1 sm:flex-initial"
+                    >
+                      Consult Specialists
+                    </Link>
+                  </div>
+                </div>
+              </Reveal>
+
+              {/* CAPABILITY CARDS */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-7">
+                {practice.capabilities.map((cap, cIdx) => (
+                  <Reveal key={cap.title} delay={cIdx * 0.06} className="h-full">
+                    <CapabilityCardItem
+                      cap={cap}
+                      practiceTitle={practice.title.replace(" Practice", "")}
+                    />
+                  </Reveal>
+                ))}
+              </div>
+            </section>
+          ))
+        )}
+
+        {/* ═══════════════════ SECTION 4: GLOBAL DELIVERY & CONTACT ═══════════════════ */}
+        <section
+          id="delivery-locations"
+          className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-t border-border/80 scroll-mt-28"
+        >
+          <Reveal>
+            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight">
+                Global Delivery Hubs &amp; Strategic Network
+              </h2>
+              <p className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+                Serving enterprise clients worldwide with 24/7 follow-the-sun governance from our Global Delivery Headquarters, executive advisory centers, and cross-border international delivery network.
+              </p>
+            </div>
+          </Reveal>
+
+          {/* 4 GLOBAL DELIVERY HUBS */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-8">
+            {LOCATIONS.map((loc, idx) => (
+              <div key={loc.city} className="h-full">
+                <Reveal delay={idx * 0.08} className="h-full">
+                  <div className="rounded-xl border border-border/80 bg-card p-6 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center justify-center text-brand-red">
+                          <loc.icon className="h-5 w-5" />
+                        </div>
+                        <span className="text-[10px] font-semibold tracking-wider uppercase bg-muted text-brand-red px-2 py-0.5 rounded-md border border-border/60">
+                          {loc.badge}
+                        </span>
+                      </div>
+
+                      <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
+                        {loc.name}
+                      </div>
+                      <h3 className="text-lg sm:text-xl font-bold text-foreground mb-2.5">
+                        {loc.city}
+                      </h3>
+
+                      <div className="flex items-start gap-2.5 text-xs text-black bg-muted/40 p-3 rounded-lg border border-border/50 mb-5">
+                        <MapPin className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
+                        <span className="leading-relaxed">{loc.address}</span>
+                      </div>
+
+                      <div className="space-y-2 pt-1">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
+                          Key Capabilities
+                        </div>
+                        {loc.features.map((feat, fIdx) => (
+                          <div
+                            key={fIdx}
+                            className="flex items-start gap-2 text-xs text-black leading-snug"
+                          >
+                            <Check className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                            <span>{feat}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 mt-4 border-t border-border/60">
+                      <Link
+                        to="/contact"
+                        hash="form"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:underline transition-colors"
+                      >
+                        <span>Connect With Hub</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-brand-red" />
+                      </Link>
+                    </div>
                   </div>
                 </Reveal>
               </div>
             ))}
           </div>
 
-          <div className="sm:hidden pt-5 text-center">
-            <button
-              type="button"
-              onClick={() => setShowAllReasons(!showAllReasons)}
-              className="inline-flex items-center gap-2 text-xs font-bold text-brand-red hover:text-red-700 py-2.5 px-5 rounded-full border border-brand-red/30 bg-brand-red/5 hover:bg-brand-red/10 shadow-sm transition-all cursor-pointer"
-              aria-expanded={showAllReasons}
-            >
-              <span>{showAllReasons ? "Show fewer reasons" : "+ View more differentiators"}</span>
-              <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${showAllReasons ? "rotate-180" : ""}`} />
-            </button>
-          </div>
-        </div>
-      </section>
+          {/* DIRECT COMMUNICATIONS BANNER */}
+          <Reveal delay={0.2}>
+            <div className="rounded-xl border border-border/80 bg-card p-6 sm:p-8 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-6">
+              <div className="flex items-center gap-4">
+                <div className="flex items-center justify-center text-brand-red shrink-0">
+                  <Headphones className="h-6 w-6" />
+                </div>
+                <div>
+                  <div className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-wider uppercase bg-muted text-brand-red px-2 py-0.5 rounded-md border border-border/60 mb-1">
+                    24/7 Global Enterprise Support Desk
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+                    Reach Our Global Delivery Specialists
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+                    Direct escalation lines backed by defined enterprise SLAs and 24/7 NOC/SOC coverage.
+                  </p>
+                </div>
+              </div>
 
-      {/* SECTION 6: FAQS */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-4xl relative z-10 py-14 sm:py-20 md:py-24">
-        <Reveal>
-          <div className="text-center mb-10 sm:mb-12">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-              Frequently Asked Questions
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
-              Enterprise Practice Inquiries
-            </h2>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <Accordion type="single" collapsible className="w-full space-y-3 sm:space-y-4">
-            {FAQS.map((faq, idx) => (
-              <AccordionItem
-                key={idx}
-                value={`item-${idx}`}
-                className="rounded-2xl border border-border/70 bg-card px-5 sm:px-6 py-1 shadow-sm data-[state=open]:border-brand-red/40 transition-colors"
-              >
-                <AccordionTrigger className="text-left font-semibold text-foreground hover:text-brand-red hover:no-underline py-3.5 sm:py-4 text-sm sm:text-base">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-xs sm:text-sm leading-relaxed pb-4 pt-1">
-                  {faq.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </Reveal>
-      </section>
-
-      {/* BOTTOM CTA BANNER */}
-      <section className="border-t border-border/60 bg-gradient-to-br from-card via-card to-brand-red/5 py-14 sm:py-16 md:py-20">
-        <div className="container mx-auto px-4 sm:px-6 max-w-5xl text-center">
-          <Reveal>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 sm:mb-4">
-              Ready to Accelerate Your Enterprise Transformation?
-            </h2>
-            <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto mb-6 sm:mb-8">
-              Discuss your architectural roadmap, ERP upgrades, or custom software requirements with our practice directors today.
-            </p>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
-              <Link
-                to="/contact"
-                hash="form"
-                className="btn btn-primary btn-lg shadow-lg shadow-red-600/30"
-              >
-                Schedule Consultation
-              </Link>
-              <a
-                href="tel:+913335346222"
-                className="btn btn-secondary btn-lg inline-flex items-center justify-center gap-2"
-              >
-                <Phone className="h-4 w-4 text-brand-red" />
-                <span>Call 033 3534 6222</span>
-              </a>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
+                <a
+                  href="mailto:enquiry@acceleronsolutions.io"
+                  className="btn btn-secondary btn-sm"
+                >
+                  <Mail className="h-4 w-4 text-brand-red" />
+                  <span>enquiry@acceleronsolutions.io</span>
+                </a>
+                <a
+                  href="tel:+913335346222"
+                  className="btn btn-secondary btn-sm"
+                >
+                  <Phone className="h-4 w-4 text-brand-red" />
+                  <span>033 3534 6222</span>
+                </a>
+                <Link
+                  to="/contact"
+                  hash="form"
+                  className="btn btn-primary btn-sm justify-center"
+                >
+                  <span>Consult Global Specialists</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           </Reveal>
-        </div>
-      </section>
+        </section>
+
+        {/* ═══════════════════ SECTION 5: ENTERPRISE DIFFERENTIATORS ═══════════════════ */}
+        <section className="bg-white text-black border-y border-neutral-200 py-14 sm:py-18 md:py-22 relative z-10">
+          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+            <Reveal>
+              <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
+                  Why Enterprises Partner With Acceleron
+                </h2>
+                <p className="text-muted-foreground text-xs sm:text-sm">
+                  Combining industrial engineering heritage with agile digital expertise to deliver measurable P&amp;L impact.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {[
+                {
+                  title: "80+ Years Industrial Pedigree",
+                  desc: "Rooted in Gainwell Group's heavy industry legacy, understanding plant operations from the ground up.",
+                  icon: Building2,
+                },
+                {
+                  title: "Guaranteed SLA Governance",
+                  desc: "Strict enterprise response commitments with real-time ITSM monitoring and dedicated account partners.",
+                  icon: Clock,
+                },
+                {
+                  title: "Certified Multi-Cloud Teams",
+                  desc: "Certified professionals across SAP S/4HANA, BTP, AWS, Azure, Zoho, and ManageEngine.",
+                  icon: Award,
+                },
+                {
+                  title: "Accelerated Value Realization",
+                  desc: "Pre-built integration accelerators, industry templates, and modular delivery models for rapid time-to-value.",
+                  icon: Zap,
+                },
+              ].map((d, dIdx) => (
+                <div key={d.title} className="h-full">
+                  <Reveal delay={dIdx * 0.08} className="h-full">
+                    <div className="rounded-xl border border-border/70 bg-card p-5 sm:p-6 shadow-xs hover:border-black transition-colors h-full flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-start text-brand-red mb-4">
+                          <d.icon className="h-5 w-5" />
+                        </div>
+                        <h4 className="text-sm sm:text-base font-bold text-foreground mb-1.5">
+                          {d.title}
+                        </h4>
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          {d.desc}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════ SECTION 6: FAQS ═══════════════════ */}
+        <section
+          id="faqs"
+          className="container mx-auto px-4 sm:px-6 max-w-4xl relative z-10 py-14 sm:py-20 md:py-24 scroll-mt-28"
+        >
+          <Reveal>
+            <div className="text-center mb-10 sm:mb-12">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
+                Enterprise Practice Inquiries
+              </h2>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <Accordion type="single" collapsible className="w-full space-y-3 sm:space-y-4">
+              {FAQS.map((faq, idx) => (
+                <AccordionItem
+                  key={idx}
+                  value={`item-${idx}`}
+                  className="rounded-xl border border-border/80 bg-card px-5 sm:px-6 py-1 shadow-xs data-[state=open]:border-brand-red/50 transition-colors"
+                >
+                  <AccordionTrigger className="text-left font-semibold text-foreground hover:text-brand-red hover:no-underline py-3.5 sm:py-4 text-sm sm:text-base">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground text-xs sm:text-sm leading-relaxed pb-4 pt-1">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </Reveal>
+        </section>
+
+        {/* ═══════════════════ SECTION 7: BOTTOM CTA BANNER ═══════════════════ */}
+        <section className="border-t border-border/80 bg-gradient-to-br from-card via-card to-brand-red/5 py-14 sm:py-18 md:py-22">
+          <div className="container mx-auto px-4 sm:px-6 max-w-5xl text-center">
+            <Reveal>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 sm:mb-4">
+                Ready to Accelerate Your Enterprise Transformation?
+              </h2>
+              <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed">
+                Discuss your architectural roadmap, S/4HANA migrations, custom software engineering, Zoho automation, or infrastructure governance with our practice directors today.
+              </p>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
+                <Link
+                  to="/contact"
+                  hash="form"
+                  className="btn btn-primary btn-lg shadow-md shadow-brand-red/20"
+                >
+                  Schedule Solution Consultation
+                </Link>
+                <a
+                  href="tel:+913335346222"
+                  className="btn btn-secondary btn-lg inline-flex items-center justify-center gap-2"
+                >
+                  <Phone className="h-4 w-4 text-brand-red" />
+                  <span>Call 033 3534 6222</span>
+                </a>
+                <a
+                  href="mailto:enquiry@acceleronsolutions.io"
+                  className="btn btn-secondary btn-lg inline-flex items-center justify-center gap-2"
+                >
+                  <Mail className="h-4 w-4 text-brand-red" />
+                  <span>Email RFP</span>
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

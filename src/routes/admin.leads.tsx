@@ -103,7 +103,7 @@ function AdminLeads() {
               <Download className="mr-2 h-4 w-4" /> Export CSV
             </Button>
           </div>
-          <div className="rounded-md border bg-white dark:bg-gray-800">
+          <div className="rounded-md border bg-white">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -176,7 +176,7 @@ function AdminLeads() {
               <Download className="mr-2 h-4 w-4" /> Export CSV
             </Button>
           </div>
-          <div className="rounded-md border bg-white dark:bg-gray-800">
+          <div className="rounded-md border bg-white">
             <Table>
               <TableHeader>
                 <TableRow>

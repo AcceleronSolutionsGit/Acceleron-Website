@@ -80,13 +80,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/Acceleron_Short_Logo.png", type: "image/png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap",
-      },
-
     ],
   }),
   shellComponent: RootShell,
@@ -114,11 +107,6 @@ function RootShell({ children }: { children: ReactNode }) {
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-BWP315WPPP');`,
-          }}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}`,
           }}
         />
       </head>
@@ -177,7 +165,7 @@ function RootComponent() {
       <Outlet />
       {!isAuthOrAdmin && <Footer />}
       {!isAuthOrAdmin && <ScrollToTop />}
-      <Toaster position="top-right" theme="system" />
+      <Toaster position="top-right" theme="light" />
     </QueryClientProvider>
   );
 }

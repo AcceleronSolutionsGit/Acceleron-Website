@@ -233,7 +233,7 @@ function PartnersPage() {
       {/* BODY CURTAIN WRAPPER */}
       <div className="relative z-10 bg-background w-full">
         {/* SECTION 2: METRICS STRIP */}
-        <section className="border-b border-border/60 bg-muted/20 py-10 sm:py-12">
+        <section className="border-b border-neutral-200 bg-white text-black py-10 sm:py-12">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
               {PARTNER_METRICS.map((metric, idx) => (
@@ -260,9 +260,6 @@ function PartnersPage() {
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <Reveal>
               <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-                <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                  Strategic Alliance Network
-                </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
                   Certified Platforms Powering Enterprise Modernization
                 </h2>
@@ -308,10 +305,10 @@ function PartnersPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {filteredPartners.map((item, idx) => (
                 <Reveal key={item.id} delay={idx * 0.08}>
-                  <div className="group relative flex flex-col justify-between p-6 sm:p-7 rounded-lg border border-border bg-card hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-md transition-all duration-300 h-full">
+                  <div className="group relative flex flex-col justify-between p-6 sm:p-7 rounded-lg border border-border bg-card hover:border-black hover:shadow-md transition-all duration-300 h-full">
                     <div>
                       {/* Logo Container */}
-                      <div className="h-24 w-full flex items-center justify-center p-4 rounded-md bg-white border border-slate-200 dark:border-slate-800 mb-5 shadow-2xs">
+                      <div className="h-24 w-full flex items-center justify-center p-4 rounded-md bg-white border border-neutral-200 mb-5 shadow-2xs">
                         <img
                           src={getAssetUrl(item.logo)}
                           alt={item.name}
@@ -343,7 +340,7 @@ function PartnersPage() {
 
                       {/* Competencies Badges */}
                       <div className="space-y-1.5 pt-4 border-t border-border/50">
-                        <span className="text-[10px] uppercase tracking-wider font-bold text-foreground/80 block mb-2">
+                        <span className="text-[10px] uppercase tracking-wider font-bold text-black block mb-2">
                           Certified Competencies
                         </span>
                         <div className="flex flex-wrap gap-1.5">
@@ -380,13 +377,10 @@ function PartnersPage() {
         </section>
 
         {/* SECTION 4: WHY PARTNER WITH ACCELERON */}
-        <section className="py-16 sm:py-24 border-b border-border/60 bg-muted/20">
+        <section className="py-16 sm:py-24 border-b border-neutral-200 bg-white text-black">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <Reveal>
               <div className="text-center max-w-3xl mx-auto mb-16">
-                <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                  Strategic Synergy
-                </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
                   Why Global Technology Leaders Partner with Acceleron
                 </h2>
@@ -399,9 +393,9 @@ function PartnersPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {ALLIANCE_PILLARS.map((pillar, idx) => (
                 <Reveal key={pillar.title} delay={idx * 0.1}>
-                  <div className="rounded-md border border-border bg-card p-6 sm:p-8 hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs h-full flex flex-col justify-between">
+                  <div className="rounded-md border border-border bg-card p-6 sm:p-8 hover:border-black transition-colors shadow-xs h-full flex flex-col justify-between">
                     <div>
-                      <div className="h-11 w-11 rounded-md bg-brand-red/10 text-brand-red flex items-center justify-center mb-6">
+                      <div className="flex items-center justify-start text-brand-red mb-6">
                         <pillar.icon className="h-5 w-5" />
                       </div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red block mb-1">
@@ -429,9 +423,6 @@ function PartnersPage() {
               <div className="rounded-lg border border-border bg-card p-8 sm:p-12 lg:p-16 shadow-sm">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-8">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-red mb-3">
-                      Alliance Co-Innovation
-                    </div>
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight leading-tight mb-4">
                       Interested in Partnering with Acceleron Solutions?
                     </h2>

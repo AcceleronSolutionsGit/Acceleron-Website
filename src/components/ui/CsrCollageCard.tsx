@@ -26,16 +26,16 @@ export function CsrCollageCard({
 
   return (
     <div
-      className={`relative rounded-3xl border border-border/70 bg-card/60 backdrop-blur-md p-3.5 sm:p-4 shadow-elevated group ${className}`}
+      className={`relative rounded-md border border-neutral-200 bg-white p-3.5 sm:p-4 group ${className}`}
     >
-      {/* Decorative corner accents matching Culture cards */}
-      <div className="absolute -top-1 -right-1 w-14 h-14 border-t-2 border-r-2 border-brand-red/40 rounded-tr-3xl pointer-events-none z-20" />
-      <div className="absolute -bottom-1 -left-1 w-14 h-14 border-b-2 border-l-2 border-brand/30 rounded-bl-3xl pointer-events-none z-20" />
+      {/* Decorative corner accents */}
+      <div className="absolute -top-1 -right-1 w-12 h-12 border-t-2 border-r-2 border-brand-red/60 rounded-tr-md pointer-events-none z-20" />
+      <div className="absolute -bottom-1 -left-1 w-12 h-12 border-b-2 border-l-2 border-neutral-400/50 rounded-bl-md pointer-events-none z-20" />
 
       {/* 1. Main Large Cover / Selected Image */}
       <div
         onClick={() => onOpenLightbox?.(activeImage, initiative.title)}
-        className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-black/40 border border-border/50 cursor-pointer group/main shadow-soft flex items-center justify-center"
+        className="relative w-full aspect-[16/10] rounded-md overflow-hidden bg-black border border-neutral-200 cursor-pointer group/main flex items-center justify-center"
       >
         <AnimatePresence mode="wait">
           <motion.div
@@ -67,7 +67,7 @@ export function CsrCollageCard({
 
         {/* Top Badges */}
         <div className="absolute top-3 left-3 z-20 pointer-events-none">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-red/90 text-white backdrop-blur-md px-3 py-1 text-[11px] font-bold uppercase tracking-wider shadow-md">
+          <span className="inline-flex items-center gap-1.5 rounded-sm bg-brand-red text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
             <Heart className="h-3 w-3 fill-white" />
             {initiative.kicker}
           </span>
@@ -94,7 +94,7 @@ export function CsrCollageCard({
             {initiative.title}
           </p>
           {initiative.date && (
-            <span className="text-[11px] font-semibold text-brand-red/90 bg-white/95 dark:bg-black/80 px-2 py-0.5 rounded-md shrink-0 shadow-sm">
+            <span className="text-[11px] font-semibold text-brand-red/90 bg-white/95 px-2 py-0.5 rounded-md shrink-0 shadow-sm">
               {initiative.date}
             </span>
           )}

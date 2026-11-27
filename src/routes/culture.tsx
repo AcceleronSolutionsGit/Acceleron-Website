@@ -141,20 +141,20 @@ function CulturePage() {
         setActiveLightbox((prev) =>
           prev
             ? {
-                ...prev,
-                currentIndex:
-                  (prev.currentIndex - 1 + prev.images.length) %
-                  prev.images.length,
-              }
+              ...prev,
+              currentIndex:
+                (prev.currentIndex - 1 + prev.images.length) %
+                prev.images.length,
+            }
             : null
         );
       } else if (e.key === "ArrowRight") {
         setActiveLightbox((prev) =>
           prev
             ? {
-                ...prev,
-                currentIndex: (prev.currentIndex + 1) % prev.images.length,
-              }
+              ...prev,
+              currentIndex: (prev.currentIndex + 1) % prev.images.length,
+            }
             : null
         );
       }
@@ -271,7 +271,7 @@ function CulturePage() {
       {/* BODY CURTAIN WRAPPER */}
       <div className="relative z-10 bg-background w-full">
         {/* SECTION 2: WORKPLACE TRUST & METRICS STRIP */}
-        <section className="border-b border-border/60 bg-muted/20 py-10 sm:py-12">
+        <section className="border-b border-neutral-200 bg-white text-black py-10 sm:py-12">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
               {CULTURE_METRICS.map((metric, idx) => (
@@ -282,7 +282,7 @@ function CulturePage() {
                         {metric.value}
                       </span>
                       {metric.badge && (
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-brand-red/10 text-brand-red">
+                        <span className="text-[10px] uppercase font-bold tracking-wider text-brand-red">
                           {metric.badge}
                         </span>
                       )}
@@ -305,9 +305,6 @@ function CulturePage() {
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <Reveal>
               <div className="text-center max-w-3xl mx-auto mb-16">
-                <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                  Our Workplace Philosophy
-                </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
                   Guided by Purpose, Driven by People
                 </h2>
@@ -320,9 +317,9 @@ function CulturePage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {CULTURE_PILLARS.map((pillar, idx) => (
                 <Reveal key={pillar.title} delay={idx * 0.1}>
-                  <div className="rounded-md border border-border bg-card p-6 sm:p-8 hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs h-full flex flex-col justify-between">
+                  <div className="rounded-md border border-border bg-card p-6 sm:p-8 hover:border-black transition-colors shadow-xs h-full flex flex-col justify-between">
                     <div>
-                      <div className="h-11 w-11 rounded-md bg-brand-red/10 text-brand-red flex items-center justify-center mb-6">
+                      <div className="flex items-center justify-start text-brand-red mb-6">
                         <pillar.icon className="h-5 w-5" />
                       </div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red block mb-1">
@@ -351,9 +348,6 @@ function CulturePage() {
         >
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                Moments &amp; Memories
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
                 Life, Celebrations &amp; Team Spirit
               </h2>
@@ -380,19 +374,17 @@ function CulturePage() {
                     setSelectedCategory(category);
                     setShowAllEvents(false);
                   }}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer ${
-                    isActive
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer ${isActive
                       ? "bg-brand-red text-white shadow-xs"
                       : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60"
-                  }`}
+                    }`}
                 >
                   <span>{category}</span>
                   <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
-                      isActive
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${isActive
                         ? "bg-white/20 text-white font-mono"
                         : "bg-background text-muted-foreground font-mono"
-                    }`}
+                      }`}
                   >
                     {categoryCounts[category]}
                   </span>
@@ -422,9 +414,8 @@ function CulturePage() {
                 >
                   {/* Collage Column */}
                   <div
-                    className={`lg:col-span-6 ${
-                      isCollageLeft ? "lg:order-1" : "lg:order-2"
-                    }`}
+                    className={`lg:col-span-6 ${isCollageLeft ? "lg:order-1" : "lg:order-2"
+                      }`}
                   >
                     <CultureCollageCard
                       event={event}
@@ -436,9 +427,8 @@ function CulturePage() {
 
                   {/* Text Content Column */}
                   <div
-                    className={`lg:col-span-6 space-y-4 ${
-                      isCollageLeft ? "lg:order-2" : "lg:order-1"
-                    }`}
+                    className={`lg:col-span-6 space-y-4 ${isCollageLeft ? "lg:order-2" : "lg:order-1"
+                      }`}
                   >
                     {/* Eyebrow Metadata */}
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
@@ -460,7 +450,7 @@ function CulturePage() {
                     </h3>
 
                     {/* Editorial Tagline */}
-                    <p className="border-l-2 border-brand-red pl-3.5 text-sm sm:text-base font-medium text-foreground/85 leading-relaxed">
+                    <p className="border-l-2 border-brand-red pl-3.5 text-sm sm:text-base font-medium text-black leading-relaxed">
                       {event.tagline}
                     </p>
 
@@ -527,7 +517,7 @@ function CulturePage() {
                   type="button"
                   onClick={handleToggleViewMore}
                   aria-expanded={showAllEvents}
-                  className="inline-flex items-center gap-2.5 rounded-full border border-brand-red/35 bg-brand-red/5 hover:bg-brand-red text-brand-red hover:text-white hover:border-brand-red px-7 py-3 text-sm font-semibold transition-all duration-200 shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-2.5 rounded-md border border-black bg-white hover:bg-brand-red text-black hover:text-white hover:border-brand-red px-7 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer"
                 >
                   <span>
                     {showAllEvents
@@ -535,9 +525,8 @@ function CulturePage() {
                       : `View More Events (${remainingCount})`}
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 transition-transform duration-200 ${
-                      showAllEvents ? "rotate-180" : ""
-                    }`}
+                    className={`h-4 w-4 transition-transform duration-200 ${showAllEvents ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
               </div>
@@ -551,9 +540,6 @@ function CulturePage() {
               <div className="rounded-lg border border-border bg-card p-8 sm:p-12 lg:p-16 shadow-sm">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-8">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-red mb-3">
-                      Join Our Growing Family
-                    </div>
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight leading-tight mb-4">
                       Ready to Experience Life at Acceleron?
                     </h2>
@@ -697,11 +683,10 @@ function CulturePage() {
                         )
                       }
                       aria-label={`View photo ${i + 1}`}
-                      className={`h-14 w-20 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                        activeLightbox.currentIndex === i
+                      className={`h-14 w-20 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${activeLightbox.currentIndex === i
                           ? "border-brand-red scale-105 ring-2 ring-brand-red/50"
                           : "border-white/20 opacity-60 hover:opacity-100"
-                      }`}
+                        }`}
                     >
                       <img
                         src={getAssetUrl(img)}

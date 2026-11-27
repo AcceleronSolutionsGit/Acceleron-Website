@@ -141,7 +141,7 @@ export function TeamPage() {
       {/* BODY CURTAIN WRAPPER */}
       <div className="relative z-10 bg-background w-full">
         {/* SECTION 2: EXECUTIVE TRUST STRIP (Key Metrics) */}
-        <section className="border-b border-border/60 bg-muted/20 py-10 sm:py-12">
+        <section className="border-b border-neutral-200 bg-white text-black py-10 sm:py-12">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
               {LEADERSHIP_METRICS.map((metric, idx) => (
@@ -167,9 +167,6 @@ export function TeamPage() {
         <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-border/60">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                Driving Excellence Through Experience
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
                 Visionary Thinking, Decades of Industrial Expertise
               </h2>
@@ -183,9 +180,9 @@ export function TeamPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {LEADERSHIP_PILLARS.map((pillar, idx) => (
               <Reveal key={pillar.title} delay={idx * 0.1}>
-                <div className="rounded-md border border-border/80 bg-card p-6 sm:p-8 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs">
+                <div className="rounded-md border border-border/80 bg-card p-6 sm:p-8 h-full flex flex-col justify-between hover:border-black transition-colors shadow-xs">
                   <div>
-                    <div className="h-11 w-11 rounded-md bg-brand-red/10 text-brand-red flex items-center justify-center mb-6">
+                    <div className="flex items-center justify-start text-brand-red mb-6">
                       <pillar.icon className="h-5 w-5" />
                     </div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red block mb-1">
@@ -211,14 +208,11 @@ export function TeamPage() {
         {/* SECTION 4: LEADERSHIP DIRECTORY */}
         <section
           id="leadership"
-          className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-border/60 bg-muted/20"
+          className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-neutral-200 bg-white text-black"
         >
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                  Executive Board & Direction
-                </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
                   The Minds Behind Acceleron
                 </h2>
@@ -233,9 +227,9 @@ export function TeamPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {sortedMembers.map((member, idx) => (
               <Reveal key={member.id} delay={0.08 * idx}>
-                <div className="group relative flex flex-col h-full rounded-md border border-border/80 bg-card p-6 shadow-xs hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-md transition-all duration-300">
+                <div className="group relative flex flex-col h-full rounded-md border border-border/80 bg-card p-6 shadow-xs hover:border-black hover:shadow-md transition-all duration-300">
                   {/* Portrait Container */}
-                  <div className="w-full aspect-[4/5] rounded-md overflow-hidden mb-5 relative bg-muted/40 border border-slate-200 dark:border-slate-800">
+                  <div className="w-full aspect-[4/5] rounded-md overflow-hidden mb-5 relative bg-muted/40 border border-neutral-200">
                     <img
                       src={getAssetUrl(member.image)}
                       alt={member.name}
@@ -301,9 +295,6 @@ export function TeamPage() {
         <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-border/60">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                Functional Delivery Centers
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
                 Practice Centers of Excellence
               </h2>
@@ -316,9 +307,9 @@ export function TeamPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {PRACTICE_COES.map((coe, idx) => (
               <Reveal key={coe.name} delay={idx * 0.08}>
-                <div className="rounded-md border border-border/80 bg-card p-6 h-full flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs">
+                <div className="rounded-md border border-border/80 bg-card p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-xs">
                   <div>
-                    <div className="h-10 w-10 rounded-md bg-brand-red/10 text-brand-red flex items-center justify-center mb-5">
+                    <div className="flex items-center justify-start text-brand-red mb-5">
                       <coe.icon className="h-5 w-5" />
                     </div>
                     <h3 className="text-base font-bold text-foreground mb-2">
@@ -344,9 +335,6 @@ export function TeamPage() {
               <div className="rounded-lg border border-border bg-card p-8 sm:p-12 lg:p-16 shadow-sm">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-8">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-red mb-3">
-                      Collaborate With Leadership
-                    </div>
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight leading-tight mb-4">
                       Looking to Accelerate Your Enterprise Digital Roadmap?
                     </h2>

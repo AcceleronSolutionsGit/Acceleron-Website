@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Pickaxe, Factory, Boxes, Truck, Zap, Building2, Activity } from "lucide-react";
-import { Reveal, WaveDivider } from "../../components/ui/Animations";
+import { Reveal } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { Link } from "@tanstack/react-router";
 import { getAssetUrl } from "../../lib/assets";
@@ -44,7 +44,6 @@ function IndustriesHub() {
       <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="text-xs uppercase tracking-widest text-brand-red font-bold mb-3">Sectors We Transform</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-foreground">
               Industry Verticals &amp; Domain Mastery
             </h2>
@@ -58,7 +57,7 @@ function IndustriesHub() {
               <Reveal key={ind.slug} delay={0.08 * idx}>
                 <Link
                   to={`/industries/${ind.slug}` as any}
-                  className="block group rounded-md overflow-hidden border border-border bg-card hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs h-full flex flex-col justify-between"
+                  className="block group rounded-md overflow-hidden border border-border bg-card hover:border-black transition-colors shadow-xs h-full flex flex-col justify-between"
                 >
                   <div className="relative h-52 w-full overflow-hidden bg-muted">
                     <img
@@ -91,8 +90,6 @@ function IndustriesHub() {
           })}
         </div>
       </section>
-
-      <WaveDivider from="dark" to="white" />
     </main>
   );
 }

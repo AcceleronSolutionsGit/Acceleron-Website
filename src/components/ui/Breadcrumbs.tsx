@@ -38,9 +38,9 @@ export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
           <Link
             to="/"
             itemProp="item"
-            className="group inline-flex items-center gap-1.5 text-muted-foreground/75 hover:text-brand-red font-medium transition-colors"
+            className="group inline-flex items-center gap-1.5 text-black hover:text-brand-red font-medium transition-colors"
           >
-            <Home className="h-3.5 w-3.5 text-muted-foreground/60 group-hover:text-brand-red transition-colors shrink-0" />
+            <Home className="h-3.5 w-3.5 text-black group-hover:text-brand-red transition-colors shrink-0" />
             <span itemProp="name">Home</span>
           </Link>
           <meta itemProp="position" content="1" />
@@ -60,14 +60,14 @@ export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
               className="inline-flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0"
             >
               <ChevronRight
-                className="h-3.5 w-3.5 text-muted-foreground/40 shrink-0"
+                className="h-3.5 w-3.5 text-neutral-500 shrink-0"
                 aria-hidden="true"
               />
               {item.href && !isLast ? (
                 <Link
                   to={item.href as any}
                   itemProp="item"
-                  className="text-muted-foreground/75 hover:text-brand-red font-medium transition-colors whitespace-nowrap"
+                  className="text-black hover:text-brand-red font-medium transition-colors whitespace-nowrap"
                 >
                   <span itemProp="name">{item.label}</span>
                 </Link>
@@ -77,8 +77,8 @@ export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
                   aria-current={isLast ? "page" : undefined}
                   className={`whitespace-nowrap ${
                     isLast
-                      ? "text-foreground font-semibold truncate max-w-[260px] sm:max-w-none"
-                      : "text-muted-foreground/75 font-medium"
+                      ? "text-black font-semibold truncate max-w-[260px] sm:max-w-none"
+                      : "text-black font-medium"
                   }`}
                 >
                   {item.label}
@@ -108,7 +108,7 @@ export function BreadcrumbBar({
 
   return (
     <div
-      className={`w-full border-b border-border/70 bg-background/95 dark:bg-card/50 py-2.5 sm:py-3 backdrop-blur-md ${className}`}
+      className={`w-full border-b border-neutral-200 bg-white py-2.5 sm:py-3 ${className}`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Breadcrumbs items={items} />

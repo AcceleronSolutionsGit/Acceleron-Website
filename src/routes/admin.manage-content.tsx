@@ -315,7 +315,7 @@ function AdminContentManage() {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-lg border p-4 sm:p-6 shadow-sm">
+      <div className="bg-white rounded-lg border p-4 sm:p-6 shadow-sm">
         
         {type === 'service' && (
           <form onSubmit={onServiceSubmit} className="space-y-6">

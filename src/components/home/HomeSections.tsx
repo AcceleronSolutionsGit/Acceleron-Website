@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ShieldCheck, Zap, Heart, Leaf, MapPin, ArrowRight, ArrowUpRight, Globe, Phone, Mail, ChevronLeft, ChevronRight } from "lucide-react";
-import { Reveal, WaveDivider } from "../ui/Animations";
+import { Reveal } from "../ui/Animations";
 import { useEffect, useState, useCallback, lazy, Suspense } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { getAssetUrl } from "../../lib/assets";
@@ -18,18 +18,15 @@ export function WhyChooseUs() {
   return (
     <section className="relative bg-background py-14 sm:py-20 border-b border-border/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
-        <Reveal>
-          <div className="text-xs uppercase tracking-widest text-brand-red font-bold">Why Choose Us</div>
-        </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mt-4 sm:mt-6 text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-foreground">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-foreground">
             A partner built for the long haul.
           </h2>
         </Reveal>
         <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
           {reasons.map((r, i) => (
             <Reveal key={r.title} delay={i * 0.08}>
-              <div className="group relative overflow-hidden rounded-lg min-h-[300px] sm:min-h-[330px] h-full flex flex-col justify-end p-5 sm:p-5.5 border border-border hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs">
+              <div className="group relative overflow-hidden rounded-md min-h-[300px] sm:min-h-[330px] h-full flex flex-col justify-end p-5 sm:p-5.5 border border-neutral-200 hover:border-black transition-colors">
                 {/* Base Image */}
                 <img
                   src={r.img}
@@ -45,7 +42,7 @@ export function WhyChooseUs() {
                 {/* Content Container */}
                 <div className="relative z-10 space-y-2.5">
                   <div className="flex items-center gap-2.5">
-                    <div className="h-9 w-9 bg-white/10 backdrop-blur-xs rounded-md flex items-center justify-center text-white border border-white/20 shrink-0">
+                    <div className="flex items-center justify-center text-white shrink-0">
                       <r.icon className="h-4.5 w-4.5" />
                     </div>
                     <h3 className="text-xl font-bold text-white leading-tight">
@@ -267,15 +264,12 @@ export function CsrImageCarousel({
 
 export function CSRSection({ images }: { images?: CsrCarouselImage[] }) {
   return (
-    <section className="relative bg-muted/40 py-14 sm:py-20 border-b border-border/80">
+    <section className="relative bg-white text-black py-14 sm:py-20 border-b border-neutral-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-10 sm:gap-12 items-center">
           <div>
-            <Reveal>
-              <div className="text-xs uppercase tracking-widest text-brand-red font-bold">Acceleron Cares: CSR</div>
-            </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="mt-4 sm:mt-6 text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-foreground">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-foreground">
                 Building a Better Tomorrow
               </h2>
             </Reveal>
@@ -286,9 +280,9 @@ export function CSRSection({ images }: { images?: CsrCarouselImage[] }) {
             </Reveal>
             <Reveal delay={0.3}>
               <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                <div className="flex items-start gap-3.5 p-4 rounded-md border border-border bg-card shadow-xs">
-                  <div className="h-8 w-8 rounded-md bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <Leaf className="h-4.5 w-4.5 text-emerald-600 dark:text-emerald-400" />
+                <div className="flex items-start gap-3.5 p-4 rounded-md border border-neutral-200 bg-white">
+                  <div className="flex items-center justify-center shrink-0 mt-0.5">
+                    <Leaf className="h-5 w-5 text-black" strokeWidth={1.6} aria-hidden="true" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-foreground">
@@ -300,9 +294,9 @@ export function CSRSection({ images }: { images?: CsrCarouselImage[] }) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-4 rounded-md border border-border bg-card shadow-xs">
-                  <div className="h-8 w-8 rounded-md bg-rose-500/10 border border-rose-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <Heart className="h-4.5 w-4.5 text-brand-red" />
+                <div className="flex items-start gap-3.5 p-4 rounded-md border border-neutral-200 bg-white">
+                  <div className="flex items-center justify-center shrink-0 mt-0.5">
+                    <Heart className="h-5 w-5 text-brand-red" strokeWidth={1.6} aria-hidden="true" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-foreground">
@@ -416,7 +410,6 @@ export function GlobalPresence() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
         <Reveal>
           <div className="mb-10 sm:mb-14">
-            <div className="text-xs uppercase tracking-widest text-brand-red font-bold mb-3">Global Presence</div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">Our Delivery Hubs</h2>
           </div>
         </Reveal>
@@ -428,8 +421,8 @@ export function GlobalPresence() {
                 <div
                   onClick={() => setActiveLoc(loc)}
                   className={`rounded-md border p-5 cursor-pointer transition-colors shadow-xs ${activeLoc?.city === loc.city
-                      ? "border-brand-red bg-muted/60"
-                      : "border-border bg-card hover:border-slate-400 dark:hover:border-slate-600"
+                      ? "border-brand-red bg-neutral-50"
+                      : "border-neutral-200 bg-white hover:border-black"
                     }`}
                 >
                   <div className="flex items-start justify-between gap-3 sm:gap-4">
@@ -518,7 +511,7 @@ export function GlobalPresence() {
                       </div>
                     </div>
                     <ArrowRight
-                      className={`h-4 w-4 shrink-0 mt-1 transition-transform ${activeLoc?.city === loc.city ? "text-brand-red translate-x-1" : "text-muted-foreground/30"
+                      className={`h-4 w-4 shrink-0 mt-1 transition-transform ${activeLoc?.city === loc.city ? "text-brand-red translate-x-1" : "text-neutral-500"
                         }`}
                     />
                   </div>
@@ -565,8 +558,7 @@ export function InsightsSection() {
           <Reveal>
             <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
               <div>
-                <div className="text-xs uppercase tracking-widest text-brand-red font-bold">Insights</div>
-                <h2 className="mt-3 text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
                   Perspectives & Tech Pulse
                 </h2>
               </div>
@@ -579,10 +571,10 @@ export function InsightsSection() {
             {posts.map((post, i) => (
               <Reveal key={post.title} delay={i * 0.1}>
                 <Link to="/blog" className="group block h-full">
-                  <div className="rounded-md border border-border bg-card overflow-hidden hover:border-slate-400 dark:hover:border-slate-600 transition-all h-full shadow-xs">
+                  <div className="rounded-md border border-neutral-200 bg-white overflow-hidden hover:border-black transition-all h-full">
                     <div className="h-48 overflow-hidden relative">
                       <img src={getAssetUrl(post.image)} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                      <div className="absolute top-3 left-3 bg-slate-900/90 text-white text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm border border-white/10 shadow-xs">
+                      <div className="absolute top-3 left-3 bg-black text-white text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm border border-white/20">
                         {post.tag}
                       </div>
                     </div>

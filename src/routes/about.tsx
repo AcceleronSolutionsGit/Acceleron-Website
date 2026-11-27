@@ -153,10 +153,7 @@ function AboutPage() {
             {/* Left Column: Origin Story & Insight Blocks */}
             <div className="lg:col-span-5 space-y-5">
               <Reveal>
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red">
-                  Origin &amp; Heritage
-                </div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight tracking-tight mt-3">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight tracking-tight">
                   Technology Built Around{" "}
                   <span className="text-foreground">Real Business Needs</span>
                 </h2>
@@ -182,7 +179,7 @@ function AboutPage() {
                     <Building2 className="h-4 w-4 shrink-0" />
                     <span>Our Lineage</span>
                   </div>
-                  <p className="text-foreground/90 text-sm sm:text-base leading-relaxed">
+                  <p className="text-black text-sm sm:text-base leading-relaxed">
                     Born from 80+ years of industrial leadership in engineering, mining and capital goods, Acceleron combines deep operational knowledge with technology and consulting expertise to deliver integrated solutions and services.
                   </p>
                 </div>
@@ -217,9 +214,6 @@ function AboutPage() {
         <section className="container mx-auto px-4 sm:px-6 max-w-7xl py-16 sm:py-24 border-b border-border">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-14">
-              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                Guiding Principles
-              </div>
               <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight">
                 Our Vision &amp; Mission
               </h2>
@@ -229,7 +223,7 @@ function AboutPage() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* Vision */}
             <Reveal delay={0.1}>
-              <div className="group rounded-md border border-border bg-card p-8 sm:p-10 hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs h-full flex flex-col justify-between relative">
+              <div className="group rounded-md border border-border bg-card p-8 sm:p-10 hover:border-black transition-colors shadow-xs h-full flex flex-col justify-between relative">
                 <div>
                   <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-md bg-brand-red text-white">
                     <Compass className="h-6 w-6" />
@@ -249,7 +243,7 @@ function AboutPage() {
 
             {/* Mission */}
             <Reveal delay={0.15}>
-              <div className="group rounded-md border border-border bg-card p-8 sm:p-10 hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs h-full flex flex-col justify-between relative">
+              <div className="group rounded-md border border-border bg-card p-8 sm:p-10 hover:border-black transition-colors shadow-xs h-full flex flex-col justify-between relative">
                 <div>
                   <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-md bg-brand-red text-white">
                     <Target className="h-6 w-6" />
@@ -281,9 +275,6 @@ function AboutPage() {
         <section className="container mx-auto px-4 sm:px-6 max-w-7xl py-16 sm:py-24 border-b border-border">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-14">
-              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                Performance Metrics
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight tracking-tight">
                 Proven Scale, Industry Standards &amp; Battle-Tested Assets
               </h2>
@@ -297,9 +288,9 @@ function AboutPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {PERFORMANCE_METRICS.map((item, idx) => (
               <Reveal key={item.label} delay={idx * 0.06} className="h-full">
-                <div className="rounded-md border border-border bg-card p-6 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between">
+                <div className="rounded-md border border-border bg-card p-6 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
                   <div>
-                    <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center mb-4">
+                    <div className="flex items-center justify-start text-brand-red mb-4">
                       <item.icon className="h-5 w-5" />
                     </div>
                     <div className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-red tracking-tight mb-2">
@@ -316,13 +307,10 @@ function AboutPage() {
         </section>
 
         {/* 6. INDUSTRY CLIENTS SHOWCASE */}
-        <section className="bg-muted/30 border-b border-border py-16 sm:py-20">
+        <section className="bg-white text-black border-b border-border py-16 sm:py-20">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <Reveal>
               <div className="text-center max-w-3xl mx-auto mb-14">
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                  Trusted Partnerships
-                </div>
                 <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4 tracking-tight">
                   Our Industry Clients
                 </h2>
@@ -335,7 +323,7 @@ function AboutPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 md:gap-5">
               {CLIENT_LOGOS.map((client, idx) => (
                 <Reveal key={client.name} delay={idx * 0.02}>
-                  <div className="group flex items-center justify-center p-3 sm:p-4 rounded-md border border-border bg-card shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors h-24 sm:h-28 text-center">
+                  <div className="group flex items-center justify-center p-3 sm:p-4 rounded-md border border-border bg-card shadow-xs hover:border-black transition-colors h-24 sm:h-28 text-center">
                     <img
                       src={getAssetUrl(client.logo)}
                       alt={client.name}
@@ -354,9 +342,6 @@ function AboutPage() {
         <section className="container mx-auto px-4 sm:px-6 max-w-7xl py-16 sm:py-24 border-b border-border">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-14">
-              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                Global Presence
-              </div>
               <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4 tracking-tight">
                 Our Offices &amp; Delivery Hubs
               </h2>
@@ -373,13 +358,13 @@ function AboutPage() {
                   className={`relative rounded-md border p-6 transition-colors shadow-xs flex flex-col justify-between h-full bg-card ${
                     loc.isHq
                       ? "border-brand-red/60"
-                      : "border-border hover:border-slate-400 dark:hover:border-slate-600"
+                      : "border-border hover:border-black"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-md bg-muted text-brand-red border border-border flex items-center justify-center">
+                        <div className="flex items-center justify-center text-brand-red shrink-0">
                           <loc.MapComponent className="h-6 w-6 text-brand-red" />
                         </div>
                         <div>
@@ -469,13 +454,10 @@ function AboutPage() {
         </section>
 
         {/* 8. EXECUTIVE CONSULTATION PANEL (TCS STYLE) */}
-        <section className="py-16 sm:py-20 bg-muted/20">
+        <section className="py-16 sm:py-20 bg-white text-black">
           <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
             <Reveal>
               <div className="rounded-md border border-border bg-card p-8 sm:p-12 shadow-xs">
-                <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-4">
-                  Enterprise Strategic Partnership
-                </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
                   Ready to Discuss Your Enterprise Transformation?
                 </h2>

@@ -9,10 +9,10 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-[#0a0f1d] text-slate-300 pt-16 sm:pt-20 pb-12 border-t border-slate-800/80">
+    <footer className="relative bg-black text-white pt-16 sm:pt-20 pb-12 border-t border-neutral-800">
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 sm:pb-16 border-b border-slate-800/80">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 sm:pb-16 border-b border-neutral-800">
           {/* Brand & Lineage Column */}
           <div className="lg:col-span-4 space-y-4 sm:space-y-5">
             <Link
@@ -27,22 +27,22 @@ export function Footer() {
                 className="w-52 sm:w-60 lg:w-64 max-w-full h-auto object-contain brightness-0 invert opacity-95 transition-opacity hover:opacity-100"
               />
             </Link>
-            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">
+            <p className="text-neutral-200 text-xs sm:text-sm leading-relaxed max-w-sm">
               Acceleron Solutions is the enterprise technology arm of the Gainwell Group, engineering high-impact digital transformation through SAP, Zoho, predictive AI, and mission-critical cloud software.
             </p>
 
             <div className="pt-2">
-              <div className="inline-flex items-center gap-3 p-3 rounded-md border border-slate-800 bg-slate-900/60">
+              <div className="inline-flex items-center gap-3 p-3 rounded-md border border-neutral-800 bg-neutral-950">
                 <img
                   src={getAssetUrl(GAINWELL_GROUP_LOGO)}
                   alt="Gainwell Group"
                   className="h-7 w-auto object-contain brightness-0 invert opacity-90 shrink-0"
                 />
-                <div className="border-l border-slate-800 pl-3">
-                  <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-400">
+                <div className="border-l border-neutral-800 pl-3">
+                  <div className="text-[10px] uppercase tracking-wider font-semibold text-neutral-300">
                     A Gainwell Group Company
                   </div>
-                  <div className="text-xs text-slate-300 font-medium">
+                  <div className="text-xs text-white font-medium">
                     80+ Years Industrial Legacy
                   </div>
                 </div>
@@ -55,7 +55,7 @@ export function Footer() {
             <h4 className="text-xs uppercase tracking-widest font-bold text-white">
               Practices &amp; Services
             </h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
+            <ul className="space-y-2 text-xs sm:text-sm text-neutral-200">
               <li>
                 <Link to="/services/sap" className="hover:text-white transition-colors">
                   SAP S/4HANA &amp; Cloud ERP
@@ -72,17 +72,29 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/services/software-development/custom-software-application-development" className="hover:text-white transition-colors">
+                <Link
+                  to="/services/$category/$service"
+                  params={{ category: "software-development", service: "custom-software-application-development" }}
+                  className="hover:text-white transition-colors"
+                >
                   Custom Software Engineering
                 </Link>
               </li>
               <li>
-                <Link to="/services/software-development/custom-ai-application-development" className="hover:text-white transition-colors">
+                <Link
+                  to="/services/$category/$service"
+                  params={{ category: "software-development", service: "custom-ai-application-development" }}
+                  className="hover:text-white transition-colors"
+                >
                   Applied AI &amp; Analytics
                 </Link>
               </li>
               <li>
-                <Link to="/services/it-infrastructure/network-security-implementation" className="hover:text-white transition-colors">
+                <Link
+                  to="/services/$category/$service"
+                  params={{ category: "it-infrastructure", service: "network-security-implementation" }}
+                  className="hover:text-white transition-colors"
+                >
                   Cyber Security &amp; Infrastructure
                 </Link>
               </li>
@@ -94,7 +106,7 @@ export function Footer() {
             <h4 className="text-xs uppercase tracking-widest font-bold text-white">
               Industries
             </h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
+            <ul className="space-y-2 text-xs sm:text-sm text-neutral-200">
               <li>
                 <Link to="/industries/mining" className="hover:text-white transition-colors">
                   Mining &amp; Heavy Fleet
@@ -133,14 +145,14 @@ export function Footer() {
             <h4 className="text-xs uppercase tracking-widest font-bold text-white">
               Global Headquarters
             </h4>
-            <div className="space-y-3 text-xs sm:text-sm text-slate-400">
+            <div className="space-y-3 text-xs sm:text-sm text-neutral-200">
               <div className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
                 <div>
                   <span className="font-semibold text-white block">
                     {OFFICIAL_HQ.company}
                   </span>
-                  <span className="text-xs leading-relaxed text-slate-400">
+                  <span className="text-xs leading-relaxed text-neutral-200">
                     {OFFICIAL_HQ.address}
                   </span>
                 </div>
@@ -150,7 +162,7 @@ export function Footer() {
                 <Mail className="h-4 w-4 text-brand-red shrink-0" />
                 <a
                   href={`mailto:${OFFICIAL_HQ.email}`}
-                  className="hover:text-white transition-colors text-xs font-medium text-slate-300"
+                  className="hover:text-brand-red transition-colors text-xs font-medium text-white"
                 >
                   {OFFICIAL_HQ.email}
                 </a>
@@ -171,22 +183,22 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar: Legal, Compliance & Copyright */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-300">
           <p>© {currentYear} Acceleron Solutions Pvt. Ltd. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
-            <Link to="/about" className="hover:text-slate-300 transition-colors">
+            <Link to="/about" className="hover:text-white transition-colors">
               About Acceleron
             </Link>
-            <Link to="/culture" className="hover:text-slate-300 transition-colors">
+            <Link to="/culture" className="hover:text-white transition-colors">
               Culture &amp; Careers
             </Link>
-            <Link to="/csr" className="hover:text-slate-300 transition-colors">
+            <Link to="/csr" className="hover:text-white transition-colors">
               CSR
             </Link>
-            <Link to="/contact" hash="form" className="hover:text-slate-300 transition-colors">
+            <Link to="/contact" hash="form" className="hover:text-white transition-colors">
               Contact Us
             </Link>
-            <a href="/privacy-policy" className="hover:text-slate-300 transition-colors">
+            <a href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </a>
           </div>

@@ -101,21 +101,21 @@ export function SearchableSelect({
               "h-9 w-full flex items-center justify-between gap-2 rounded-lg border px-3 text-[13px] text-left transition-colors outline-none focus:outline-none cursor-pointer",
               hasSelection ? "pr-14" : "pr-8",
               isOpen
-                ? "border-brand/70 dark:border-white/30 bg-white dark:bg-slate-950 ring-2 ring-brand/10 dark:ring-white/10"
-                : "border-slate-200 dark:border-white/15 bg-white dark:bg-white/[0.06] hover:border-slate-300 dark:hover:border-white/25",
+                ? "border-black bg-white ring-2 ring-black/10"
+                : "border-neutral-300 bg-white hover:border-black",
             )}
           >
             <span
               className={cn(
                 "min-w-0 flex-1 truncate",
-                hasSelection ? "text-foreground" : "text-slate-400 dark:text-slate-500",
+                hasSelection ? "text-black" : "text-neutral-600",
               )}
             >
               {hasSelection ? selected!.label : placeholder}
             </span>
             <ChevronDown
               className={cn(
-                "pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground transition-transform duration-150",
+                "pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-black transition-transform duration-150",
                 isOpen && "rotate-180",
               )}
             />
@@ -127,7 +127,7 @@ export function SearchableSelect({
             type="button"
             aria-label="Clear selection"
             onClick={() => setSelected(null)}
-            className="absolute right-7 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-muted-foreground hover:text-foreground cursor-pointer"
+            className="absolute right-7 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-neutral-100 transition-colors text-black cursor-pointer"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -142,7 +142,7 @@ export function SearchableSelect({
               e.preventDefault();
             }
           }}
-          className="z-[60] w-[min(340px,calc(100vw-2rem))] min-w-[var(--radix-popover-trigger-width)] p-0 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-popover text-popover-foreground shadow-xl shadow-slate-900/12 dark:shadow-black/50 overflow-hidden"
+          className="z-[60] w-[min(340px,calc(100vw-2rem))] min-w-[var(--radix-popover-trigger-width)] p-0 rounded-lg border border-neutral-300 bg-white text-black shadow-xl shadow-black/15 overflow-hidden"
         >
           <Command
             defaultValue={hasSelection ? selected!.label : undefined}
@@ -158,10 +158,10 @@ export function SearchableSelect({
                 }
               }}
               placeholder={searchPlaceholder}
-              className="h-9 py-2 text-[13px]"
+              className="h-9 py-2 text-[13px] text-black"
             />
-            <CommandList ref={listRef} className="max-h-64 overflow-y-auto [color-scheme:light] dark:[color-scheme:dark]">
-              <CommandEmpty className="py-6 text-center text-xs text-muted-foreground">
+            <CommandList ref={listRef} className="max-h-64 overflow-y-auto [color-scheme:light]">
+              <CommandEmpty className="py-6 text-center text-xs text-black">
                 No results found.
               </CommandEmpty>
               <CommandGroup className="p-1.5 [&_[cmdk-group-items]]:space-y-0.5">
@@ -177,16 +177,16 @@ export function SearchableSelect({
                         setSearch("");
                       }}
                       className={cn(
-                        "flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] leading-snug cursor-pointer transition-colors",
-                        "data-[selected=true]:bg-slate-100 data-[selected=true]:text-foreground dark:data-[selected=true]:bg-slate-800/80 dark:data-[selected=true]:text-foreground",
+                        "flex items-center gap-2 rounded-md px-2.5 py-2 text-[13px] leading-snug cursor-pointer transition-colors text-black",
+                        "data-[selected=true]:bg-neutral-100 data-[selected=true]:text-black",
                         isSelected &&
-                          "bg-red-50/90 text-brand-red font-medium data-[selected=true]:bg-red-50 data-[selected=true]:text-brand-red dark:bg-brand-red/15 dark:text-red-400 dark:data-[selected=true]:bg-brand-red/20",
+                          "bg-neutral-100 text-brand-red font-semibold data-[selected=true]:bg-neutral-100 data-[selected=true]:text-brand-red",
                       )}
                     >
                       <Check
                         className={cn(
                           "h-3.5 w-3.5 shrink-0 transition-opacity",
-                          isSelected ? "opacity-100 text-brand-red dark:text-red-400" : "opacity-0",
+                          isSelected ? "opacity-100 text-brand-red" : "opacity-0",
                         )}
                       />
                       <span className="flex-1">{option.label}</span>

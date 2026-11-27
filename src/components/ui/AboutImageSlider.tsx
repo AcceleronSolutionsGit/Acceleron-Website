@@ -142,8 +142,8 @@ export function AboutImageSlider({
         onTouchEnd={handleTouchEnd}
       >
         {/* Decorative corner accents */}
-        <div className="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-primary/40 dark:border-cyan-400/40 rounded-tr-2xl sm:rounded-tr-3xl pointer-events-none z-20" />
-        <div className="absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-brand/30 rounded-bl-2xl sm:rounded-bl-3xl pointer-events-none z-20" />
+        <div className="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-brand-red/60 rounded-tr-2xl sm:rounded-tr-3xl pointer-events-none z-20" />
+        <div className="absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-neutral-400/50 rounded-bl-2xl sm:rounded-bl-3xl pointer-events-none z-20" />
 
         {/* Main Image Frame */}
         <div
@@ -186,7 +186,7 @@ export function AboutImageSlider({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous image"
-                  className="h-8 w-8 rounded-full bg-black/60 hover:bg-primary dark:hover:bg-cyan-600 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-md"
+                  className="h-8 w-8 rounded-full bg-black/75 hover:bg-brand-red text-white border border-white/25 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-md"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -194,7 +194,7 @@ export function AboutImageSlider({
                   type="button"
                   onClick={handleNext}
                   aria-label="Next image"
-                  className="h-8 w-8 rounded-full bg-black/60 hover:bg-primary dark:hover:bg-cyan-600 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-md"
+                  className="h-8 w-8 rounded-full bg-black/75 hover:bg-brand-red text-white border border-white/25 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-md"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -208,7 +208,7 @@ export function AboutImageSlider({
                 setIsLightboxOpen(true);
               }}
               aria-label="View full image"
-              className="h-8 w-8 rounded-full bg-black/60 hover:bg-primary dark:hover:bg-cyan-600 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-md"
+              className="h-8 w-8 rounded-full bg-black/75 hover:bg-brand-red text-white border border-white/25 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-md"
             >
               <Maximize2 className="h-3.5 w-3.5" />
             </button>
@@ -228,8 +228,8 @@ export function AboutImageSlider({
                   aria-label={`Go to slide ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     idx === currentIndex
-                      ? "w-5 sm:w-6 bg-primary dark:bg-cyan-400 shadow-sm"
-                      : "w-1.5 bg-white/40 hover:bg-white/80"
+                      ? "w-5 sm:w-6 bg-brand-red shadow-sm"
+                      : "w-1.5 bg-white/50 hover:bg-white"
                   }`}
                 />
               ))}
@@ -249,7 +249,7 @@ export function AboutImageSlider({
                 transition={{ duration: 0.3 }}
               >
                 {currentSlide.title && (
-                  <div className="text-xs uppercase tracking-widest text-primary dark:text-cyan-400 font-bold">
+                  <div className="text-xs uppercase tracking-widest text-brand-red font-bold">
                     {currentSlide.title}
                   </div>
                 )}
@@ -317,7 +317,7 @@ export function AboutImageSlider({
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous photo"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/60 hover:bg-primary dark:hover:bg-cyan-600 text-white border border-white/20 flex items-center justify-center transition-all hover:scale-110 active:scale-95"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/75 hover:bg-brand-red text-white border border-white/25 flex items-center justify-center transition-all hover:scale-110 active:scale-95"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -329,7 +329,7 @@ export function AboutImageSlider({
                     type="button"
                     onClick={handleNext}
                     aria-label="Next photo"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/60 hover:bg-primary dark:hover:bg-cyan-600 text-white border border-white/20 flex items-center justify-center transition-all hover:scale-110 active:scale-95"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/75 hover:bg-brand-red text-white border border-white/25 flex items-center justify-center transition-all hover:scale-110 active:scale-95"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -346,8 +346,8 @@ export function AboutImageSlider({
                       onClick={() => setCurrentIndex(i)}
                       className={`h-14 w-20 rounded-lg overflow-hidden shrink-0 border-2 transition-all ${
                         currentIndex === i
-                          ? "border-primary dark:border-cyan-400 scale-105 ring-2 ring-primary/50"
-                          : "border-white/20 opacity-60 hover:opacity-100"
+                          ? "border-brand-red scale-105 ring-2 ring-brand-red/50"
+                          : "border-white/25 opacity-70 hover:opacity-100"
                       }`}
                     >
                       <img

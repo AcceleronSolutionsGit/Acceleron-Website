@@ -115,7 +115,7 @@ export function ScrollToTop() {
           onKeyDown={handleKeyDown}
           aria-label="Scroll to top. Click to jump to top, click and hold to smoothly scroll up."
           title={isHolding ? "Scrolling up..." : "Click to go to top • Hold to scroll up"}
-          className={`fixed bottom-20 right-3.5 sm:bottom-24 sm:right-3.5 z-50 group flex h-10 w-10 items-center justify-center rounded-md bg-slate-900/90 hover:bg-brand-red text-white dark:bg-card dark:text-foreground dark:hover:bg-brand-red dark:hover:text-white dark:border dark:border-border shadow-xs transition-colors select-none cursor-pointer focus:outline-none ${
+          className={`fixed bottom-20 right-3.5 sm:bottom-24 sm:right-3.5 z-50 group flex h-10 w-10 items-center justify-center rounded-md bg-black hover:bg-brand-red text-white border border-black/20 shadow-xs transition-colors select-none cursor-pointer focus:outline-none ${
             isHolding ? "bg-brand-red text-white" : ""
           }`}
           style={{ touchAction: "none" }}

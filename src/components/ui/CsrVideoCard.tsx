@@ -119,19 +119,19 @@ export function CsrVideoCard({
       ref={containerRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`relative rounded-3xl border border-border/70 bg-card/60 backdrop-blur-md p-3.5 sm:p-4 shadow-elevated group ${className}`}
+      className={`relative rounded-md border border-neutral-200 bg-white p-3.5 sm:p-4 group ${className}`}
     >
-      {/* Decorative corner accents matching Culture cards */}
-      <div className="absolute top-0 right-0 w-14 h-14 border-t-2 border-r-2 border-brand-red/40 rounded-tr-3xl pointer-events-none z-20" />
-      <div className="absolute bottom-0 left-0 w-14 h-14 border-b-2 border-l-2 border-brand/30 rounded-bl-3xl pointer-events-none z-20" />
+      {/* Decorative corner accents */}
+      <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-brand-red/60 rounded-tr-md pointer-events-none z-20" />
+      <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-neutral-400/50 rounded-bl-md pointer-events-none z-20" />
 
       {/* Main Video Box with Dynamic Aspect Ratio and Zero Cropping */}
       <div
         style={{ aspectRatio: `${aspectRatio}` }}
-        className="relative w-full max-h-[520px] rounded-2xl overflow-hidden bg-black border border-border/50 shadow-soft flex items-center justify-center mx-auto"
+        className="relative w-full max-h-[520px] rounded-md overflow-hidden bg-black border border-neutral-800 flex items-center justify-center mx-auto"
       >
-        {/* Ambient subtle glow background */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-brand-red/20 via-black to-brand/20 pointer-events-none" />
+        {/* Solid pure black backdrop */}
+        <div className="absolute inset-0 bg-black pointer-events-none" />
 
         {/* Primary Video Element (Fast-start optimized with moov-at-front) */}
         <video

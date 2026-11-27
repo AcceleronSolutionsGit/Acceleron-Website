@@ -8,13 +8,12 @@ import {
   ArrowRight,
   Tag,
   User,
-  Sparkles,
   BookOpen,
   ArrowUpRight,
   Mail,
 } from "lucide-react";
 import { PageHero } from "../components/ui/PageHero";
-import { Reveal, WaveDivider } from "../components/ui/Animations";
+import { Reveal } from "../components/ui/Animations";
 import { BLOG_POSTS, type BlogPost } from "../data/blogData";
 import { getAssetUrl } from "../lib/assets";
 
@@ -96,7 +95,7 @@ function BlogListingPage() {
                 placeholder="Search articles, technology, tags..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-full border border-border bg-card pl-11 pr-5 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand shadow-sm transition-all"
+                className="w-full rounded-md border border-neutral-300 bg-white pl-11 pr-5 py-3 text-sm text-black placeholder:text-neutral-500 focus:outline-none focus:border-black transition-all"
               />
             </div>
 
@@ -106,11 +105,10 @@ function BlogListingPage() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 ${
-                    selectedCategory === cat
-                      ? "bg-brand-gradient text-white shadow-glow"
-                      : "bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground border border-border/60"
-                  }`}
+                  className={`px-4 py-2 rounded-md text-xs font-semibold transition-all duration-200 ${selectedCategory === cat
+                    ? "bg-brand-red text-white"
+                    : "bg-white text-black hover:border-black border border-neutral-300"
+                    }`}
                 >
                   {cat}
                 </button>
@@ -123,13 +121,10 @@ function BlogListingPage() {
         {selectedCategory === "All Posts" && !searchQuery && featuredPost && (
           <div id="featured-article" className="mb-16">
             <Reveal>
-              <div className="text-xs uppercase tracking-[0.3em] text-brand-red font-bold mb-4 flex items-center gap-2">
-                <Sparkles className="h-4 w-4" /> Featured Perspective
-              </div>
               <Link
                 to="/blog/$slug"
                 params={{ slug: featuredPost.slug }}
-                className="group grid lg:grid-cols-12 gap-8 items-center rounded-3xl border border-brand/30 bg-gradient-to-br from-card via-card to-brand/5 p-6 sm:p-8 hover:border-brand/60 transition-all duration-300 shadow-card overflow-hidden block"
+                className="group grid lg:grid-cols-12 gap-8 items-center rounded-md border border-neutral-200 bg-white p-6 sm:p-8 hover:border-black transition-all duration-300 overflow-hidden block"
               >
                 <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-96 rounded-2xl overflow-hidden bg-muted">
                   <img
@@ -232,18 +227,18 @@ function BlogListingPage() {
                   <Link
                     to="/blog/$slug"
                     params={{ slug: post.slug }}
-                    className="group rounded-3xl border border-border/80 bg-card p-5 h-full flex flex-col justify-between shadow-card hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 block"
+                    className="group rounded-md border border-neutral-200 bg-white p-5 h-full flex flex-col justify-between hover:border-black transition-all duration-300 block"
                   >
                     <div>
                       {/* Thumbnail */}
-                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-5 bg-muted">
+                      <div className="relative aspect-[16/10] rounded-md overflow-hidden mb-5 bg-black">
                         <img
                           src={getAssetUrl(post.image)}
                           alt={post.title}
                           loading="lazy"
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
-                        <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                        <div className="absolute top-3 left-3 bg-black text-white px-2.5 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider">
                           {post.category}
                         </div>
                       </div>
@@ -277,7 +272,7 @@ function BlogListingPage() {
                             alt={post.author.name}
                             className="h-6 w-6 rounded-full object-cover shrink-0"
                           />
-                          <span className="font-semibold text-foreground/80 truncate text-[11px]">
+                          <span className="font-semibold text-black truncate text-[11px]">
                             {post.author.name}
                           </span>
                         </div>
@@ -302,20 +297,17 @@ function BlogListingPage() {
       {/* CALL TO ACTION (CTA) SECTION */}
       <section className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10 py-16 sm:py-24">
         <Reveal>
-          <div className="rounded-3xl border border-brand/30 bg-gradient-to-br from-card via-card to-brand/5 p-8 sm:p-14 shadow-glow text-center relative overflow-hidden">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.25em] text-brand mb-4">
-              Stay Informed
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground max-w-2xl mx-auto leading-tight mb-4">
-              Stay Ahead of <span className="text-gradient">Enterprise Technology Trends</span>
+          <div className="rounded-md border border-neutral-200 bg-white p-8 sm:p-14 text-center relative overflow-hidden">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black max-w-2xl mx-auto leading-tight mb-4">
+              Stay Ahead of Enterprise Technology Trends
             </h2>
-            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-8">
+            <p className="text-black text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-8">
               Subscribe to our tech pulse newsletter or connect with our advisory team to discuss your digital roadmap.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-gradient px-8 py-3.5 text-xs font-bold text-white shadow-glow hover:scale-105 transition-all"
+                className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-8 py-3.5 text-xs font-bold text-white transition-colors"
               >
                 <span>Contact Our Experts</span>
                 <ArrowRight className="h-4 w-4" />
@@ -324,8 +316,6 @@ function BlogListingPage() {
           </div>
         </Reveal>
       </section>
-
-      <WaveDivider from="dark" to="white" />
     </main>
   );
 }

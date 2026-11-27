@@ -68,9 +68,9 @@ export function BrochureDownloadForm({ brochureId, fileUrl, brochureTitle }: Bro
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md border border-gray-100 dark:border-gray-700">
+    <div className="bg-white text-black p-6 rounded-md shadow-md border border-neutral-200">
       <h3 className="text-lg font-semibold mb-2">Download {brochureTitle}</h3>
-      <p className="text-sm text-gray-500 mb-4">Please fill in your details to get the brochure.</p>
+      <p className="text-sm text-black mb-4">Please fill in your details to get the brochure.</p>
       
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>

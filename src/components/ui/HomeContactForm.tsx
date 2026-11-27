@@ -38,11 +38,11 @@ interface HomeContactFormProps {
 }
 
 const INPUT_BASE =
-  "w-full rounded-lg border bg-slate-50/60 dark:bg-slate-950/60 px-3 text-[13px] text-foreground placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors focus:bg-white dark:focus:bg-slate-950 focus:outline-none";
+  "w-full rounded-md border bg-white px-3 text-[13px] text-black placeholder:text-neutral-500 transition-colors focus:bg-white focus:outline-none";
 const INPUT_NORMAL =
-  "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 focus:border-brand focus:ring-2 focus:ring-brand/15";
+  "border-neutral-300 hover:border-black focus:border-black focus:ring-2 focus:ring-black/10";
 const INPUT_ERROR = "border-brand-red focus:border-brand-red focus:ring-2 focus:ring-brand-red/20";
-const LABEL_CLASS = "block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1";
+const LABEL_CLASS = "block text-[11px] font-semibold text-black mb-1";
 
 export function HomeContactForm({ defaultInterest }: HomeContactFormProps = {}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -221,11 +221,11 @@ export function HomeContactForm({ defaultInterest }: HomeContactFormProps = {}) 
         </div>
 
         <div className="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <span className="text-[11px] text-muted-foreground">Response within 24 business hours.</span>
+          <span className="text-[11px] text-neutral-800">Response within 24 business hours.</span>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="group inline-flex h-9 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-5 text-[13px] font-semibold text-white shadow-sm hover:shadow transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer shrink-0"
+            className="group inline-flex h-9 w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-5 text-[13px] font-semibold text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer shrink-0"
           >
             {isSubmitting ? (
               <>

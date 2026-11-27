@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { toast } from "sonner";
-import { Reveal, WaveDivider } from "../components/ui/Animations";
+import { Reveal } from "../components/ui/Animations";
 import {
   Accordion,
   AccordionContent,
@@ -258,9 +258,6 @@ function ContactPage() {
             <Reveal delay={0.1}>
               <div className="rounded-md border border-border bg-card p-6 sm:p-10 md:p-12 shadow-xs relative">
                 <div className="mb-8 pb-6 border-b border-border">
-                  <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                    Enterprise Inquiry
-                  </div>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                     Start a Conversation with Our Architects
                   </h2>
@@ -322,7 +319,7 @@ function ContactPage() {
 
                   {/* 1. Full Name */}
                   <div>
-                    <label className="block text-xs font-bold text-foreground/80 uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-bold text-black uppercase tracking-wider mb-2">
                       Full Name <span className="text-brand-red">*</span>
                     </label>
                     <input
@@ -331,7 +328,7 @@ function ContactPage() {
                       placeholder="e.g. Sarah Jenkins"
                       className={`w-full rounded-xl border ${
                         errors.fullName ? "border-brand-red focus:ring-brand-red" : "border-border"
-                      } bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-2 focus:ring-brand/40`}
+                      } bg-white p-3.5 text-sm text-black placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-red/30`}
                     />
                     {errors.fullName && (
                       <p className="text-xs text-brand-red mt-1 font-medium">{errors.fullName}</p>
@@ -341,7 +338,7 @@ function ContactPage() {
                   {/* 2. Business Email & 3. Phone */}
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-bold text-foreground/80 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-black uppercase tracking-wider mb-2">
                         Business Email <span className="text-brand-red">*</span>
                       </label>
                       <input
@@ -350,7 +347,7 @@ function ContactPage() {
                         placeholder="name@company.com"
                         className={`w-full rounded-xl border ${
                           errors.email ? "border-brand-red focus:ring-brand-red" : "border-border"
-                        } bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-2 focus:ring-brand/40`}
+                        } bg-white p-3.5 text-sm text-black placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-red/30`}
                       />
                       {errors.email && (
                         <p className="text-xs text-brand-red mt-1 font-medium">{errors.email}</p>
@@ -358,7 +355,7 @@ function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-foreground/80 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-black uppercase tracking-wider mb-2">
                         Phone / WhatsApp Number <span className="text-brand-red">*</span>
                       </label>
                       <div className="flex gap-2">
@@ -379,7 +376,7 @@ function ContactPage() {
                           placeholder="98765 43210"
                           className={`w-full rounded-xl border ${
                             errors.phone ? "border-brand-red focus:ring-brand-red" : "border-border"
-                          } bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-2 focus:ring-brand/40`}
+                          } bg-white p-3.5 text-sm text-black placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-red/30`}
                         />
                       </div>
                       {errors.phone && (
@@ -391,7 +388,7 @@ function ContactPage() {
                   {/* 4. Company & 5. Primary Area of Interest */}
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-bold text-foreground/80 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-black uppercase tracking-wider mb-2">
                         Company / Organization Name <span className="text-brand-red">*</span>
                       </label>
                       <input
@@ -400,7 +397,7 @@ function ContactPage() {
                         placeholder="Enterprise Co."
                         className={`w-full rounded-xl border ${
                           errors.company ? "border-brand-red focus:ring-brand-red" : "border-border"
-                        } bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-2 focus:ring-brand/40`}
+                        } bg-white p-3.5 text-sm text-black placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-red/30`}
                       />
                       {errors.company && (
                         <p className="text-xs text-brand-red mt-1 font-medium">{errors.company}</p>
@@ -408,7 +405,7 @@ function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-foreground/80 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-black uppercase tracking-wider mb-2">
                         Primary Area of Interest <span className="text-brand-red">*</span>
                       </label>
                       <select
@@ -435,7 +432,7 @@ function ContactPage() {
 
                   {/* 6. Project Scope / Requirements */}
                   <div>
-                    <label className="block text-xs font-bold text-foreground/80 uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-bold text-black uppercase tracking-wider mb-2">
                       Project Scope / Requirements <span className="text-brand-red">*</span>
                     </label>
                     <textarea
@@ -444,7 +441,7 @@ function ContactPage() {
                       placeholder="Briefly describe your business challenge, technical environment, or transformation goals..."
                       className={`w-full rounded-xl border ${
                         errors.scope ? "border-brand-red focus:ring-brand-red" : "border-border"
-                      } bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-2 focus:ring-brand/40`}
+                      } bg-white p-3.5 text-sm text-black placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-red/30`}
                     />
                     {errors.scope && (
                       <p className="text-xs text-brand-red mt-1 font-medium">{errors.scope}</p>
@@ -453,7 +450,7 @@ function ContactPage() {
 
                   {/* 7. Preferred Contact Method */}
                   <div>
-                    <label className="block text-xs font-bold text-foreground/80 uppercase tracking-wider mb-3">
+                    <label className="block text-xs font-bold text-black uppercase tracking-wider mb-3">
                       Preferred Contact Method
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -466,8 +463,8 @@ function ContactPage() {
                           key={item.label}
                           className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
                             contactMethod === item.label
-                              ? "border-brand bg-brand/5 shadow-sm text-brand font-semibold"
-                              : "border-border/80 bg-background hover:bg-muted/30 text-foreground"
+                              ? "border-brand-red bg-neutral-50 text-brand-red font-semibold"
+                              : "border-neutral-200 bg-white hover:border-black text-black"
                           }`}
                         >
                           <input
@@ -521,9 +518,6 @@ function ContactPage() {
             <Reveal delay={0.2}>
               <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/5 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                    Fast-Track Support
-                  </div>
                   <h3 className="text-xl font-bold text-foreground">
                     Direct Contact Channels
                   </h3>
@@ -591,7 +585,7 @@ function ContactPage() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-muted/40 border border-border/60">
+                <div className="p-4 rounded-md bg-white border border-neutral-200">
                   <div className="text-xs font-bold text-foreground mb-1">
                     Careers & Talent Acquisition
                   </div>
@@ -615,14 +609,11 @@ function ContactPage() {
       {/* SECTION 3: GLOBAL HUBS & CORPORATE OFFICES */}
       <section
         id="locations"
-        className="relative overflow-hidden bg-muted/20 py-14 sm:py-20 border-y border-border/50"
+        className="relative overflow-hidden bg-white text-black py-14 sm:py-20 border-y border-neutral-200"
       >
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                Global Network
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
                 Global Hubs & Corporate Offices
               </h2>
@@ -639,7 +630,7 @@ function ContactPage() {
                   className={`rounded-md border p-6 sm:p-8 h-full transition-colors flex flex-col justify-between shadow-xs ${
                     loc.isHq
                       ? "border-brand-red bg-card"
-                      : "border-border bg-card hover:border-slate-400 dark:hover:border-slate-600"
+                      : "border-border bg-card hover:border-black"
                   }`}
                 >
                   <div>
@@ -656,7 +647,7 @@ function ContactPage() {
                     </h3>
                     <p className="text-xs font-semibold text-brand-red mb-4">{loc.entity}</p>
 
-                    <div className="space-y-4 pt-4 border-t border-border/50 text-xs sm:text-sm text-foreground/85">
+                    <div className="space-y-4 pt-4 border-t border-border/50 text-xs sm:text-sm text-black">
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
                           Address
@@ -740,9 +731,6 @@ function ContactPage() {
       <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-              Direct Contact Commitment
-            </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
               What to Expect When You Reach Out
             </h2>
@@ -755,10 +743,10 @@ function ContactPage() {
         <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
           {ENGAGEMENT_COMMITMENTS.map((comm, idx) => (
             <Reveal key={comm.title} delay={idx * 0.1} className="h-full">
-              <div className="rounded-md border border-border bg-card p-7 sm:p-8 h-full shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between">
+              <div className="rounded-md border border-border bg-card p-7 sm:p-8 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="h-10 w-10 rounded-md bg-muted text-brand-red flex items-center justify-center">
+                    <div className="flex items-center justify-center text-brand-red shrink-0">
                       <comm.icon className="h-5 w-5" />
                     </div>
                     <span className="text-xs font-mono font-bold text-muted-foreground">
@@ -779,13 +767,10 @@ function ContactPage() {
       </section>
 
       {/* SECTION 5: FREQUENTLY ASKED QUESTIONS */}
-      <section className="relative bg-muted/30 py-14 sm:py-20 border-t border-border">
+      <section className="relative bg-white text-black py-14 sm:py-20 border-t border-border">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl relative z-10">
           <Reveal>
             <div className="text-center mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-3">
-                FAQ
-              </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
                 Frequently Asked Questions
               </h2>
@@ -831,9 +816,6 @@ function ContactPage() {
         <Reveal>
           <div className="rounded-md border border-border bg-card p-8 sm:p-12 max-w-5xl mx-auto shadow-xs">
             <div className="relative z-10 space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-md border border-brand-red/20 bg-brand-red/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red">
-                Next Steps
-              </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
                 Ready to Engineer Your Digital Future?
               </h2>
@@ -850,7 +832,7 @@ function ContactPage() {
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs sm:text-sm text-foreground/80 border-t border-border max-w-md mx-auto">
+              <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs sm:text-sm text-black border-t border-border max-w-md mx-auto">
                 <a
                   href="mailto:enquiry@acceleronsolutions.io"
                   className="inline-flex items-center gap-2 hover:text-brand-red transition-colors font-medium"

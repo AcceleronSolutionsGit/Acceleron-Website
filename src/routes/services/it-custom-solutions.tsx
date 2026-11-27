@@ -17,7 +17,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { useState } from "react";
-import { Reveal, WaveDivider } from "../../components/ui/Animations";
+import { Reveal } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { Link } from "@tanstack/react-router";
@@ -202,9 +202,6 @@ function ITCustomSolutionsPage() {
       <section id="offerings" className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20 lg:py-24">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-              Core Practice Areas
-            </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
               Core <span className="text-gradient">Practices</span>
             </h2>
@@ -218,13 +215,13 @@ function ITCustomSolutionsPage() {
           {CORE_PRACTICES.map((p, i) => (
             <div key={p.slug} className={i >= 3 && !showAllPractices ? "hidden md:block h-full" : "block h-full"}>
               <Reveal delay={i * 0.08} className="h-full">
-                <div className="rounded-3xl border border-border/70 bg-card p-7 sm:p-8 h-full transition-all duration-300 hover:border-brand/40 hover:shadow-elevated hover:-translate-y-1 flex flex-col justify-between group">
+                <div className="rounded-md border border-neutral-200 bg-white p-7 sm:p-8 h-full transition-colors hover:border-black flex flex-col justify-between group">
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <div className="h-12 w-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <div className="flex items-center justify-center text-brand-red">
                         <p.icon className="h-6 w-6" />
                       </div>
-                      <span className="text-xs font-mono font-bold text-muted-foreground/60 group-hover:text-brand transition-colors">
+                      <span className="text-xs font-mono font-bold text-black group-hover:text-brand-red transition-colors">
                         0{i + 1}
                       </span>
                     </div>
@@ -270,7 +267,7 @@ function ITCustomSolutionsPage() {
             <button
               type="button"
               onClick={() => setShowAllPractices(!showAllPractices)}
-              className="inline-flex items-center gap-2 text-xs font-bold text-brand-red hover:text-red-700 py-2.5 px-5 rounded-full border border-brand-red/30 bg-brand-red/5 hover:bg-brand-red/10 shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-red py-2.5 px-5 rounded-md border border-black hover:border-brand-red bg-white transition-all cursor-pointer"
               aria-expanded={showAllPractices}
             >
               <span>{showAllPractices ? "Show fewer practices" : `+ View all ${CORE_PRACTICES.length} practice areas`}</span>
@@ -281,13 +278,10 @@ function ITCustomSolutionsPage() {
       </section>
 
       {/* SECTION 3: TECHNOLOGY & SECURITY PARTNER ECOSYSTEM */}
-      <section className="relative overflow-hidden bg-muted/20 py-14 sm:py-20 border-y border-border/50">
+      <section className="relative overflow-hidden bg-white text-black py-14 sm:py-20 border-y border-neutral-200">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                Partner Ecosystem
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
                 Powered by <span className="text-gradient">World-Class Technology Leaders</span>
               </h2>
@@ -300,10 +294,10 @@ function ITCustomSolutionsPage() {
           <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
             {PARTNER_ECOSYSTEM.map((cat, idx) => (
               <Reveal key={cat.category} delay={idx * 0.1} className="h-full">
-                <div className="rounded-3xl border border-border/70 bg-card p-6 sm:p-8 h-full shadow-soft hover:shadow-elevated hover:border-brand/30 transition-all flex flex-col justify-between">
+                <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-8 h-full hover:border-black transition-colors flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-3.5 mb-6">
-                      <div className="h-11 w-11 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
+                      <div className="flex items-center justify-center text-brand-red">
                         <cat.icon className="h-5 w-5" />
                       </div>
                       <h3 className="text-lg font-bold text-foreground">
@@ -334,9 +328,6 @@ function ITCustomSolutionsPage() {
       <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20 lg:py-24">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-              Proprietary IP & Platforms
-            </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
               Proven Custom Platforms <span className="text-gradient">Built by Acceleron</span>
             </h2>
@@ -351,10 +342,10 @@ function ITCustomSolutionsPage() {
             <div key={ip.name} className={i >= 3 && !showAllPlatforms ? "hidden sm:block h-full" : "block h-full"}>
               <Reveal delay={i * 0.08} className="h-full">
                 <Link to={ip.href as any} className="block h-full group">
-                  <div className="rounded-3xl border border-border/70 bg-card p-6 h-full shadow-soft hover:shadow-elevated hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                  <div className="rounded-md border border-neutral-200 bg-white p-6 h-full hover:border-black transition-colors flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <div className="h-12 w-28 rounded-xl bg-slate-900 dark:bg-slate-950 px-3 py-2 border border-slate-700/60 dark:border-slate-800 shadow-md flex items-center justify-center group-hover:border-brand/40 transition-colors">
+                        <div className="h-12 w-28 rounded-md bg-black px-3 py-2 border border-neutral-800 flex items-center justify-center transition-colors">
                           <img
                             src={getAssetUrl(ip.logo)}
                             alt={ip.name}
@@ -375,7 +366,7 @@ function ITCustomSolutionsPage() {
                         </h3>
                       </div>
 
-                      <div className="inline-block px-2.5 py-1 rounded-md bg-brand/10 text-brand text-[11px] font-bold mb-3">
+                      <div className="inline-block text-brand-red text-[11px] font-bold uppercase tracking-wider mb-3">
                         {ip.stat}
                       </div>
 
@@ -402,7 +393,7 @@ function ITCustomSolutionsPage() {
             <button
               type="button"
               onClick={() => setShowAllPlatforms(!showAllPlatforms)}
-              className="inline-flex items-center gap-2 text-xs font-bold text-brand-red hover:text-red-700 py-2.5 px-5 rounded-full border border-brand-red/30 bg-brand-red/5 hover:bg-brand-red/10 shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-red py-2.5 px-5 rounded-md border border-black hover:border-brand-red bg-white transition-all cursor-pointer"
               aria-expanded={showAllPlatforms}
             >
               <span>{showAllPlatforms ? "Show fewer platforms" : `+ View ${CUSTOM_IP_PLATFORMS.length - 3} more platform`}</span>
@@ -413,13 +404,10 @@ function ITCustomSolutionsPage() {
       </section>
 
       {/* SECTION 5: TRUSTED BY INDUSTRY LEADERS */}
-      <section className="relative overflow-hidden bg-muted/20 py-14 sm:py-20 border-y border-border/50">
+      <section className="relative overflow-hidden bg-white text-black py-14 sm:py-20 border-y border-neutral-200">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                Proven Client Impact
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
                 Delivering Digital Excellence for <span className="text-gradient">Global Enterprises</span>
               </h2>
@@ -432,7 +420,7 @@ function ITCustomSolutionsPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-6">
             {CLIENT_SHOWCASE.map((client, idx) => (
               <Reveal key={client.name} delay={idx * 0.05}>
-                <div className="group flex items-center justify-center p-4 sm:p-5 rounded-2xl border border-border/70 bg-white/95 dark:bg-card/90 backdrop-blur-md hover:border-brand/50 hover:shadow-glow hover:-translate-y-0.5 transition-all h-28 sm:h-32 text-center">
+                <div className="group flex items-center justify-center p-4 sm:p-5 rounded-md border border-neutral-200 bg-white hover:border-black transition-all h-28 sm:h-32 text-center">
                   {client.logo ? (
                     <img
                       src={getAssetUrl(client.logo)}
@@ -454,72 +442,66 @@ function ITCustomSolutionsPage() {
       </section>
 
       {/* SECTION 6: HOW WE DELIVER */}
-      <WaveDivider from="white" to="dark" />
-
-      <section className="section-dark container mx-auto px-6 max-w-7xl relative z-10 py-20 sm:py-24">
-        <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-              Delivery Methodology
+      <section className="bg-white text-black border-b border-neutral-200 relative z-10 py-20 sm:py-24">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <Reveal>
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-4">
+                How We Deliver
+              </h2>
+              <p className="text-black max-w-2xl mx-auto text-base sm:text-lg">
+                Our proven engineering lifecycle guarantees zero operational disruption, enterprise-grade security, and transparent milestones.
+              </p>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-              How We <span className="text-gradient">Deliver</span>
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg">
-              Our proven engineering lifecycle guarantees zero operational disruption, enterprise-grade security, and transparent milestones.
-            </p>
-          </div>
-        </Reveal>
-        <ProcessFlow steps={DELIVERY_PHASES} />
+          </Reveal>
+          <ProcessFlow steps={DELIVERY_PHASES} />
+        </div>
       </section>
 
-      <WaveDivider from="dark" to="white" />
-
       {/* SECTION 7: BOTTOM CTA BANNER */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 text-center">
-        <Reveal>
-          <div className="rounded-3xl border border-brand/40 bg-brand-gradient/10 p-8 sm:p-12 md:p-16 backdrop-blur-xl relative overflow-hidden shadow-glow max-w-5xl mx-auto">
-            <div className="relative z-10 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red">
-                Next Steps
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-                Build Your Custom <span className="text-gradient">Enterprise Solution</span>
-              </h2>
-              <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                Schedule a consultation with our senior solution architects to evaluate your software, AI, or infrastructure roadmap.
-              </p>
+      <section className="bg-white text-black relative z-10 py-16 sm:py-24 text-center">
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+          <Reveal>
+            <div className="rounded-md border border-neutral-200 bg-white p-8 sm:p-12 md:p-16 relative overflow-hidden max-w-5xl mx-auto">
+              <div className="relative z-10 space-y-6">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black tracking-tight">
+                  Build Your Custom Enterprise Solution
+                </h2>
+                <p className="text-base sm:text-lg text-black max-w-2xl mx-auto leading-relaxed">
+                  Schedule a consultation with our senior solution architects to evaluate your software, AI, or infrastructure roadmap.
+                </p>
 
-              <div className="pt-2">
-                <Link
-                  to="/contact"
-                  hash="form"
-                  className="btn btn-primary btn-lg inline-flex items-center gap-2 shadow-lg shadow-brand-red/20"
-                >
-                  Consult with Our Architects <ArrowUpRight className="h-5 w-5" />
-                </Link>
-              </div>
+                <div className="pt-2">
+                  <Link
+                    to="/contact"
+                    hash="form"
+                    className="btn btn-primary btn-lg inline-flex items-center gap-2"
+                  >
+                    Consult with Our Architects <ArrowUpRight className="h-5 w-5" />
+                  </Link>
+                </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs sm:text-sm text-foreground/80 border-t border-border/50 max-w-md mx-auto">
-                <a
-                  href="mailto:enquiry@acceleronsolutions.io"
-                  className="inline-flex items-center gap-2 hover:text-brand transition-colors font-medium"
-                >
-                  <Mail className="h-4 w-4 text-brand" />
-                  <span>enquiry@acceleronsolutions.io</span>
-                </a>
-                <span className="text-border">|</span>
-                <a
-                  href="tel:+913335346222"
-                  className="inline-flex items-center gap-2 hover:text-brand transition-colors font-medium"
-                >
-                  <Phone className="h-4 w-4 text-brand" />
-                  <span>+91 33 3534 6222</span>
-                </a>
+                <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs sm:text-sm text-black border-t border-neutral-200 max-w-md mx-auto">
+                  <a
+                    href="mailto:enquiry@acceleronsolutions.io"
+                    className="inline-flex items-center gap-2 hover:text-brand-red transition-colors font-medium"
+                  >
+                    <Mail className="h-4 w-4 text-brand-red" />
+                    <span>enquiry@acceleronsolutions.io</span>
+                  </a>
+                  <span className="text-neutral-300">|</span>
+                  <a
+                    href="tel:+913335346222"
+                    className="inline-flex items-center gap-2 hover:text-brand-red transition-colors font-medium"
+                  >
+                    <Phone className="h-4 w-4 text-brand-red" />
+                    <span>+91 33 3534 6222</span>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
     </main>
   );

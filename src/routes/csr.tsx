@@ -130,7 +130,7 @@ function CsrPage() {
       {/* BODY CURTAIN WRAPPER */}
       <div className="relative z-10 bg-background w-full">
         {/* SECTION 2: METRICS STRIP */}
-        <section className="border-b border-border/60 bg-muted/20 py-10 sm:py-12">
+        <section className="border-b border-neutral-200 bg-white text-black py-10 sm:py-12">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
               {CSR_METRICS.map((metric, idx) => (
@@ -159,9 +159,6 @@ function CsrPage() {
         >
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-3">
-                Moments of Purpose
-              </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight">
                 Community Outreach &amp; Giving Initiatives
               </h2>
@@ -215,13 +212,13 @@ function CsrPage() {
                     <Reveal delay={0.25}>
                       {/* Header Badges */}
                       <div className="flex flex-wrap items-center gap-2 mb-3">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-red/30 bg-brand-red/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-red">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-red">
                           <Sparkles className="h-3 w-3" />
                           {item.kicker}
                         </span>
 
                         {item.partner && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/50 px-3 py-1 text-[11px] font-semibold text-foreground/80">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/50 px-3 py-1 text-[11px] font-semibold text-black">
                             <HandHeart className="h-3 w-3 text-brand-red" />
                             {item.partner}
                           </span>
@@ -239,7 +236,7 @@ function CsrPage() {
                       <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground leading-tight">
                         {item.title}
                       </h3>
-                      <p className="border-l-2 border-brand-red pl-3.5 text-sm sm:text-base font-medium text-foreground/85 leading-relaxed">
+                      <p className="border-l-2 border-brand-red pl-3.5 text-sm sm:text-base font-medium text-black leading-relaxed">
                         “{item.tagline}”
                       </p>
 
@@ -294,14 +291,11 @@ function CsrPage() {
         </section>
 
         {/* SECTION 4: VOLUNTEER ENGAGEMENT SPOTLIGHT */}
-        <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-border/60 bg-muted/20">
+        <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-neutral-200 bg-white text-black">
           <Reveal>
             <div className="rounded-lg border border-border bg-card p-8 sm:p-12 shadow-sm">
               <div className="grid lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-8 space-y-4">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red">
-                    <HandHeart className="h-3.5 w-3.5" /> Hands-on Service
-                  </div>
                   <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                     Grassroots Empathy &amp; Volunteer Engagement
                   </h3>
@@ -309,15 +303,15 @@ function CsrPage() {
                     Beyond structured corporate campaigns, our workplace culture encourages employees to volunteer their time and energy for local community centers, educational support for underprivileged children, and neighborhood welfare programs.
                   </p>
                   <div className="grid sm:grid-cols-3 gap-3 pt-3">
-                    <div className="flex items-center gap-2 text-xs font-medium text-foreground/80">
+                    <div className="flex items-center gap-2 text-xs font-medium text-black">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
                       <span>Paid volunteer hours &amp; youth mentorship</span>
                     </div>
-                    <div className="flex items-center gap-2 text-xs font-medium text-foreground/80">
+                    <div className="flex items-center gap-2 text-xs font-medium text-black">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
                       <span>Digital literacy &amp; STEM foundational support</span>
                     </div>
-                    <div className="flex items-center gap-2 text-xs font-medium text-foreground/80">
+                    <div className="flex items-center gap-2 text-xs font-medium text-black">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
                       <span>Neighborhood civic cleanup &amp; green initiatives</span>
                     </div>
@@ -345,9 +339,6 @@ function CsrPage() {
               <div className="rounded-lg border border-border bg-card p-8 sm:p-12 lg:p-16 shadow-sm">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-8">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-red mb-3">
-                      Our Ongoing Pledge
-                    </div>
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight leading-tight mb-4">
                       "At Acceleron, CSR is never just a checkbox—it is a reflection of our core values in action."
                     </h2>
