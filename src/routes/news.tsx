@@ -185,7 +185,7 @@ function NewsPage() {
         className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-12 sm:py-16 border-b border-border/60"
       >
         <Reveal>
-          <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-10 relative overflow-hidden">
+          <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-6 sm:p-10 relative overflow-hidden">
             <div className="grid lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-[380px] rounded-2xl overflow-hidden bg-muted">
                 <img
@@ -237,7 +237,7 @@ function NewsPage() {
       </section>
 
       {/* NEWS FEED & CATEGORIZATION */}
-      <section className="bg-white text-black container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-neutral-200">
+      <section className="bg-white dark:bg-black text-black dark:text-white container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-neutral-200 dark:border-neutral-800">
         <Reveal>
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6 mb-12">
             <div>
@@ -252,11 +252,10 @@ function NewsPage() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-md text-xs font-semibold transition-all duration-200 ${
-                    selectedCategory === cat
-                      ? "bg-brand-red text-white"
-                      : "bg-white text-black hover:border-black border border-neutral-300"
-                  }`}
+                  className={`px-4 py-2 rounded-md text-xs font-semibold transition-all duration-200 ${selectedCategory === cat
+                    ? "bg-brand-red text-white"
+                    : "bg-white dark:bg-black text-black dark:text-white hover:border-black dark:hover:border-white border border-neutral-300 dark:border-neutral-700"
+                    }`}
                 >
                   {cat}
                 </button>
@@ -270,7 +269,7 @@ function NewsPage() {
           {filteredArticles.map((article, idx) => (
             <div key={article.id} className={idx >= 3 && !showAllNews ? "hidden md:block h-full" : "block h-full"}>
               <Reveal delay={(idx % 6) * 0.08} className="h-full">
-                <div className="rounded-md border border-neutral-200 bg-white p-6 h-full flex flex-col justify-between hover:border-black transition-all duration-300">
+                <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-6 h-full flex flex-col justify-between hover:border-black dark:hover:border-white transition-all duration-300">
                   <div>
                     <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-5 bg-muted">
                       <img
@@ -321,7 +320,7 @@ function NewsPage() {
             <button
               type="button"
               onClick={() => setShowAllNews(!showAllNews)}
-              className="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-red py-2.5 px-6 rounded-md border border-black hover:border-brand-red bg-white transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-black dark:text-white hover:text-brand-red py-2.5 px-6 rounded-md border border-black dark:border-white hover:border-brand-red bg-white dark:bg-black transition-all cursor-pointer"
               aria-expanded={showAllNews}
             >
               <span>{showAllNews ? "Show fewer articles" : `+ View all ${filteredArticles.length} releases`}</span>
@@ -337,7 +336,7 @@ function NewsPage() {
         className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10 py-16 sm:py-24"
       >
         <Reveal>
-          <div className="rounded-md border border-neutral-200 bg-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-3 max-w-xl text-center md:text-left">
               <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red">
                 Media &amp; Press Relations
@@ -399,7 +398,7 @@ function NewsPage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] max-w-3xl w-full rounded-md overflow-hidden bg-white border border-neutral-200 shadow-2xl flex flex-col"
+              className="relative max-h-[90vh] max-w-3xl w-full rounded-md overflow-hidden bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 shadow-2xl flex flex-col"
             >
               <div className="flex items-center justify-between p-6 border-b border-border/60 bg-muted/20">
                 <div className="flex items-center gap-2 text-xs font-semibold text-brand">
@@ -442,8 +441,8 @@ function NewsPage() {
                 </div>
               </div>
 
-              <div className="p-4 border-t border-neutral-200 bg-white flex items-center justify-between text-xs">
-                <span className="text-black">
+              <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black flex items-center justify-between text-xs">
+                <span className="text-black dark:text-white">
                   Acceleron Corporate Communications
                 </span>
                 <button
