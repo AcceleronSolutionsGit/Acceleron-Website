@@ -196,9 +196,6 @@ function WebinarRegistrationPage() {
         <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full bg-brand-red/5 translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
         <div className="relative z-10">
-          <div className="mb-8">
-            <img src="/Acceleron_Logo_White.png" alt="Acceleron Solutions" className="h-9 w-auto" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-          </div>
 
           <div className="inline-block bg-brand-red text-white text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
             Webinar Info
