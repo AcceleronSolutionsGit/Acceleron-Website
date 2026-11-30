@@ -13,7 +13,7 @@ export const createWebinarRegistrationFn = createServerFn({ method: "POST" })
     contact: string;
     email: string;
     company: string;
-    designation?: string;
+    designation: string;
     goal: string;
     ip?: string;
   }) => data)
