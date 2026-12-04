@@ -165,7 +165,7 @@ function WebinarRegistrationPage() {
           <div className="bg-brand-red/10 rounded-xl p-4 text-left space-y-2 mb-6">
             <div className="flex items-center gap-2 text-sm text-gray-700">
               <Calendar className="w-4 h-4 text-brand-red flex-shrink-0" />
-              <span>10 December 2026</span>
+              <span>17 December 2026</span>
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-700">
               <Clock className="w-4 h-4 text-brand-red flex-shrink-0" />
@@ -215,7 +215,7 @@ function WebinarRegistrationPage() {
               </div>
               <div>
                 <p className="text-xs uppercase tracking-widest text-gray-400 mb-0.5">Date</p>
-                <p className="font-semibold text-white">10 December 2026</p>
+                <p className="font-semibold text-white">17 December 2026</p>
               </div>
             </div>
 

@@ -285,7 +285,7 @@ export function WebinarAdminView() {
                 Webinar Registrations
               </h1>
               <p className="text-sm text-gray-500 mt-0.5">
-                One Connected Business: The Zoho Ecosystem Webinar — 10 December 2026
+                One Connected Business: The Zoho Ecosystem Webinar — 17 December 2026
               </p>
             </div>
           </div>
