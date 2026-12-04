@@ -215,7 +215,7 @@ function WebinarRegistrationPage() {
               </div>
               <div>
                 <p className="text-xs uppercase tracking-widest text-gray-400 mb-0.5">Date</p>
-                <p className="font-semibold text-white">17 December 2026</p>
+                <p className="font-semibold text-white">10 December 2026</p>
               </div>
             </div>
 
