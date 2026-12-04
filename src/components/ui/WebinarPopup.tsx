@@ -1,11 +1,18 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
-import { Link } from '@tanstack/react-router';
+import { Link, useLocation } from '@tanstack/react-router';
 
 export function WebinarPopup() {
   const [visible, setVisible] = useState(false);
+  const location = useLocation();
+  const isWebinarRegistrationPage =
+    location.pathname.replace(/\/+$/, '') === '/webinar-registration';
 
   useEffect(() => {
+    if (isWebinarRegistrationPage) {
+      setVisible(false);
+      return;
+    }
     const timer = setTimeout(() => {
       setVisible(true);
     }, 1200);
@@ -28,7 +35,7 @@ export function WebinarPopup() {
     setVisible(false);
   }
 
-  if (!visible) return null;
+  if (!visible || isWebinarRegistrationPage) return null;
 
   return (
     <>
