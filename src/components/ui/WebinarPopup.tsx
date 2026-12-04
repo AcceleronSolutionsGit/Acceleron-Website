@@ -2,19 +2,12 @@ import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 
-const POPUP_KEY = 'acceleron_zoho_webinar_popup_seen_v1';
-
 export function WebinarPopup() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      try {
-        const seen = localStorage.getItem(POPUP_KEY);
-        if (!seen) setVisible(true);
-      } catch {
-        setVisible(true);
-      }
+      setVisible(true);
     }, 1200);
     return () => clearTimeout(timer);
   }, []);
@@ -33,9 +26,6 @@ export function WebinarPopup() {
 
   function dismiss() {
     setVisible(false);
-    try {
-      localStorage.setItem(POPUP_KEY, '1');
-    } catch { /* ignore */ }
   }
 
   if (!visible) return null;
