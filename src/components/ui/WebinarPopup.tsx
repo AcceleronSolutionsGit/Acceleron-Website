@@ -15,7 +15,7 @@ export function WebinarPopup() {
     }
     const timer = setTimeout(() => {
       setVisible(true);
-    }, 1200);
+    }, 10000);
     return () => clearTimeout(timer);
   }, []);
 
