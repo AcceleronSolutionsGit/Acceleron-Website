@@ -4,8 +4,21 @@ import { Calendar, Clock, ArrowLeft, Tag, Share2, Linkedin, Twitter } from "luci
 import { PageHero } from "../components/ui/PageHero";
 import { Reveal, WaveDivider } from "../components/ui/Animations";
 import { getAssetUrl } from "../lib/assets";
+import { buildStaticHead } from "../data/seoMetadata";
 
 export const Route = createFileRoute("/blog_/$slug")({
+  head: ({ params }) => {
+    const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+    return buildStaticHead(
+      `/blog/${params.slug}`,
+      post
+        ? {
+            title: `${post.title} | Acceleron Solutions`,
+            description: post.excerpt,
+          }
+        : undefined,
+    );
+  },
   component: BlogDetailPage,
 });
 

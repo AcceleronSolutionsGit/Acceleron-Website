@@ -19,21 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/supplier-portal")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Supplier Portal - Collaborative Vendor Management | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise Supplier Portal for collaborative vendor management, digital PO tracking, self-service e-invoicing, vendor scorecards, and ERP supply chain synchronization.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/supplier-portal"),
   component: SupplierPortalProductPage,
 });
 

@@ -17,18 +17,10 @@ import { PageHero } from "../components/ui/PageHero";
 import { Reveal, WaveDivider } from "../components/ui/Animations";
 import { BLOG_POSTS, type BlogPost } from "../data/blogData";
 import { getAssetUrl } from "../lib/assets";
+import { buildStaticHead } from "../data/seoMetadata";
 
 export const Route = createFileRoute("/blog")({
-  head: () => ({
-    meta: [
-      { title: "Tech Pulse & Perspectives — Acceleron Solutions" },
-      {
-        name: "description",
-        content:
-          "Expert insights, engineering updates, and strategic perspectives on enterprise digital transformation, SAP modernization, cloud infrastructure, and cybersecurity.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/blog"),
   component: BlogListingPage,
 });
 

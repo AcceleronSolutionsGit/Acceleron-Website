@@ -18,20 +18,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/attendance-management")({
-  head: () => ({
-    meta: [
-      {
-        title: "Attendance Management System (AMS) | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise Attendance Management System (AMS) for multi-modal biometric time-tracking, shift rules automation, geofenced mobile punching, and payroll synchronization.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/attendance-management"),
   component: AttendanceManagementProductPage,
 });
 

@@ -21,18 +21,10 @@ import {
 import { PageHero } from "../components/ui/PageHero";
 import { Reveal, WaveDivider } from "../components/ui/Animations";
 import { getAssetUrl } from "../lib/assets";
+import { buildStaticHead } from "../data/seoMetadata";
 
 export const Route = createFileRoute("/news")({
-  head: () => ({
-    meta: [
-      { title: "Company News & Announcements — Acceleron Solutions" },
-      {
-        name: "description",
-        content:
-          "Stay informed on Acceleron Solutions' latest corporate developments, strategic partnerships, expansion updates, and media features.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/news"),
   component: NewsPage,
 });
 

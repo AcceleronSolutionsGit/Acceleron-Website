@@ -12,18 +12,10 @@ import { PageHero } from "../components/ui/PageHero";
 import { Reveal, WaveDivider } from "../components/ui/Animations";
 import { TEAM_MEMBERS } from "../data/teamData";
 import { getAssetUrl } from "../lib/assets";
+import { buildStaticHead } from "../data/seoMetadata";
 
 export const Route = createFileRoute("/team")({
-  head: () => ({
-    meta: [
-      { title: "Leadership & Team — Acceleron Solutions" },
-      {
-        name: "description",
-        content:
-          "Our leadership guides Acceleron with a unified vision: to pioneer cutting-edge solutions, foster a culture of continuous growth, and maintain the highest standards of professional integrity.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/team"),
   component: TeamPage,
 });
 

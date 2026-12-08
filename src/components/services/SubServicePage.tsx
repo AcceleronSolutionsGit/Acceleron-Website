@@ -32,8 +32,8 @@ export function SubServicePageView({ data }: SubServicePageProps) {
         secondaryCtaText={SHOW_SECONDARY_CTA ? data.secondaryCtaText : undefined}
         secondaryCtaHref={data.secondaryCtaHref}
         breadcrumbs={[
-          { label: "Services", href: "/services" },
-          { label: data.category, href: data.categorySlug === "sap" ? "/service-category/sap" : `/services/${data.categorySlug}` },
+          { label: "Services", href: "/service-category" },
+          { label: data.category, href: `/service-category/${data.categorySlug}` },
           { label: data.title }
         ]}
         image={data.image || "/SAP_Implementation_Banner.png"}

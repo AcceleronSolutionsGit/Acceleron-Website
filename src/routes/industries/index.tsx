@@ -5,14 +5,10 @@ import { PageHero } from "../../components/ui/PageHero";
 import { Link } from "@tanstack/react-router";
 import { getAssetUrl } from "../../lib/assets";
 import { INDUSTRIES_DATA } from "../../data/industriesData";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/industries/")({
-  head: () => ({
-    meta: [
-      { title: "Industries & Verticals — Acceleron Solutions" },
-      { name: "description", content: "Deep operational tech solutions across Mining, Discrete Manufacturing, Capital Goods, Logistics, Healthcare, and Construction." },
-    ],
-  }),
+  head: () => buildStaticHead("/industries"),
   component: IndustriesHub,
 });
 

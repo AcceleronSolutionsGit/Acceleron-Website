@@ -26,18 +26,10 @@ import {
   type CsrInitiative,
 } from "../data/csrData";
 import { getAssetUrl } from "../lib/assets";
+import { buildStaticHead } from "../data/seoMetadata";
 
 export const Route = createFileRoute("/csr")({
-  head: () => ({
-    meta: [
-      { title: "Transformation Through Collective Action — Acceleron Cares CSR" },
-      {
-        name: "description",
-        content:
-          "Through 'Acceleron Cares', we bring people together to create meaningful change. Guided by empathy and responsibility, our initiatives aim to make a positive difference in the communities around us.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/csr"),
   component: CsrPage,
 });
 

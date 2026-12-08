@@ -19,21 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/warranty-management")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Customer Warranty Management - Claims & Protection | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise Customer Warranty Management platform designed to streamline digital warranty registration, claim processing, validation workflows, and OEM cost recovery.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/warranty-management"),
   component: WarrantyManagementProductPage,
 });
 

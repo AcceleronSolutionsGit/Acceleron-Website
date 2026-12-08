@@ -95,7 +95,7 @@ export function Footer() {
           </p>
           <div className="flex gap-6 text-sm text-muted-foreground">
             <Link to="/contact" hash="form" className="hover:text-brand-red transition-colors font-medium">Contact Us</Link>
-            <a href="/privacy-policy" className="hover:text-brand-red transition-colors font-medium">Privacy Policy</a>
+            <Link to="/privacy-policy" className="hover:text-brand-red transition-colors font-medium">Privacy Policy</Link>
           </div>
         </div>
       </div>

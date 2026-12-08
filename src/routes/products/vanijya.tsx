@@ -21,21 +21,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/vanijya")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Vanijya - Commercial Transaction, Billing & Retail Ecosystem | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Vanijya is an enterprise-grade commercial transaction and billing platform designed to streamline the order-to-cash lifecycle, e-commerce parts sales, digital invoicing, and retail customer engagement.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/vanijya"),
   component: VanijyaProductPage,
 });
 

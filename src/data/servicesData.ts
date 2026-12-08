@@ -1199,7 +1199,7 @@ export const SUB_SERVICES_DATA: SubServiceData[] = [
     primaryCtaText: "Build Your Custom Solution",
     primaryCtaHref: "#consultation",
     secondaryCtaText: "Discuss Your Custom AI Requirement",
-    secondaryCtaHref: "/services/it-custom-solutions/custom-ai-application-development",
+    secondaryCtaHref: "/service-category/it-custom-solutions/custom-ai-application-development",
     featuresTitle: "Core Practice Pillars & Solutions",
     features: [
       {
@@ -1403,11 +1403,11 @@ export function getSubServicesByCategory(categorySlug: string): SubServiceData[]
 export function getSubServiceUrlByTitle(catSlug: string, subTitle: string): string {
   const match = SUB_SERVICES_DATA.find((s) => s.title.toLowerCase() === subTitle.toLowerCase());
   if (match) {
-    return `/services/${match.categorySlug}/${match.slug}`;
+    return `/service-category/${match.categorySlug}/${match.slug}`;
   }
   const fallbackSlug = subTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const cleanCat = catSlug.split("/").pop() || "sap";
-  return `/services/${cleanCat}/${fallbackSlug}`;
+  return `/service-category/${cleanCat}/${fallbackSlug}`;
 }
 
 export function getSubServiceBySlug(slug: string): SubServiceData | undefined {

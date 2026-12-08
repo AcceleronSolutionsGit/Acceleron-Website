@@ -26,17 +26,10 @@ import { ALL_CLIENTS } from "../data/clientsData";
 import { AboutImageSlider } from "../components/ui/AboutImageSlider";
 import { OurValuesSection } from "../components/ui/OurValuesGrid";
 
+import { buildStaticHead } from "../data/seoMetadata";
+
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us — Acceleron Solutions" },
-      {
-        name: "description",
-        content:
-          "Acceleron Solutions bridges decades of industrial lineage with modern enterprise engineering to deliver grounded digital transformation and measurable bottom-line P&L impact.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/about"),
   component: AboutPage,
 });
 
@@ -142,7 +135,7 @@ function AboutPage() {
         breadcrumbs={[{ label: "About Us" }]}
         image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=75&w=1200&auto=format&fit=crop"
         ctaText="Explore Our Capabilities"
-        ctaHref="/services"
+        ctaHref="/service-category"
         secondaryCtaText="Consult with Our Architects"
         secondaryCtaHref="/contact#form"
       />

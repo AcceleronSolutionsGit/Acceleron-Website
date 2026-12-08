@@ -18,20 +18,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/suraksha")({
-  head: () => ({
-    meta: [
-      {
-        title: "SURAKSHA - Industrial Safety Governance | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "SURAKSHA digital industrial safety management platform for incident reporting, Permit-to-Work (PTW) governance, safety audits, and ISO 45001 compliance.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/suraksha"),
   component: SurakshaProductPage,
 });
 

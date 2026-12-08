@@ -111,7 +111,7 @@ export function PageHero({
                           </a>
                         ) : (
                           <Link
-                            to={(secondaryCtaHref === "/contact" ? "/contact" : (secondaryCtaHref || "/services")) as any}
+                            to={(secondaryCtaHref === "/contact" ? "/contact" : (secondaryCtaHref || "/service-category")) as any}
                             hash={secondaryCtaHref === "/contact" ? "form" : undefined}
                             className="btn btn-secondary btn-md sm:btn-lg bg-white/10 hover:bg-white/20 text-white border-white/25 backdrop-blur-md w-full sm:w-auto justify-center"
                           >
@@ -203,7 +203,7 @@ export function PageHero({
                           </a>
                         ) : (
                           <Link
-                            to={(secondaryCtaHref === "/contact" ? "/contact" : (secondaryCtaHref || "/services")) as any}
+                            to={(secondaryCtaHref === "/contact" ? "/contact" : (secondaryCtaHref || "/service-category")) as any}
                             hash={secondaryCtaHref === "/contact" ? "form" : undefined}
                             className="btn btn-secondary btn-md w-full sm:w-auto justify-center"
                           >
@@ -288,7 +288,7 @@ export function PageHero({
                         </a>
                       ) : (
                         <Link
-                          to={(secondaryCtaHref === "/contact" ? "/contact" : (secondaryCtaHref || "/services")) as any}
+                          to={(secondaryCtaHref === "/contact" ? "/contact" : (secondaryCtaHref || "/service-category")) as any}
                           hash={secondaryCtaHref === "/contact" ? "form" : undefined}
                           className="btn btn-secondary btn-lg bg-white/10 hover:bg-white/20 text-white border-white/25 backdrop-blur-md w-full sm:w-auto justify-center"
                         >

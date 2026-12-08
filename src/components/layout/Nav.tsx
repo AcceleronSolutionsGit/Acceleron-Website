@@ -46,11 +46,11 @@ function isWithinGptwWindow(timestamp: number = Date.now()): boolean {
 function getSubUrl(catHref: string, subTitle: string): string {
   const match = SUB_SERVICES_DATA.find(s => s.title.toLowerCase() === subTitle.toLowerCase());
   if (match) {
-    return `/services/${match.categorySlug}/${match.slug}`;
+    return `/service-category/${match.categorySlug}/${match.slug}`;
   }
   const fallbackSlug = subTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const catSlug = catHref.split('/').pop() || "sap";
-  return `/services/${catSlug}/${fallbackSlug}`;
+  return `/service-category/${catSlug}/${fallbackSlug}`;
 }
 
 // Toggle to show/hide the Insights menu link and its dropdown; set to true when ready to show again
@@ -63,7 +63,7 @@ type NavLinkItem = {
 };
 
 const ALL_NAV_LINKS: NavLinkItem[] = [
-  { label: "Services", href: "/services", dropdown: "what-we-do" },
+  { label: "Services", href: "/service-category", dropdown: "what-we-do" },
   { label: "Insights", href: "/blog", dropdown: "perspectives" },
   { label: "Who We Are", href: "/about", dropdown: "who-we-are" },
   { label: "Careers", href: "/careers" },
@@ -130,18 +130,18 @@ const MEGA_SERVICES: MegaServiceItem[] = [
   },
   {
     name: "Custom Software Development",
-    href: "/services/software-development",
+    href: "/service-category/software-development",
     icon: Code2,
     desc: "AI & Full-Stack Applications",
     subItems: [
       {
         title: "Custom AI Application Development",
-        href: "/services/it-custom-solutions/custom-ai-application-development",
+        href: "/service-category/it-custom-solutions/custom-ai-application-development",
         slug: "custom-ai-application-development",
       },
       {
         title: "Custom Software Application Development",
-        href: "/services/it-custom-solutions/custom-software-application-development",
+        href: "/service-category/it-custom-solutions/custom-software-application-development",
         slug: "custom-software-application-development",
       },
     ],
@@ -149,29 +149,29 @@ const MEGA_SERVICES: MegaServiceItem[] = [
   {
     name: "Zoho",
     categoryMap: ["Zoho"],
-    href: "/services/zoho",
+    href: "/service-category/zoho",
     icon: ZohoLogo,
     desc: "CRM, HRMS & Finance",
   },
   {
     name: "IT Infrastructure Services",
-    href: "/services/it-infrastructure",
+    href: "/service-category/it-infrastructure",
     icon: Server,
     desc: "Networks, Audits & Operations",
     subItems: [
       {
         title: "Network Security Implementation",
-        href: "/services/it-custom-solutions/network-security-implementation",
+        href: "/service-category/it-custom-solutions/network-security-implementation",
         slug: "network-security-implementation",
       },
       {
         title: "Enterprise IT & Security Audit & Vulnerability Assessment",
-        href: "/services/it-custom-solutions/security-audits",
+        href: "/service-category/it-custom-solutions/security-audits",
         slug: "security-audits",
       },
       {
         title: "ManageEngine",
-        href: "/services/manageengine",
+        href: "/service-category/manageengine",
         slug: "manageengine",
       },
     ],
@@ -568,7 +568,7 @@ function Nav() {
                                 <>
                                   <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100 dark:border-slate-800">
                                     <Link
-                                      to={(activeService?.href || "/services") as any}
+                                      to={(activeService?.href || "/service-category") as any}
                                       onClick={() => setActiveDropdown(null)}
                                       className="text-xs font-bold uppercase tracking-widest text-brand-red hover:text-brand transition-colors flex items-center gap-1.5 group/svc"
                                     >
@@ -748,7 +748,7 @@ function Nav() {
                               <div>
                                 <div className="flex items-center justify-between mb-2">
                                   <span className="text-[11px] font-bold text-brand-red uppercase tracking-wider">Practice Areas</span>
-                                  <Link to="/services" onClick={() => setOpen(false)} className="text-[11px] text-brand font-semibold hover:underline">
+                                  <Link to="/service-category" onClick={() => setOpen(false)} className="text-[11px] text-brand font-semibold hover:underline">
                                     All Services →
                                   </Link>
                                 </div>

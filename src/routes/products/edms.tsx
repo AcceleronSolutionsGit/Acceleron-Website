@@ -19,21 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/edms")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "E-Document Management System (EDMS) | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise E-Document Management System (EDMS) for secure cloud-enabled digital archiving, OCR search indexing, version control, and regulatory document governance.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/edms"),
   component: EDMSProductPage,
 });
 

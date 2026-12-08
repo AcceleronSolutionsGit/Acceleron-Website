@@ -19,21 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/cwms")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Contractor Workforce Management System (CWMS) | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise Contractor Workforce Management System (CWMS) for digital onboarding, statutory compliance, biometric gate access, safety inductions, and contractor billing.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/cwms"),
   component: CWMSProductPage,
 });
 

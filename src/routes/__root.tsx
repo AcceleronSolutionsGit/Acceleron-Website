@@ -69,11 +69,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Acceleron Solutions — Engineering Digital Excellence" },
-      { name: "description", content: "Acceleron Solutions helps enterprises transform through SAP, Zoho, AI, and intelligent digital platforms — engineered for scale, designed for people." },
+      { title: "Acceleron Solutions | SAP, AI & Enterprise IT Services" },
+      { name: "description", content: "Acceleron Solutions, part of the Gainwell Group, delivers SAP consulting, Zoho solutions, custom software, AI and enterprise IT services." },
       { name: "author", content: "Acceleron Solutions" },
-      { property: "og:title", content: "Acceleron Solutions — Engineering Digital Excellence" },
-      { property: "og:description", content: "Enterprise-grade digital transformation across SAP, Zoho, AI, and custom platforms." },
+      { property: "og:site_name", content: "Acceleron Solutions" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:title", content: "Acceleron Solutions | SAP, AI & Enterprise IT Services" },
+      { property: "og:description", content: "Acceleron Solutions, part of the Gainwell Group, delivers SAP consulting, Zoho solutions, custom software, AI and enterprise IT services." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -97,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <HeadContent />
         {/* Google tag (gtag.js) */}

@@ -18,21 +18,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/approval-management")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Approval Management System (AMS) | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise Approval Management System (AMS) for dynamic workflow routing, mobile sign-offs, bottleneck SLA tracking, and audit-ready governance.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/approval-management"),
   component: ApprovalManagementProductPage,
 });
 

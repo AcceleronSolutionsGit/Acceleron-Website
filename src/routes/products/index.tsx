@@ -40,21 +40,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../../components/ui/accordion";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Enterprise Products & Proprietary IP Portfolio | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Explore Acceleron's 20 purpose-built digital enterprise platforms across Industrial Solutions, People Solutions, CX Solutions, and Office Digitization.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products"),
   component: ProductsHub,
 });
 

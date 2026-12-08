@@ -1,9 +1,24 @@
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { getSubServiceBySlug } from "../../data/servicesData";
 import { SubServicePageView } from "../../components/services/SubServicePage";
+import { buildStaticHead } from "../../data/seoMetadata";
 import { ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/service-category/$category/$service")({
+  head: ({ params }) => {
+    const data = getSubServiceBySlug(params.service);
+    const category = data?.categorySlug || params.category;
+    const slug = data?.slug || params.service;
+    return buildStaticHead(
+      `/service-category/${category}/${slug}`,
+      data
+        ? {
+            title: `${data.title} | Acceleron Solutions`,
+            description: data.desc,
+          }
+        : undefined,
+    );
+  },
   component: CategorySubServiceRoute,
 });
 
@@ -19,7 +34,7 @@ function CategorySubServiceRoute() {
           The requested service page "{service}" could not be found or has been moved.
         </p>
         <Link
-          to="/services"
+          to="/service-category"
           className="rounded-xl bg-brand-gradient px-6 py-3.5 text-sm font-bold text-white shadow-glow flex items-center gap-2"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Services Hub

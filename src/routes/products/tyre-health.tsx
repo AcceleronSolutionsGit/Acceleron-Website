@@ -19,20 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/tyre-health")({
-  head: () => ({
-    meta: [
-      {
-        title: "Tyre Health Management | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise Tyre Health Management solutions combining wireless TPMS telematics, tread wear analytics, thermal alerts, and lifecycle Cost-Per-Hour (CPH) tracking.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/tyre-health"),
   component: TyreHealthProductPage,
 });
 

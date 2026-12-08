@@ -19,21 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/salesorbit")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "SalesOrbit - Intelligent Sales Pipeline & CRM Platform | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "SalesOrbit is an advanced sales automation and CRM platform designed for industrial equipment, capital goods, and enterprise B2B sales pipelines.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/salesorbit"),
   component: SalesOrbitProductPage,
 });
 

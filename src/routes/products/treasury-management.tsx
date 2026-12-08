@@ -19,21 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/treasury-management")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Treasury Management System (TMS) | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise Treasury Management System (TMS) for multi-bank cash visibility, automated bank reconciliation, predictive cash flow forecasting, and risk exposure governance.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/treasury-management"),
   component: TreasuryManagementProductPage,
 });
 

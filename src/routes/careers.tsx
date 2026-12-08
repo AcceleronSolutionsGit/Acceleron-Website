@@ -25,18 +25,10 @@ import {
 } from "lucide-react";
 import { Reveal, WaveDivider } from "../components/ui/Animations";
 import { PageHero } from "../components/ui/PageHero";
+import { buildStaticHead } from "../data/seoMetadata";
 
 export const Route = createFileRoute("/careers")({
-  head: () => ({
-    meta: [
-      { title: "Careers at Acceleron — Culture, Growth & Open Positions" },
-      {
-        name: "description",
-        content:
-          "The best technology is built by people who care deeply about the problems they solve. Explore career opportunities, culture, and life at Acceleron Solutions.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/careers"),
   component: CareersPage,
 });
 

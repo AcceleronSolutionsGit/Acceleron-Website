@@ -5,14 +5,10 @@ import { Reveal, WaveDivider } from "../components/ui/Animations";
 import { getAssetUrl } from "../lib/assets";
 import { ArrowRight, Building2, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { ALL_CLIENTS } from "../data/clientsData";
+import { buildStaticHead } from "../data/seoMetadata";
 
 export const Route = createFileRoute("/clients")({
-  head: () => ({
-    meta: [
-      { title: "Our Clients — Acceleron Solutions" },
-      { name: "description", content: "Discover the global enterprise leaders, mining operators, OEMs, and Fortune 500 corporations that trust Acceleron Solutions for digital transformation." },
-    ],
-  }),
+  head: () => buildStaticHead("/clients"),
   component: ClientsPage,
 });
 

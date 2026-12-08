@@ -19,21 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/appraisal-management")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Employee Appraisal Management System (EAMS) | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise Employee Appraisal Management System (EAMS) for OKR/KPI cascading, 360-degree evaluations, continuous coaching check-ins, and merit-based career development.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/appraisal-management"),
   component: AppraisalManagementProductPage,
 });
 

@@ -28,8 +28,10 @@ import { Link } from "@tanstack/react-router";
 import { getAssetUrl } from "../../lib/assets";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/service-category/sap")({
+  head: () => buildStaticHead("/service-category/sap"),
   component: SAPPage,
 });
 
@@ -177,7 +179,7 @@ function SAPPage() {
         title="SAP Solutions"
         subtitle="Comprehensive SAP expertise across S/4HANA, RISE, BTP, and AMS — tailored for heavy industry and global enterprises."
         breadcrumbs={[
-          { label: "Services", href: "/services" },
+          { label: "Services", href: "/service-category" },
           { label: "SAP" }
         ]}
         image="/sap/SAP Hub - SAP Home Cover page Acceleron Solutions.jpg"

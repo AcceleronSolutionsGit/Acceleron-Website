@@ -20,20 +20,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/ifms")({
-  head: () => ({
-    meta: [
-      {
-        title: "iFMS - Intelligent Field Management System | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "iFMS is an advanced field service management platform optimizing mobile workforce dispatch, machinery servicing, spare parts requisition, and SLA compliance.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/ifms"),
   component: IFMSProductPage,
 });
 

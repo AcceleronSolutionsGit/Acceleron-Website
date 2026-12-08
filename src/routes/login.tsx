@@ -7,6 +7,12 @@ import { Label } from '../components/ui/label';
 import { toast } from 'sonner';
 
 export const Route = createFileRoute('/login')({
+  head: () => ({
+    meta: [
+      { title: 'Admin Login — Acceleron Solutions' },
+      { name: 'robots', content: 'noindex, nofollow' },
+    ],
+  }),
   component: LoginPage,
 });
 

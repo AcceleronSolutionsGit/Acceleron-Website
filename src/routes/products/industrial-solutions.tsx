@@ -14,21 +14,10 @@ import {
   ProductCategoryTemplate,
   ProductCategoryData,
 } from "../../components/products/ProductCategoryTemplate";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/industrial-solutions")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Industrial Solutions – An Integrated Engineering & Technology Ecosystem | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Acceleron delivers integrated engineering and digital solutions that help industries optimize operations, improve productivity, and enhance asset performance.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/industrial-solutions"),
   component: IndustrialSolutionsPage,
 });
 

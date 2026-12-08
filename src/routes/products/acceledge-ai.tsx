@@ -19,21 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/acceledge-ai")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "AccelEdge.ai - Intelligent Automation & Cognitive AI | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "AccelEdge.ai is an enterprise artificial intelligence and cognitive automation framework combining IDP, predictive operational analytics, process mining, and cognitive virtual assistants.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/acceledge-ai"),
   component: AccelEdgeAIProductPage,
 });
 

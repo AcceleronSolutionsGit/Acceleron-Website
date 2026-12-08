@@ -18,21 +18,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/yogdaan")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "YOGDAAN - Employee Engagement & Feedback Platform | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "YOGDAAN digital employee engagement and feedback platform for pulse surveys, suggestion innovation boxes, peer recognition rewards, and continuous feedback loops.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/yogdaan"),
   component: YogdaanProductPage,
 });
 

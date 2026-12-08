@@ -137,7 +137,7 @@ export function MagneticButton({
 }
 
 export function Counter({ to, suffix = "", duration = 2 }: { to: number; suffix?: string; duration?: number }) {
-  const [val, setVal] = useState(0);
+  const [val, setVal] = useState(to);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
   useEffect(() => {
@@ -145,11 +145,12 @@ export function Counter({ to, suffix = "", duration = 2 }: { to: number; suffix?
       entries.forEach((en) => {
         if (en.isIntersecting && !started.current) {
           started.current = true;
+          setVal(0);
           const start = performance.now();
           const tick = (t: number) => {
             const p = Math.min((t - start) / (duration * 1000), 1);
             const eased = 1 - Math.pow(1 - p, 3);
-            setVal(Math.floor(eased * to));
+            setVal(p >= 1 ? to : Math.floor(eased * to));
             if (p < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);

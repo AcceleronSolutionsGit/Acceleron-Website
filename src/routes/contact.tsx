@@ -26,18 +26,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../components/ui/accordion";
+import { buildStaticHead } from "../data/seoMetadata";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us — Acceleron Solutions" },
-      {
-        name: "description",
-        content:
-          "Connect directly with Acceleron Solutions solution architects and practice leads across Kolkata, Delhi NCR, and our global delivery network.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/contact"),
   component: ContactPage,
 });
 

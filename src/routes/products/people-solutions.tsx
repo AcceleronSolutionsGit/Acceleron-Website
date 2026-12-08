@@ -13,21 +13,10 @@ import {
   ProductCategoryTemplate,
   ProductCategoryData,
 } from "../../components/products/ProductCategoryTemplate";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/people-solutions")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "People Solutions – Empowering Workforce Excellence & Human Capital | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "We develop and deliver integrated digital People Solutions designed to streamline human capital management, strengthen workforce governance, and improve organizational productivity.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/people-solutions"),
   component: PeopleSolutionsPage,
 });
 

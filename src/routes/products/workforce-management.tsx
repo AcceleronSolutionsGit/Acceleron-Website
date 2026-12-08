@@ -19,20 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/workforce-management")({
-  head: () => ({
-    meta: [
-      {
-        title: "Workforce Management (WFM) | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise Workforce Management (WFM) solutions to streamline labour scheduling, rotational shift planning, task allocation, and productivity tracking across industrial plants.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/workforce-management"),
   component: WorkforceManagementProductPage,
 });
 

@@ -19,21 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/samriddhi")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Samriddhi - Customer Loyalty Management Platform | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Samriddhi is a dedicated digital customer loyalty and engagement platform designed to encourage repeat business, reward brand advocacy, and strengthen long-term customer relationships.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/samriddhi"),
   component: SamriddhiProductPage,
 });
 

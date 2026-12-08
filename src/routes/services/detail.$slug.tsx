@@ -1,32 +1,20 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { getSubServiceBySlug } from "../../data/servicesData";
-import { SubServicePageView } from "../../components/services/SubServicePage";
-import { ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/services/detail/$slug")({
-  component: SubServiceDetailRoute,
+  beforeLoad: ({ params }) => {
+    const data = getSubServiceBySlug(params.slug);
+    if (data) {
+      throw redirect({
+        to: "/service-category/$category/$service",
+        params: {
+          category: data.categorySlug,
+          service: data.slug,
+        },
+        statusCode: 301,
+      });
+    }
+    throw redirect({ to: "/service-category", statusCode: 301 });
+  },
+  component: () => null,
 });
-
-function SubServiceDetailRoute() {
-  const { slug } = useParams({ from: "/services/detail/$slug" });
-  const data = getSubServiceBySlug(slug);
-
-  if (!data) {
-    return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center bg-background text-foreground px-6 text-center">
-        <h1 className="text-4xl font-bold mb-4">Service Not Found</h1>
-        <p className="text-muted-foreground mb-8 max-w-md">
-          The requested service page "{slug}" could not be found or has been moved.
-        </p>
-        <Link
-          to="/services"
-          className="rounded-xl bg-brand-gradient px-6 py-3.5 text-sm font-bold text-white shadow-glow flex items-center gap-2"
-        >
-          <ArrowLeft className="h-4 w-4" /> Back to Services Hub
-        </Link>
-      </div>
-    );
-  }
-
-  return <SubServicePageView data={data} />;
-}

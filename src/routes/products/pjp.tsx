@@ -4,8 +4,10 @@ import { ArrowUpRight, MapPin, CheckCircle, Sparkles } from "lucide-react";
 import { UIMockup, ProcessFlow } from "../../components/ui/ProductShowcase";
 import { PageHero } from "../../components/ui/PageHero";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/pjp")({
+  head: () => buildStaticHead("/products/pjp"),
   component: ProductPage,
 });
 

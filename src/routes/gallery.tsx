@@ -18,18 +18,10 @@ import { PageHero } from "../components/ui/PageHero";
 import { Reveal, WaveDivider } from "../components/ui/Animations";
 import { GALLERY_ITEMS, type GalleryItem, type GalleryCategory } from "../data/galleryData";
 import { getAssetUrl } from "../lib/assets";
+import { buildStaticHead } from "../data/seoMetadata";
 
 export const Route = createFileRoute("/gallery")({
-  head: () => ({
-    meta: [
-      { title: "Corporate Gallery & Culture — Acceleron Solutions" },
-      {
-        name: "description",
-        content:
-          "A visual look inside our state-of-the-art delivery centers, collaborative engineering workspaces, team events, and office locations.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/gallery"),
   component: GalleryPage,
 });
 

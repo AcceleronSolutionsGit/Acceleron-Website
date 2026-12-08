@@ -14,21 +14,10 @@ import {
   ProductCategoryTemplate,
   ProductCategoryData,
 } from "../../components/products/ProductCategoryTemplate";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/office-digitization")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Office Digitization – Intelligent Enterprise Automation & Paperless Workflows | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Office Digitization brings together a suite of enterprise automation solutions designed to reduce paperwork, streamline internal decision-making, strengthen information management and modernize administrative workflows.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/office-digitization"),
   component: OfficeDigitizationPage,
 });
 

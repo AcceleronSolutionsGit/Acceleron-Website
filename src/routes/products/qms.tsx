@@ -17,20 +17,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/qms")({
-  head: () => ({
-    meta: [
-      {
-        title: "QMS - Quality Management System | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise-grade Quality Management System (QMS) for standardized operating procedures, automated audit tracking, supplier QA, and CAPA workflows.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/qms"),
   component: QMSProductPage,
 });
 

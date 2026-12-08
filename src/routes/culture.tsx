@@ -20,20 +20,12 @@ import {
   type CultureEvent,
 } from "../data/cultureData";
 import { getAssetUrl } from "../lib/assets";
+import { buildStaticHead } from "../data/seoMetadata";
 
 const INITIAL_VISIBLE_COUNT = 3;
 
 export const Route = createFileRoute("/culture")({
-  head: () => ({
-    meta: [
-      { title: "Culture & Life at Acceleron — Innovation, Celebrations & People" },
-      {
-        name: "description",
-        content:
-          "Discover what makes Acceleron Solutions unique. Explore our tech symposiums, women in leadership, employee wellness drives, festival celebrations, and sustainability programs.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/culture"),
   component: CulturePage,
 });
 

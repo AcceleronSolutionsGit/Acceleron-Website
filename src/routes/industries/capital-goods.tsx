@@ -1,13 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { IndustryTemplate } from "../../components/ui/IndustryTemplate";
 import { INDUSTRIES_DATA } from "../../data/industriesData";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/industries/capital-goods")({
-  head: () => ({
-    meta: [
-      { title: "Capital Goods & Machinery Solutions — Acceleron Solutions" },
-      { name: "description", content: "Engineer-to-Order (ETO) SAP Project System, CRM Field Service, and contractor workforce management for OEMs." },
-    ],
-  }),
+  head: () => buildStaticHead("/industries/capital-goods"),
   component: () => <IndustryTemplate data={INDUSTRIES_DATA["capital-goods"]} />,
 });

@@ -18,14 +18,10 @@ import { getAssetUrl } from '../lib/assets';
 import { AboutImageSlider } from '../components/ui/AboutImageSlider';
 import { WhyChooseUs, CSRSection, GlobalPresence, InsightsSection } from '../components/home/HomeSections';
 import { OurValuesSection } from '../components/ui/OurValuesGrid';
+import { buildStaticHead } from '../data/seoMetadata';
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Acceleron Solutions — Engineering Digital Excellence" },
-      { name: "description", content: "Enterprise transformation through SAP, AI, Zoho, and intelligent digital platforms. Built for scale. Designed for humans." },
-    ],
-  }),
+  head: () => buildStaticHead("/"),
   component: Home,
 });
 
@@ -118,7 +114,7 @@ function Hero() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <Link
-              to="/services"
+              to="/service-category"
               className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-medium text-white backdrop-blur-sm transition-all hover:bg-white/20 hover:border-white/30"
             >
               <span className="grid h-6 w-6 place-items-center rounded-full border border-white/25 transition-transform group-hover:scale-110">
@@ -366,12 +362,12 @@ function AboutTeaser() {
 
 const SERVICES = [
   { icon: Database, t: "SAP Modernization & Consulting", d: "S/4HANA, BTP, RISE — end-to-end cloud ERP transformation and legacy system modernization for agile enterprise management.", url: "/service-category/sap", img: "/services/sap-hub-cover.webp" },
-  { icon: Blocks, t: "Zoho Suite Enterprise Automation", d: "Rapid business applications across finance, operations, and customer experience — deployed in weeks, not quarters.", url: "/services/zoho", img: "/services/zoho-experts.webp" },
-  { icon: Server, t: "ManageEngine ITSM & Infrastructure", d: "ITIL-aligned service desk software, endpoint control, and 24/7 network observability for seamless IT operations.", url: "/services/manageengine", img: "/services/ManageEngine-Acceleron Solutions.png" },
-  { icon: Layers, t: "Custom Software Engineering", d: "Scalable, enterprise-grade platforms built in React, Node, and Flutter with product-grade craftsmanship and cloud architecture.", url: "/services/it-custom-solutions/custom-software-application-development", img: "/services/custom-software-development.webp" },
-  { icon: LineChart, t: "Analytics & Applied AI", d: "From operational executive dashboards to generative AI agents. Turn fragmented operational data into strategic direction.", url: "/services/it-custom-solutions/custom-ai-application-development", img: "/services/analytics-ai.webp" },
-  { icon: Cpu, t: "IT & Cloud Infrastructure", d: "Resilient cloud, hybrid, and on-premises environments built on AWS, Azure, and Kubernetes — designed for 99.99% uptime.", url: "/services/it-custom-solutions/it-infrastructure-services", img: "/services/it-n-cloud-infrastructure.webp" },
-  { icon: ShieldCheck, t: "Cyber Security & IOT Systems", d: "Zero-trust security architectures, SOC modernization, and automated compliance built for industrial OT and corporate networks.", url: "/services/it-custom-solutions/network-security-implementation", img: "/services/cybersecurity.webp" },
+  { icon: Blocks, t: "Zoho Suite Enterprise Automation", d: "Rapid business applications across finance, operations, and customer experience — deployed in weeks, not quarters.", url: "/service-category/zoho", img: "/services/zoho-experts.webp" },
+  { icon: Server, t: "ManageEngine ITSM & Infrastructure", d: "ITIL-aligned service desk software, endpoint control, and 24/7 network observability for seamless IT operations.", url: "/service-category/manageengine", img: "/services/ManageEngine-Acceleron Solutions.png" },
+  { icon: Layers, t: "Custom Software Engineering", d: "Scalable, enterprise-grade platforms built in React, Node, and Flutter with product-grade craftsmanship and cloud architecture.", url: "/service-category/it-custom-solutions/custom-software-application-development", img: "/services/custom-software-development.webp" },
+  { icon: LineChart, t: "Analytics & Applied AI", d: "From operational executive dashboards to generative AI agents. Turn fragmented operational data into strategic direction.", url: "/service-category/it-custom-solutions/custom-ai-application-development", img: "/services/analytics-ai.webp" },
+  { icon: Cpu, t: "IT & Cloud Infrastructure", d: "Resilient cloud, hybrid, and on-premises environments built on AWS, Azure, and Kubernetes — designed for 99.99% uptime.", url: "/service-category/it-custom-solutions/it-infrastructure-services", img: "/services/it-n-cloud-infrastructure.webp" },
+  { icon: ShieldCheck, t: "Cyber Security & IOT Systems", d: "Zero-trust security architectures, SOC modernization, and automated compliance built for industrial OT and corporate networks.", url: "/service-category/it-custom-solutions/network-security-implementation", img: "/services/cybersecurity.webp" },
 ];
 
 function Services() {

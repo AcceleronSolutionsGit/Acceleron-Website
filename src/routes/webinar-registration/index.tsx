@@ -3,15 +3,11 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { createWebinarRegistrationFn } from '../../actions/webinar';
 import { Calendar, Clock, Video, CheckCircle2 } from 'lucide-react';
+import { buildStaticHead } from '../../data/seoMetadata';
 
 export const Route = createFileRoute('/webinar-registration/')({
   component: WebinarRegistrationPage,
-  head: () => ({
-    meta: [
-      { title: 'Webinar Registration — Acceleron Solutions' },
-      { name: 'description', content: 'Register for the One Connected Business: The Zoho Ecosystem Webinar on 10 December 2026.' },
-    ],
-  }),
+  head: () => buildStaticHead('/webinar-registration'),
 });
 
 const GOAL_OPTIONS = [

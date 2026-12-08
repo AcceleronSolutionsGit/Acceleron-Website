@@ -19,20 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/woms")({
-  head: () => ({
-    meta: [
-      {
-        title: "Work Order Management System (WOMS) | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise Work Order Management System (WOMS) to streamline maintenance operations, service scheduling, field technician dispatch, and spare parts requisition.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/woms"),
   component: WOMSProductPage,
 });
 

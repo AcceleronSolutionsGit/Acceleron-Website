@@ -18,18 +18,10 @@ import {
 import { PageHero } from "../components/ui/PageHero";
 import { Reveal, WaveDivider } from "../components/ui/Animations";
 import { getAssetUrl } from "../lib/assets";
+import { buildStaticHead } from "../data/seoMetadata";
 
 export const Route = createFileRoute("/events")({
-  head: () => ({
-    meta: [
-      { title: "Industry Events & Expert Webinars — Acceleron Solutions" },
-      {
-        name: "description",
-        content:
-          "Connect with our technology leaders, engineering experts, and industry specialists at upcoming conferences, executive roundtables, and technical webinars.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/events"),
   component: EventsPage,
 });
 

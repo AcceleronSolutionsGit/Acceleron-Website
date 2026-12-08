@@ -3,6 +3,78 @@
   "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/services",
+      "destination": "/service-category",
+      "permanent": true
+    },
+    {
+      "source": "/services/sap",
+      "destination": "/service-category/sap",
+      "permanent": true
+    },
+    {
+      "source": "/services/zoho",
+      "destination": "/service-category/zoho",
+      "permanent": true
+    },
+    {
+      "source": "/services/manageengine",
+      "destination": "/service-category/manageengine",
+      "permanent": true
+    },
+    {
+      "source": "/services/manage-engine",
+      "destination": "/service-category/manageengine",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development",
+      "destination": "/service-category/software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/it-infrastructure",
+      "destination": "/service-category/it-infrastructure",
+      "permanent": true
+    },
+    {
+      "source": "/services/it-custom-solutions",
+      "destination": "/service-category/it-custom-solutions",
+      "permanent": true
+    },
+    {
+      "source": "/services/analytics",
+      "destination": "/service-category/it-custom-solutions/custom-ai-application-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/cxo-advisory",
+      "destination": "/service-category/it-custom-solutions/it-system-audits",
+      "permanent": true
+    },
+    {
+      "source": "/services/cyber-security",
+      "destination": "/service-category/it-custom-solutions/network-security-implementation",
+      "permanent": true
+    },
+    {
+      "source": "/services/:category(sap|zoho|manageengine|it-custom-solutions)/:service",
+      "destination": "/service-category/:category/:service",
+      "permanent": true
+    },
+    {
+      "source": "/product_and_solution/woms",
+      "destination": "/products/woms",
+      "permanent": true
+    },
+    {
+      "source": "/product_and_solution/woms/",
+      "destination": "/products/woms",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!assets/|api/|.*\\.(?:png|PNG|jpg|JPG|jpeg|JPEG|svg|SVG|webp|WEBP|gif|GIF|ico|ICO|css|js|json|woff|woff2|ttf|eot|mp4|webm|xml|XML|txt|TXT)$).*)",

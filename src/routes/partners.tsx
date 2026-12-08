@@ -4,14 +4,10 @@ import { PageHero } from "../components/ui/PageHero";
 import { Reveal, WaveDivider } from "../components/ui/Animations";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/ui/accordion";
 import { getAssetUrl } from "../lib/assets";
+import { buildStaticHead } from "../data/seoMetadata";
 
 export const Route = createFileRoute("/partners")({
-  head: () => ({
-    meta: [
-      { title: "Our Partners — Acceleron Solutions" },
-      { name: "description", content: "Discover our trusted ecosystem of partners, including SAP, Zoho, AWS, Microsoft, and more." },
-    ],
-  }),
+  head: () => buildStaticHead("/partners"),
   component: PartnersPage,
 });
 

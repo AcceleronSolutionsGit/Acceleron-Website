@@ -15,21 +15,10 @@ import {
   ProductCategoryTemplate,
   ProductCategoryData,
 } from "../../components/products/ProductCategoryTemplate";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/cx-solutions")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "CX Solutions – Elevating Customer Experience & Lifecycle Engagement | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Acceleron's CX Solutions bring together a suite of digital platforms designed to enhance customer experience, streamline field service management, simplify commercial transactions and strengthen long-term customer relationships.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/cx-solutions"),
   component: CXSolutionsPage,
 });
 

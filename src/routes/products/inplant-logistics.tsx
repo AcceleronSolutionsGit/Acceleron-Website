@@ -19,20 +19,10 @@ import { Reveal, WaveDivider } from "../../components/ui/Animations";
 import { PageHero } from "../../components/ui/PageHero";
 import { ProcessFlow } from "../../components/ui/ProductShowcase";
 import { getAssetUrl } from "../../lib/assets";
+import { buildStaticHead } from "../../data/seoMetadata";
 
 export const Route = createFileRoute("/products/inplant-logistics")({
-  head: () => ({
-    meta: [
-      {
-        title: "Inplant Logistics Solutions | Acceleron Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Enterprise Inplant Logistics solutions for material flow optimization, warehouse bin tracking, line-side JIT/JIS replenishment, and internal fleet tracking.",
-      },
-    ],
-  }),
+  head: () => buildStaticHead("/products/inplant-logistics"),
   component: InplantLogisticsProductPage,
 });
 

@@ -24,6 +24,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PopupRouteImport } from './routes/popup'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as WebinarAdminRouteImport } from './routes/webinar-admin'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
@@ -68,7 +69,13 @@ import { Route as ProductsWarrantyManagementRouteImport } from './routes/product
 import { Route as ProductsWomsRouteImport } from './routes/products/woms'
 import { Route as ProductsWorkforceManagementRouteImport } from './routes/products/workforce-management'
 import { Route as ProductsYogdaanRouteImport } from './routes/products/yogdaan'
+import { Route as ServiceCategoryIndexRouteImport } from './routes/service-category/index'
+import { Route as ServiceCategoryItCustomSolutionsRouteImport } from './routes/service-category/it-custom-solutions'
+import { Route as ServiceCategoryItInfrastructureRouteImport } from './routes/service-category/it-infrastructure'
+import { Route as ServiceCategoryManageengineRouteImport } from './routes/service-category/manageengine'
 import { Route as ServiceCategorySapRouteImport } from './routes/service-category/sap'
+import { Route as ServiceCategorySoftwareDevelopmentRouteImport } from './routes/service-category/software-development'
+import { Route as ServiceCategoryZohoRouteImport } from './routes/service-category/zoho'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as ServicesAnalyticsRouteImport } from './routes/services/analytics'
 import { Route as ServicesCxoAdvisoryRouteImport } from './routes/services/cxo-advisory'
@@ -158,6 +165,11 @@ const PartnersRoute = PartnersRouteImport.update({
 const PopupRoute = PopupRouteImport.update({
   id: '/popup',
   path: '/popup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamRoute = TeamRouteImport.update({
@@ -393,9 +405,43 @@ const ProductsYogdaanRoute = ProductsYogdaanRouteImport.update({
   path: '/products/yogdaan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServiceCategoryIndexRoute = ServiceCategoryIndexRouteImport.update({
+  id: '/service-category/',
+  path: '/service-category/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceCategoryItCustomSolutionsRoute =
+  ServiceCategoryItCustomSolutionsRouteImport.update({
+    id: '/service-category/it-custom-solutions',
+    path: '/service-category/it-custom-solutions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServiceCategoryItInfrastructureRoute =
+  ServiceCategoryItInfrastructureRouteImport.update({
+    id: '/service-category/it-infrastructure',
+    path: '/service-category/it-infrastructure',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServiceCategoryManageengineRoute =
+  ServiceCategoryManageengineRouteImport.update({
+    id: '/service-category/manageengine',
+    path: '/service-category/manageengine',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServiceCategorySapRoute = ServiceCategorySapRouteImport.update({
   id: '/service-category/sap',
   path: '/service-category/sap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceCategorySoftwareDevelopmentRoute =
+  ServiceCategorySoftwareDevelopmentRouteImport.update({
+    id: '/service-category/software-development',
+    path: '/service-category/software-development',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServiceCategoryZohoRoute = ServiceCategoryZohoRouteImport.update({
+  id: '/service-category/zoho',
+  path: '/service-category/zoho',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -495,6 +541,7 @@ export interface FileRoutesByFullPath {
   '/news': typeof NewsRoute
   '/partners': typeof PartnersRoute
   '/popup': typeof PopupRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/team': typeof TeamRoute
   '/webinar-admin': typeof WebinarAdminRoute
   '/admin/content': typeof AdminContentRoute
@@ -536,7 +583,12 @@ export interface FileRoutesByFullPath {
   '/products/woms': typeof ProductsWomsRoute
   '/products/workforce-management': typeof ProductsWorkforceManagementRoute
   '/products/yogdaan': typeof ProductsYogdaanRoute
+  '/service-category/it-custom-solutions': typeof ServiceCategoryItCustomSolutionsRoute
+  '/service-category/it-infrastructure': typeof ServiceCategoryItInfrastructureRoute
+  '/service-category/manageengine': typeof ServiceCategoryManageengineRoute
   '/service-category/sap': typeof ServiceCategorySapRoute
+  '/service-category/software-development': typeof ServiceCategorySoftwareDevelopmentRoute
+  '/service-category/zoho': typeof ServiceCategoryZohoRoute
   '/services/analytics': typeof ServicesAnalyticsRoute
   '/services/cxo-advisory': typeof ServicesCxoAdvisoryRoute
   '/services/cyber-security': typeof ServicesCyberSecurityRoute
@@ -550,6 +602,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/products/': typeof ProductsIndexRoute
+  '/service-category/': typeof ServiceCategoryIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/webinar-registration/': typeof WebinarRegistrationIndexRoute
   '/service-category/$category/$service': typeof ServiceCategoryCategoryServiceRoute
@@ -571,6 +624,7 @@ export interface FileRoutesByTo {
   '/news': typeof NewsRoute
   '/partners': typeof PartnersRoute
   '/popup': typeof PopupRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/team': typeof TeamRoute
   '/webinar-admin': typeof WebinarAdminRoute
   '/admin/content': typeof AdminContentRoute
@@ -612,7 +666,12 @@ export interface FileRoutesByTo {
   '/products/woms': typeof ProductsWomsRoute
   '/products/workforce-management': typeof ProductsWorkforceManagementRoute
   '/products/yogdaan': typeof ProductsYogdaanRoute
+  '/service-category/it-custom-solutions': typeof ServiceCategoryItCustomSolutionsRoute
+  '/service-category/it-infrastructure': typeof ServiceCategoryItInfrastructureRoute
+  '/service-category/manageengine': typeof ServiceCategoryManageengineRoute
   '/service-category/sap': typeof ServiceCategorySapRoute
+  '/service-category/software-development': typeof ServiceCategorySoftwareDevelopmentRoute
+  '/service-category/zoho': typeof ServiceCategoryZohoRoute
   '/services/analytics': typeof ServicesAnalyticsRoute
   '/services/cxo-advisory': typeof ServicesCxoAdvisoryRoute
   '/services/cyber-security': typeof ServicesCyberSecurityRoute
@@ -626,6 +685,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/industries': typeof IndustriesIndexRoute
   '/products': typeof ProductsIndexRoute
+  '/service-category': typeof ServiceCategoryIndexRoute
   '/services': typeof ServicesIndexRoute
   '/webinar-registration': typeof WebinarRegistrationIndexRoute
   '/service-category/$category/$service': typeof ServiceCategoryCategoryServiceRoute
@@ -649,6 +709,7 @@ export interface FileRoutesById {
   '/news': typeof NewsRoute
   '/partners': typeof PartnersRoute
   '/popup': typeof PopupRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/team': typeof TeamRoute
   '/webinar-admin': typeof WebinarAdminRoute
   '/admin/content': typeof AdminContentRoute
@@ -690,7 +751,12 @@ export interface FileRoutesById {
   '/products/woms': typeof ProductsWomsRoute
   '/products/workforce-management': typeof ProductsWorkforceManagementRoute
   '/products/yogdaan': typeof ProductsYogdaanRoute
+  '/service-category/it-custom-solutions': typeof ServiceCategoryItCustomSolutionsRoute
+  '/service-category/it-infrastructure': typeof ServiceCategoryItInfrastructureRoute
+  '/service-category/manageengine': typeof ServiceCategoryManageengineRoute
   '/service-category/sap': typeof ServiceCategorySapRoute
+  '/service-category/software-development': typeof ServiceCategorySoftwareDevelopmentRoute
+  '/service-category/zoho': typeof ServiceCategoryZohoRoute
   '/services/analytics': typeof ServicesAnalyticsRoute
   '/services/cxo-advisory': typeof ServicesCxoAdvisoryRoute
   '/services/cyber-security': typeof ServicesCyberSecurityRoute
@@ -704,6 +770,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/products/': typeof ProductsIndexRoute
+  '/service-category/': typeof ServiceCategoryIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/webinar-registration/': typeof WebinarRegistrationIndexRoute
   '/service-category/$category/$service': typeof ServiceCategoryCategoryServiceRoute
@@ -728,6 +795,7 @@ export interface FileRouteTypes {
     | '/news'
     | '/partners'
     | '/popup'
+    | '/privacy-policy'
     | '/team'
     | '/webinar-admin'
     | '/admin/content'
@@ -769,7 +837,12 @@ export interface FileRouteTypes {
     | '/products/woms'
     | '/products/workforce-management'
     | '/products/yogdaan'
+    | '/service-category/it-custom-solutions'
+    | '/service-category/it-infrastructure'
+    | '/service-category/manageengine'
     | '/service-category/sap'
+    | '/service-category/software-development'
+    | '/service-category/zoho'
     | '/services/analytics'
     | '/services/cxo-advisory'
     | '/services/cyber-security'
@@ -783,6 +856,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/industries/'
     | '/products/'
+    | '/service-category/'
     | '/services/'
     | '/webinar-registration/'
     | '/service-category/$category/$service'
@@ -804,6 +878,7 @@ export interface FileRouteTypes {
     | '/news'
     | '/partners'
     | '/popup'
+    | '/privacy-policy'
     | '/team'
     | '/webinar-admin'
     | '/admin/content'
@@ -845,7 +920,12 @@ export interface FileRouteTypes {
     | '/products/woms'
     | '/products/workforce-management'
     | '/products/yogdaan'
+    | '/service-category/it-custom-solutions'
+    | '/service-category/it-infrastructure'
+    | '/service-category/manageengine'
     | '/service-category/sap'
+    | '/service-category/software-development'
+    | '/service-category/zoho'
     | '/services/analytics'
     | '/services/cxo-advisory'
     | '/services/cyber-security'
@@ -859,6 +939,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/industries'
     | '/products'
+    | '/service-category'
     | '/services'
     | '/webinar-registration'
     | '/service-category/$category/$service'
@@ -881,6 +962,7 @@ export interface FileRouteTypes {
     | '/news'
     | '/partners'
     | '/popup'
+    | '/privacy-policy'
     | '/team'
     | '/webinar-admin'
     | '/admin/content'
@@ -922,7 +1004,12 @@ export interface FileRouteTypes {
     | '/products/woms'
     | '/products/workforce-management'
     | '/products/yogdaan'
+    | '/service-category/it-custom-solutions'
+    | '/service-category/it-infrastructure'
+    | '/service-category/manageengine'
     | '/service-category/sap'
+    | '/service-category/software-development'
+    | '/service-category/zoho'
     | '/services/analytics'
     | '/services/cxo-advisory'
     | '/services/cyber-security'
@@ -936,6 +1023,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/industries/'
     | '/products/'
+    | '/service-category/'
     | '/services/'
     | '/webinar-registration/'
     | '/service-category/$category/$service'
@@ -959,6 +1047,7 @@ export interface RootRouteChildren {
   NewsRoute: typeof NewsRoute
   PartnersRoute: typeof PartnersRoute
   PopupRoute: typeof PopupRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   TeamRoute: typeof TeamRoute
   WebinarAdminRoute: typeof WebinarAdminRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -994,7 +1083,12 @@ export interface RootRouteChildren {
   ProductsWomsRoute: typeof ProductsWomsRoute
   ProductsWorkforceManagementRoute: typeof ProductsWorkforceManagementRoute
   ProductsYogdaanRoute: typeof ProductsYogdaanRoute
+  ServiceCategoryItCustomSolutionsRoute: typeof ServiceCategoryItCustomSolutionsRoute
+  ServiceCategoryItInfrastructureRoute: typeof ServiceCategoryItInfrastructureRoute
+  ServiceCategoryManageengineRoute: typeof ServiceCategoryManageengineRoute
   ServiceCategorySapRoute: typeof ServiceCategorySapRoute
+  ServiceCategorySoftwareDevelopmentRoute: typeof ServiceCategorySoftwareDevelopmentRoute
+  ServiceCategoryZohoRoute: typeof ServiceCategoryZohoRoute
   ServicesAnalyticsRoute: typeof ServicesAnalyticsRoute
   ServicesCxoAdvisoryRoute: typeof ServicesCxoAdvisoryRoute
   ServicesCyberSecurityRoute: typeof ServicesCyberSecurityRoute
@@ -1007,6 +1101,7 @@ export interface RootRouteChildren {
   ServicesZohoRoute: typeof ServicesZohoRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
+  ServiceCategoryIndexRoute: typeof ServiceCategoryIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   WebinarRegistrationIndexRoute: typeof WebinarRegistrationIndexRoute
   ServiceCategoryCategoryServiceRoute: typeof ServiceCategoryCategoryServiceRoute
@@ -1119,6 +1214,13 @@ declare module '@tanstack/react-router' {
       path: '/popup'
       fullPath: '/popup'
       preLoaderRoute: typeof PopupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -1429,11 +1531,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsYogdaanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/service-category/': {
+      id: '/service-category/'
+      path: '/service-category'
+      fullPath: '/service-category/'
+      preLoaderRoute: typeof ServiceCategoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-category/it-custom-solutions': {
+      id: '/service-category/it-custom-solutions'
+      path: '/service-category/it-custom-solutions'
+      fullPath: '/service-category/it-custom-solutions'
+      preLoaderRoute: typeof ServiceCategoryItCustomSolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-category/it-infrastructure': {
+      id: '/service-category/it-infrastructure'
+      path: '/service-category/it-infrastructure'
+      fullPath: '/service-category/it-infrastructure'
+      preLoaderRoute: typeof ServiceCategoryItInfrastructureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-category/manageengine': {
+      id: '/service-category/manageengine'
+      path: '/service-category/manageengine'
+      fullPath: '/service-category/manageengine'
+      preLoaderRoute: typeof ServiceCategoryManageengineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/service-category/sap': {
       id: '/service-category/sap'
       path: '/service-category/sap'
       fullPath: '/service-category/sap'
       preLoaderRoute: typeof ServiceCategorySapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-category/software-development': {
+      id: '/service-category/software-development'
+      path: '/service-category/software-development'
+      fullPath: '/service-category/software-development'
+      preLoaderRoute: typeof ServiceCategorySoftwareDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-category/zoho': {
+      id: '/service-category/zoho'
+      path: '/service-category/zoho'
+      fullPath: '/service-category/zoho'
+      preLoaderRoute: typeof ServiceCategoryZohoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -1582,6 +1726,7 @@ const rootRouteChildren: RootRouteChildren = {
   NewsRoute: NewsRoute,
   PartnersRoute: PartnersRoute,
   PopupRoute: PopupRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   TeamRoute: TeamRoute,
   WebinarAdminRoute: WebinarAdminRoute,
   BlogSlugRoute: BlogSlugRoute,
@@ -1619,7 +1764,13 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsWomsRoute: ProductsWomsRoute,
   ProductsWorkforceManagementRoute: ProductsWorkforceManagementRoute,
   ProductsYogdaanRoute: ProductsYogdaanRoute,
+  ServiceCategoryItCustomSolutionsRoute: ServiceCategoryItCustomSolutionsRoute,
+  ServiceCategoryItInfrastructureRoute: ServiceCategoryItInfrastructureRoute,
+  ServiceCategoryManageengineRoute: ServiceCategoryManageengineRoute,
   ServiceCategorySapRoute: ServiceCategorySapRoute,
+  ServiceCategorySoftwareDevelopmentRoute:
+    ServiceCategorySoftwareDevelopmentRoute,
+  ServiceCategoryZohoRoute: ServiceCategoryZohoRoute,
   ServicesAnalyticsRoute: ServicesAnalyticsRoute,
   ServicesCxoAdvisoryRoute: ServicesCxoAdvisoryRoute,
   ServicesCyberSecurityRoute: ServicesCyberSecurityRoute,
@@ -1632,6 +1783,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesZohoRoute: ServicesZohoRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
+  ServiceCategoryIndexRoute: ServiceCategoryIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   WebinarRegistrationIndexRoute: WebinarRegistrationIndexRoute,
   ServiceCategoryCategoryServiceRoute: ServiceCategoryCategoryServiceRoute,
