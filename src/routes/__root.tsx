@@ -102,59 +102,20 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en-IN">
       <head>
         <HeadContent />
+        <script src="/js/theme-init.js" />
         {/* Google tag (gtag.js) */}
         <script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-BWP315WPPP"
           data-cfasync="false"
           data-wpfc-render="false"
-          type="text/javascript"
         />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-BWP315WPPP');`,
-          }}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}`,
-          }}
-        />
+        <script src="/js/gtag-init.js" defer />
       </head>
       <body>
         {children}
         <Scripts />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function (w, d, s, u) {
-            w.gbwawc = {
-                url: u,
-                options: {
-                    waId: "913335346222",
-                    siteName: "Acceleron Solutions ",
-                    siteTag: "Usually reply in 4 minutes",
-                    siteLogo: "https://files.gallabox.com/6a420577277f34d25cb5826a/7f4f43d9-9d3a-4a97-8c6b-277a2bf68097-AcceleronDigitalfaviconRGBbluebackground.jpg",
-                    widgetPosition: "RIGHT",
-                    welcomeMessage: "Welcome to Acceleron Solutions !",
-                    brandColor: "#25D366",
-                    messageText: "How can we assist you today?",
-                    replyOptions: ['Talk to an Expert','Request a Consultation','Request a Callback'],
-                    version: "v1",
-                    widgetPositionMarginX: 12,
-                    widgetPositionMarginY: 12,
-                },
-            };
-            var h = d.getElementsByTagName(s)[0],
-                j = d.createElement(s);
-            j.async = true;
-            j.src = u + "/whatsapp-widget.min.js?_=" + "2026-08-13 15";
-            h.parentNode.insertBefore(j, h);
-        })(window, document, "script", "https://waw.gallabox.com");`,
-          }}
-        />
+        <script src="/js/gallabox-init.js" defer />
       </body>
     </html>
   );
@@ -165,7 +126,8 @@ import { Toaster } from "sonner";
 import { useLocation } from "@tanstack/react-router";
 import { ScrollToTop } from "../components/ui/ScrollToTop";
 import { StickyContactCTA } from "../components/ui/StickyContactCTA";
-import { WebinarPopup } from "../components/ui/WebinarPopup";
+// Event popup paused (completed event) — uncomment alongside <WebinarPopup /> below for future events
+// import { WebinarPopup } from "../components/ui/WebinarPopup";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
@@ -182,7 +144,8 @@ function RootComponent() {
       {!isAuthOrAdmin && <Footer />}
       {!isAuthOrAdmin && <StickyContactCTA />}
       {!isAuthOrAdmin && <ScrollToTop />}
-      {!isAuthOrAdmin && <WebinarPopup />}
+      {/* Event popup commented out until next event; edit image/details in WebinarPopup.tsx and uncomment */}
+      {/* {!isAuthOrAdmin && <WebinarPopup />} */}
       <Toaster position="top-right" theme="system" />
     </QueryClientProvider>
   );

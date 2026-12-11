@@ -1,6 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import { getCspNonce } from "./lib/csp-nonce";
 
 export const getRouter = () => {
   const queryClient = new QueryClient({
@@ -14,6 +15,8 @@ export const getRouter = () => {
     },
   });
 
+  const nonce = getCspNonce();
+
   const router = createRouter({
     routeTree,
     context: { queryClient },
@@ -21,6 +24,7 @@ export const getRouter = () => {
     defaultPreload: "intent",
     defaultPreloadDelay: 50,
     defaultPreloadStaleTime: 30000,
+    ...(nonce ? { ssr: { nonce } } : {}),
   });
 
   return router;
